@@ -1,0 +1,370 @@
+{
+  "marker": "SAMPLE_INDEX_DERIVED_FROM_REAL_FIXTURE",
+  "source": "乐游上海 / Meet in Shanghai (official Shanghai culture bureau)",
+  "source_file_prefix": "fixtures/leyou_shanghai/page_*.json",
+  "retrieved_at": "2026-09-13T12:27:00.807628+00:00",
+  "endpoint": "https://api1.meet-in-shanghai.net/api/place/public/page",
+  "note": "Classification below is TITLE-ONLY using the existing pipeline.classify (classify('', title_text=title)). The raw Discovery payload carries NO program/performers/conductor/description text (content empty, description 95% empty), so title-only signal is an UNDER-COUNT of classical value; many 'unclassified' titles are clearly classical (see unclassified_classical_likely). Not a schema change; for engineering test samples only.",
+  "classical_title_signal": [
+    {
+      "title": "取消  未来大师：梦幻瞬间——安娜斯塔西娅·沃尔乔克钢琴独奏音乐会",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "丁香路425号东方艺术中心",
+      "dateTimer": "2026-09-27~2026-09-27",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "cancel-future-masters-dream-moments-—-anastasia-volchok-piano-solo-concert-435541",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/cancel-future-masters-dream-moments-—-anastasia-volchok-piano-solo-concert-435541"
+    },
+    {
+      "title": "第二十五届中国上海国际艺术节参演节目-维京格尔·奥拉夫松钢琴独奏音乐会",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "丁香路425号东方艺术中心",
+      "dateTimer": "2026-11-05~2026-11-05",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "participated-in-the-25th-china-shanghai-international-arts-festival-–-vikinger-and-olafsson-piano-solo-concert-668183",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/participated-in-the-25th-china-shanghai-international-arts-festival-–-vikinger-and-olafsson-piano-solo-concert-668183"
+    },
+    {
+      "title": "晚高峰音乐会1：时间里的莫扎特丨上海交响乐团音乐季",
+      "venueName": "捷豹上海交响音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区复兴中路1380号",
+      "dateTimer": "2026-09-29~2026-09-29",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "evening-peak-concert-1-mozart-in-time--shanghai-symphony-orchestra-music-season-531919",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/evening-peak-concert-1-mozart-in-time--shanghai-symphony-orchestra-music-season-531919"
+    },
+    {
+      "title": "第二十五届中国上海国际艺术节参演节目-完全莫扎特——诺亚·本迪克斯-巴尔格利、梅第扬 与柏林爱乐巴洛克独奏家合奏团音乐会-上药神象荣誉呈现  参启精气神",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "丁香路425号东方艺术中心",
+      "dateTimer": "2026-11-12~2026-11-12",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "participated-in-the-25th-shanghai-international-arts-festival-in-china-–-complete-mozart-–-noah-bendix-–-bargholi-median-and-berlin-philharmonic-baroque-soloists-concert-–-presented-with-honor-465862",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/participated-in-the-25th-shanghai-international-arts-festival-in-china-–-complete-mozart-–-noah-bendix-–-bargholi-median-and-berlin-philharmonic-baroque-soloists-concert-–-presented-with-honor-465862"
+    },
+    {
+      "title": "蔡东铧·国乐剧场《西游行者》 ——民族室内乐音乐会",
+      "venueName": "捷豹上海交响音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区复兴中路1380号",
+      "dateTimer": "2026-08-29~2026-08-29",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "cai-donghua-·-chinese-music-theater-journey-to-the-west-—-national-chamber-music-concert-724172",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/cai-donghua-·-chinese-music-theater-journey-to-the-west-—-national-chamber-music-concert-724172"
+    },
+    {
+      "title": "哈德利希小提琴独奏音乐会丨上海交响乐团音乐季",
+      "venueName": "捷豹上海交响音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区复兴中路1380号",
+      "dateTimer": "2026-09-22~2026-09-22",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "hadrich-violin-solo-concert--shanghai-symphony-orchestra-music-season-238813",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/hadrich-violin-solo-concert--shanghai-symphony-orchestra-music-season-238813"
+    },
+    {
+      "title": "“如歌钢琴独奏系列” 伊丽莎白·莱昂斯卡娅钢琴独奏音乐会",
+      "venueName": "捷豹上海交响音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区复兴中路1380号",
+      "dateTimer": "2026-10-11~2026-10-11",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "like-a-song-piano-solo-series-elizabeth-leonskaya-piano-solo-concert-044066",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/like-a-song-piano-solo-series-elizabeth-leonskaya-piano-solo-concert-044066"
+    },
+    {
+      "title": "上海交响乐团2026-27音乐季开幕音乐会（一） 余隆与卡瓦科斯纪念肖斯塔科维奇诞辰120周年",
+      "venueName": "捷豹上海交响音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区复兴中路1380号",
+      "dateTimer": "2026-09-11~2026-09-11,2026-09-13~2026-09-13",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "shanghai-symphony-orchestra-202627-music-season-opening-concert-part-1-yu-long-and-kavakos-commemorate-the-120th-anniversary-of-shostakovichs-birth-529839",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/shanghai-symphony-orchestra-202627-music-season-opening-concert-part-1-yu-long-and-kavakos-commemorate-the-120th-anniversary-of-shostakovichs-birth-529839"
+    },
+    {
+      "title": "已取消     孙楚泊&刘西站与北京民族乐团玖乐室内乐组合-“国乐初心·听见烟火”音乐会",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "丁香路425号东方艺术中心",
+      "dateTimer": null,
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "cancelled-sun-chubo--liu-xi-station-and-beijing-national-orchestra-jiule-chamber-music-ensemble--original-intention-of-chinese-music-hearing-fireworks-concert-242191",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/cancelled-sun-chubo--liu-xi-station-and-beijing-national-orchestra-jiule-chamber-music-ensemble--original-intention-of-chinese-music-hearing-fireworks-concert-242191"
+    },
+    {
+      "title": "夏夜风琴声——管风琴室内乐音乐会丨上海夏季音乐节",
+      "venueName": "捷豹上海交响音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区复兴中路1380号",
+      "dateTimer": "2026-07-16~2026-07-16",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "summer-night-organ-sound—organ-chamber-music-concert--shanghai-summer-music-festival-165843",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/summer-night-organ-sound—organ-chamber-music-concert--shanghai-summer-music-festival-165843"
+    },
+    {
+      "title": "闵嘉欣钢琴独奏音乐会丨上海夏季音乐节",
+      "venueName": "捷豹上海交响音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区复兴中路1380号",
+      "dateTimer": null,
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "min-jiaxin-piano-solo-concert--shanghai-summer-music-festival-959692",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/min-jiaxin-piano-solo-concert--shanghai-summer-music-festival-959692"
+    },
+    {
+      "title": "20260602 上海音乐学院学科建设成果展演季 暨2026上音歌剧院春季演出季 海上非遗 民族室内乐原创作品音乐会",
+      "venueName": "贺绿汀音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区上海市徐汇区汾阳路20号（上海音乐学院内）",
+      "dateTimer": null,
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "20260602-shanghai-conservatory-of-music-academic-achievement-exhibition-season-and-2026-shanghai-conservatory-opera-house-spring-performance-season-shanghai-intangible-cultural-heritage-and-or-257907",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/20260602-shanghai-conservatory-of-music-academic-achievement-exhibition-season-and-2026-shanghai-conservatory-opera-house-spring-performance-season-shanghai-intangible-cultural-heritage-and-or-257907"
+    }
+  ],
+  "mixed_title_signal": [
+    {
+      "title": "冬巡焕新篇《暮光之城》 电影金曲烛光音乐会【ECM欧洲之声室内乐团】",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "上海市浦东新区丁香路425号",
+      "dateTimer": null,
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "winter-tour-rejuvenation-twilight-movie-golden-melody-candlelight-concert-ecm-european-sound-chamber-orchestra-152863",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/winter-tour-rejuvenation-twilight-movie-golden-melody-candlelight-concert-ecm-european-sound-chamber-orchestra-152863"
+    }
+  ],
+  "non_classical_title_signal": [
+    {
+      "title": "《后来？遇见》籁之音歌行合唱团流行经典歌曲合唱音乐会",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "上海市浦东新区丁香路425号",
+      "dateTimer": null,
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "later-encounter-la-zhiyin-song-choir-pop-classic-song-concert-151200",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/later-encounter-la-zhiyin-song-choir-pop-classic-song-concert-151200"
+    },
+    {
+      "title": "《星际穿越·海盗魔法》好莱坞史诗电影金曲音乐会 ——北欧极光乐团",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "上海市浦东新区丁香路425号",
+      "dateTimer": null,
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "interstellar-pirate-magic-hollywood-epic-movie-golden-hits-concert-—-nordic-aurora-orchestra-806083",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/interstellar-pirate-magic-hollywood-epic-movie-golden-hits-concert-—-nordic-aurora-orchestra-806083"
+    },
+    {
+      "title": "《好运来》籁之音歌行合唱团流行歌曲新年合唱音乐会",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "上海市浦东新区丁香路425号",
+      "dateTimer": null,
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "good-luck-comes-sound-of-sound-song-choir-new-years-chorus-concert-of-pop-songs-402363",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/good-luck-comes-sound-of-sound-song-choir-new-years-chorus-concert-of-pop-songs-402363"
+    },
+    {
+      "title": "“来听你喜欢的歌\"流行合唱音乐会-海南聆听合唱团",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "上海市浦东新区丁香路425号",
+      "dateTimer": null,
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "come-and-listen-to-your-favorite-song-pop-choral-concert--hainan-listening-choir-429293",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/come-and-listen-to-your-favorite-song-pop-choral-concert--hainan-listening-choir-429293"
+    }
+  ],
+  "unclassified_classical_likely": [
+    {
+      "title": "第二十五届中国上海国际艺术节参演节目-破界交响 乐无边界 德国古典电子跨界乐队“交响狂徒”上海2026音乐会",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "丁香路425号东方艺术中心",
+      "dateTimer": "2026-10-02~2026-10-02",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "featured-in-the-25th-china-shanghai-international-arts-festival--boundary-symphony-music-without-boundaries-german-classical-electronic-crossover-band-symphony-maniac-shanghai-2026-concert-210236",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/featured-in-the-25th-china-shanghai-international-arts-festival--boundary-symphony-music-without-boundaries-german-classical-electronic-crossover-band-symphony-maniac-shanghai-2026-concert-210236"
+    },
+    {
+      "title": "第二十五届中国上海国际艺术节参演节目-安东尼奥·帕帕诺与伦敦交响乐团音乐会-“与国同进 与君同行”国泰海通倾情支持",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "丁香路425号东方艺术中心",
+      "dateTimer": "2026-09-22~2026-09-22,2026-09-23~2026-09-23",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "featured-in-the-25th-china-shanghai-international-arts-festival—antonio-papano-and-the-london-symphony-orchestra-concert—advancing-with-the-nation-walking-with-you-is-passionately-supported-800280",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/featured-in-the-25th-china-shanghai-international-arts-festival—antonio-papano-and-the-london-symphony-orchestra-concert—advancing-with-the-nation-walking-with-you-is-passionately-supported-800280"
+    },
+    {
+      "title": "第二十五届中国上海国际艺术节参演节目-图甘·索契耶夫与维也纳爱乐乐团2026上海音乐会",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "丁香路425号东方艺术中心",
+      "dateTimer": "2026-10-19~2026-10-19,2026-10-20~2026-10-20",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "featured-in-the-25th-china-shanghai-international-arts-festival-–-tugan-sochiev-and-the-vienna-philharmonic-2026-shanghai-concert-579860",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/featured-in-the-25th-china-shanghai-international-arts-festival-–-tugan-sochiev-and-the-vienna-philharmonic-2026-shanghai-concert-579860"
+    },
+    {
+      "title": "谭盾、帕特里克·梅西纳、雷佳与宁波交响乐团音乐会 《夜莺·火鸟·三莲》 谭盾与斯特拉文斯基的交响童话",
+      "venueName": "捷豹上海交响音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区复兴中路1380号",
+      "dateTimer": "2026-09-12~2026-09-12",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "tan-dun-patrick-messina-lei-jia-and-ningbo-symphony-orchestra-concert-nightingale-firebird-three-lotuses-tan-dun-and-stravinskys-symphonic-fairy-tale-650696",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/tan-dun-patrick-messina-lei-jia-and-ningbo-symphony-orchestra-concert-nightingale-firebird-three-lotuses-tan-dun-and-stravinskys-symphonic-fairy-tale-650696"
+    },
+    {
+      "title": "上海蒲公英交响管乐团成立两周年音乐会《管乐的画展》",
+      "venueName": "贺绿汀音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区上海市徐汇区汾阳路20号（上海音乐学院内）",
+      "dateTimer": "2026-09-05~2026-09-05",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "shanghai-dandelion-symphony-wind-orchestra-second-anniversary-concert-wind-music-art-exhibition-033476",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/shanghai-dandelion-symphony-wind-orchestra-second-anniversary-concert-wind-music-art-exhibition-033476"
+    },
+    {
+      "title": "《传说之下》交响音乐会",
+      "venueName": "上音歌剧院",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区上海市徐汇区汾阳路6号",
+      "dateTimer": "2026-10-02~2026-10-02,2026-10-03~2026-10-03",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "under-the-legend-symphony-concert-930432",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/under-the-legend-symphony-concert-930432"
+    },
+    {
+      "title": "上海爱乐乐团2026-2027音乐季 开幕音乐会",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "丁香路425号东方艺术中心",
+      "dateTimer": null,
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "shanghai-philharmonic-orchestra-20262027-music-season-opening-concert-987579",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/shanghai-philharmonic-orchestra-20262027-music-season-opening-concert-987579"
+    },
+    {
+      "title": "维也纳之声-金秋交响音乐会",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "丁香路425号东方艺术中心",
+      "dateTimer": "2026-10-03~2026-10-03",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "vienna-voice—golden-autumn-symphony-concert-498546",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/vienna-voice—golden-autumn-symphony-concert-498546"
+    },
+    {
+      "title": "第二十五届中国上海国际艺术节参演剧目 上海交响乐团纪念长征胜利90周年音乐会丨上海交响乐团音乐季",
+      "venueName": "捷豹上海交响音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区复兴中路1380号",
+      "dateTimer": "2026-09-30~2026-09-30",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "performances-at-the-25th-china-shanghai-international-arts-festival-shanghai-symphony-orchestra-commemorating-the-90th-anniversary-of-the-long-march-victory-concert--shanghai-symphony-orchest-521298",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/performances-at-the-25th-china-shanghai-international-arts-festival-shanghai-symphony-orchestra-commemorating-the-90th-anniversary-of-the-long-march-victory-concert--shanghai-symphony-orchest-521298"
+    },
+    {
+      "title": "维也纳圆舞曲乐团上海新年音乐会",
+      "venueName": "贺绿汀音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区上海市徐汇区汾阳路20号（上海音乐学院内）",
+      "dateTimer": "2026-12-30~2026-12-30",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "vienna-waltz-orchestra-shanghai-new-year-concert-116451",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/vienna-waltz-orchestra-shanghai-new-year-concert-116451"
+    },
+    {
+      "title": "2026 M乐团达达里奥夏季音乐会",
+      "venueName": "捷豹上海交响音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区复兴中路1380号",
+      "dateTimer": null,
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "2026-m-band-daddario-summer-concert-913650",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/2026-m-band-daddario-summer-concert-913650"
+    },
+    {
+      "title": "勇往直前——MISA学生节日乐团2026专场音乐会丨上海夏季音乐节",
+      "venueName": "捷豹上海交响音乐厅",
+      "district": "徐汇区",
+      "address": "上海市上海市徐汇区复兴中路1380号",
+      "dateTimer": null,
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "moving-forward-bravely-—-misa-student-festival-orchestra-2026-special-concert--shanghai-summer-music-festival-770518",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/moving-forward-bravely-—-misa-student-festival-orchestra-2026-special-concert--shanghai-summer-music-festival-770518"
+    }
+  ],
+  "cancelled_marker_example": [
+    {
+      "title": "取消  未来大师：梦幻瞬间——安娜斯塔西娅·沃尔乔克钢琴独奏音乐会",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "丁香路425号东方艺术中心",
+      "dateTimer": "2026-09-27~2026-09-27",
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "cancel-future-masters-dream-moments-—-anastasia-volchok-piano-solo-concert-435541",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/cancel-future-masters-dream-moments-—-anastasia-volchok-piano-solo-concert-435541"
+    },
+    {
+      "title": "已取消     孙楚泊&刘西站与北京民族乐团玖乐室内乐组合-“国乐初心·听见烟火”音乐会",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "丁香路425号东方艺术中心",
+      "dateTimer": null,
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "cancelled-sun-chubo--liu-xi-station-and-beijing-national-orchestra-jiule-chamber-music-ensemble--original-intention-of-chinese-music-hearing-fireworks-concert-242191",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/cancelled-sun-chubo--liu-xi-station-and-beijing-national-orchestra-jiule-chamber-music-ensemble--original-intention-of-chinese-music-hearing-fireworks-concert-242191"
+    },
+    {
+      "title": "取消  《2026 新年音乐会》意大利西西里交响乐团",
+      "venueName": "上海东方艺术中心",
+      "district": "上海市",
+      "address": "上海市浦东新区丁香路425号",
+      "dateTimer": null,
+      "subjectName": "音乐会",
+      "subjectCode": "concert",
+      "translatorFile": "cancel-new-years-concert-2026-by-the-sicilian-symphony-orchestra-in-italy-405872",
+      "sourceUrl": "https://www.meet-in-shanghai.net/cn/concert/cancel-new-years-concert-2026-by-the-sicilian-symphony-orchestra-in-italy-405872"
+    }
+  ]
+}

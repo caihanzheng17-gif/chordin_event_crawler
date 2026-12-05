@@ -1,0 +1,12 @@
+{
+  "code": 200,
+  "data": {
+    "records": [],
+    "total": 0,
+    "pages": 0,
+    "current": 1,
+    "size": 100
+  },
+  "fixture_kind": "EMPTY_RESPONSE_FIXTURE",
+  "_cleanup_note": "Empty success envelope: code 200, records=[], total=0. size=100 matches the CONFIRMED Discovery contract (size=100). Represents a valid 'no results' page. Provenance (real capture vs synthetic) was not recorded in this file at creation; treat origin as UNSPECIFIED. Payload keys left intact."
+}

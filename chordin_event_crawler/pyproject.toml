@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chordin-event-crawler"
+version = "0.1.0"
+description = "ChordinEngine Event Crawler — classical-music event discovery adapters, pipeline, and tests"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+# Reproducible test baseline: local packages (models, pipeline, sources, fixtures)
+# are addressed via rootdir, so `python -m pytest` works from the repo root or here.
+[tool.pytest.ini_options]
+testpaths = ["tests"]

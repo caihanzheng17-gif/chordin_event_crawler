@@ -1,0 +1,6 @@
+{
+  "code": 200,
+  "data": [
+    {"playDate": "2026-09-18", "playTime": "19:30", "venueName": "主厅", "available": 0, "availableNum": 0, "usedStatusMsg": "已约满", "usedStatusCode": "full", "allowBuy": "Y", "showStatus": "Y", "status": "正常", "sessionKey": "21756-20260918"}
+  ]
+}

@@ -1,0 +1,8 @@
+# Minimal runtime + test dependencies for ChordinEngine Event Crawler.
+# Scope of third-party deps (verified by AST scan of all 70 .py files):
+#   - requests   : network fetching (sources adapters + scripts)
+#   - pytest     : test runner (not a runtime dep; listed here for reproducibility)
+#
+# Both are the *only* non-stdlib, non-local imports in the codebase.
+requests>=2.31
+pytest>=8.0

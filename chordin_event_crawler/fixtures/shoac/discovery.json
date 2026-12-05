@@ -1,0 +1,79 @@
+{
+ "code": "200",
+ "data": {
+  "countId": null,
+  "current": 0,
+  "hitCount": false,
+  "maxLimit": null,
+  "optimizeCountSql": true,
+  "orders": [],
+  "pages": 1,
+  "records": [
+   {
+    "categoryId": null,
+    "categoryName": "音乐会",
+    "chooseSeat": true,
+    "horizontalPictureUrl": "",
+    "invoicing": false,
+    "maxPrice": 680.0,
+    "minPrice": 180.0,
+    "placeAddress": "丁香路425号东方艺术中心",
+    "placeCname": "东方歌剧厅",
+    "preferentialDto": {
+     "activityTagImg": "",
+     "cultureCouponId": [],
+     "discountTicket": [],
+     "giftTicket": [],
+     "memberDistription": [],
+     "newMemberDistription": [],
+     "packageTicket": [],
+     "tagImg": []
+    },
+    "productId": "9831900",
+    "productNameShort": "【跨年专场】2027新年音乐会·12月31日",
+    "productShowTime": "2026.12.31 星期四",
+    "productStatus": "05",
+    "projectId": "1291426021638946816",
+    "subCategoryName": "室内乐",
+    "theaterId": 1323,
+    "verticalPictureUrl": "https://cdn.polyt.cn/jpg/2026-08-13/d1a97557cf5ec736b63d157af6aaee6c.jpg"
+   },
+   {
+    "categoryId": null,
+    "categoryName": "舞蹈/舞剧",
+    "chooseSeat": true,
+    "horizontalPictureUrl": "",
+    "invoicing": false,
+    "maxPrice": 1280.0,
+    "minPrice": 180.0,
+    "placeAddress": "丁香路425号东方艺术中心",
+    "placeCname": "东方歌剧厅",
+    "preferentialDto": {
+     "activityTagImg": "",
+     "cultureCouponId": [],
+     "discountTicket": [],
+     "giftTicket": [],
+     "memberDistription": [],
+     "newMemberDistription": [],
+     "packageTicket": [],
+     "tagImg": []
+    },
+    "productId": "9825700",
+    "productNameShort": "俄罗斯鞑靼国家模范剧院芭蕾舞剧《舞姬》交响乐团现场伴奏版",
+    "productShowTime": "2026.12.27 星期日",
+    "productStatus": "05",
+    "projectId": "1291055467182440448",
+    "subCategoryName": "芭蕾",
+    "theaterId": 1323,
+    "verticalPictureUrl": "https://cdn.polyt.cn/jpg/2026-08-05/3c017f07c3550e32b48f7fa016639a6d.jpg"
+   }
+  ],
+  "searchCount": true,
+  "size": 100,
+  "total": 5
+ },
+ "errors": null,
+ "ext": {},
+ "state": "SUCCESS",
+ "success": true
+}

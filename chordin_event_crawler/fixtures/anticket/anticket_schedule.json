@@ -1,0 +1,38 @@
+{
+  "errcode": "0000",
+  "data": [
+    {
+      "date": "2026-09-16",
+      "playTime": "19:30",
+      "playEndTime": "21:30",
+      "venueName": "大剧场",
+      "availableNum": 120,
+      "usedStatusMsg": "售票中",
+      "allowBuy": true,
+      "showStatus": "在售",
+      "sessionKey": "22557-20260916"
+    },
+    {
+      "date": "2026-09-17",
+      "playTime": "19:15",
+      "playEndTime": "21:15",
+      "venueName": "大剧场",
+      "availableNum": 0,
+      "usedStatusMsg": "已售罄",
+      "allowBuy": false,
+      "showStatus": "售罄",
+      "sessionKey": "22557-20260917"
+    },
+    {
+      "date": "2026-09-18",
+      "playTime": "14:00",
+      "playEndTime": "16:00",
+      "venueName": "大剧场",
+      "availableNum": 50,
+      "usedStatusMsg": "售票中",
+      "allowBuy": true,
+      "showStatus": "在售",
+      "sessionKey": "22557-20260918"
+    }
+  ]
+}

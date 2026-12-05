@@ -1,0 +1,7 @@
+{
+  "code": 415,
+  "message": "站点不能为空",
+  "data": null,
+  "fixture_kind": "ERROR_FIXTURE",
+  "_key_naming_note": "KEY NAMING (message vs msg): this error envelope uses 'message' (HTTP error / business error shape, e.g. HTTP 415 '站点不能为空'). The SUCCESS envelope of the confirmed GET /api/place/public/page (see page_*.json / MANIFEST.json) uses 'msg'. The two are different response shapes (error vs success) and this file is a fixture of the ERROR shape. Payload keys left intact; this note documents the discrepancy instead of silently renaming. Provenance (real fetch vs synthetic) was not recorded in this file at creation; treat origin as UNSPECIFIED."
+}

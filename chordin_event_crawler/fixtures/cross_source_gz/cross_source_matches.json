@@ -1,0 +1,647 @@
+{
+  "schema": "cross_source_matches",
+  "rule_version": "1.1.0-provisional",
+  "created_at": "2026-12-03T13:38:12+08:00",
+  "runs": [
+    {
+      "path": "._m7_gso_onb_real\\gso-83908d4736b740838bd4cbcc6317fa44.ndjson",
+      "run_id": "83908d4736b740838bd4cbcc6317fa44",
+      "status": "complete",
+      "corrupted_lines": 0,
+      "event_count": 25
+    },
+    {
+      "path": "._m7_xh_onb_real\\xinghai-9d1e97ad895243b7a05429e3c8d53cea.ndjson",
+      "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+      "status": "complete",
+      "corrupted_lines": 0,
+      "event_count": 41
+    }
+  ],
+  "event_count": 66,
+  "match_count": 16,
+  "matches": [
+    {
+      "match_id": "cs:gso:09eaefc11435c871:xinghai:f68dc592911052c1",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:12",
+        "event_id": "09eaefc11435c871",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-04-23/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:33",
+        "event_id": "f68dc592911052c1",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21951"
+      },
+      "event_date": "2027-04-23",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=拉明·巴赫拉米|汉斯约尔格·阿尔布雷希特"
+      ],
+      "name_sim": 0.0
+    },
+    {
+      "match_id": "cs:gso:13ecdbf0df4f4b48:xinghai:1628a6e83b2eced1",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:24",
+        "event_id": "13ecdbf0df4f4b48",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-07-16/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:39",
+        "event_id": "1628a6e83b2eced1",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21942"
+      },
+      "event_date": "2027-07-16",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=余隆|李伟纲|李宏刚"
+      ],
+      "name_sim": 0.2632
+    },
+    {
+      "match_id": "cs:gso:1c2445b55dd03217:xinghai:01cb72da849996a0",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:20",
+        "event_id": "1c2445b55dd03217",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-06-11/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:37",
+        "event_id": "01cb72da849996a0",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21954"
+      },
+      "event_date": "2027-06-11",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=亚历山大·布里格|王紫桐"
+      ],
+      "name_sim": 0.0
+    },
+    {
+      "match_id": "cs:gso:2af0a7196c8c2ff7:xinghai:eea79943241338c4",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:9",
+        "event_id": "2af0a7196c8c2ff7",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-04-02/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:31",
+        "event_id": "eea79943241338c4",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21938"
+      },
+      "event_date": "2027-04-02",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=余隆|朱慧玲"
+      ],
+      "name_sim": 0.0
+    },
+    {
+      "match_id": "cs:gso:5cc374d8fe5303cc:xinghai:b0cee1f582989ed7",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:15",
+        "event_id": "5cc374d8fe5303cc",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-05-14/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:35",
+        "event_id": "b0cee1f582989ed7",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21952"
+      },
+      "event_date": "2027-05-14",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=金郁矿|阿尔班·格哈特"
+      ],
+      "name_sim": 0.0
+    },
+    {
+      "match_id": "cs:gso:60126ce791c008ab:xinghai:7a4a9a8fb91c0f08",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:5",
+        "event_id": "60126ce791c008ab",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-03-06/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:28",
+        "event_id": "7a4a9a8fb91c0f08",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21948"
+      },
+      "event_date": "2027-03-06",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=西尔万·康布勒兰|贝特朗·沙马尤"
+      ],
+      "name_sim": 0.0
+    },
+    {
+      "match_id": "cs:gso:8462ded863620e1a:xinghai:5e3e08eddd105c15",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:8",
+        "event_id": "8462ded863620e1a",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-03-27/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:30",
+        "event_id": "5e3e08eddd105c15",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21950"
+      },
+      "event_date": "2027-03-27",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=朱利安·拉赫林|莎拉·麦克尔拉维"
+      ],
+      "name_sim": 0.0
+    },
+    {
+      "match_id": "cs:gso:85ec065dfd2087f5:xinghai:d174088417622d0e",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:23",
+        "event_id": "85ec065dfd2087f5",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-07-09/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:38",
+        "event_id": "d174088417622d0e",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21941"
+      },
+      "event_date": "2027-07-09",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=张昊辰|黄屹"
+      ],
+      "name_sim": 0.0
+    },
+    {
+      "match_id": "cs:gso:9edb496e07b6646c:xinghai:9edb496e07b6646c",
+      "match_status": "SAME_EVENT",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:2",
+        "event_id": "9edb496e07b6646c",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-01-01/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:1",
+        "event_id": "9edb496e07b6646c",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/22096"
+      },
+      "event_date": "2027-01-01",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_sim=1.0000"
+      ],
+      "name_sim": 1.0
+    },
+    {
+      "match_id": "cs:gso:a4b670b00a10f112:xinghai:85120e14b865a368",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:0",
+        "event_id": "a4b670b00a10f112",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2026-12-18/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:15",
+        "event_id": "85120e14b865a368",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21943"
+      },
+      "event_date": "2026-12-18",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=让伊夫·蒂博戴|黄屹"
+      ],
+      "name_sim": 0.0
+    },
+    {
+      "match_id": "cs:gso:d32cbcf815d480b2:xinghai:8737642b2d15ac17",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:19",
+        "event_id": "d32cbcf815d480b2",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-06-06/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:36",
+        "event_id": "8737642b2d15ac17",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21953"
+      },
+      "event_date": "2027-06-06",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=安德里斯·波嘉|曾韵|王雅伦"
+      ],
+      "name_sim": 0.0
+    },
+    {
+      "match_id": "cs:gso:d358c9719ad98cb1:xinghai:50e007e6cac62e04",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:1",
+        "event_id": "d358c9719ad98cb1",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2026-12-24/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:19",
+        "event_id": "50e007e6cac62e04",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21936"
+      },
+      "event_date": "2026-12-24",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=余隆|周颖|左章"
+      ],
+      "name_sim": 0.0
+    },
+    {
+      "match_id": "cs:gso:dea85afb9e9d0112:xinghai:1e20f082ff85b4a5",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:6",
+        "event_id": "dea85afb9e9d0112",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-03-14/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:29",
+        "event_id": "1e20f082ff85b4a5",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21949"
+      },
+      "event_date": "2027-03-14",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=莱昂尼达斯·卡瓦科斯|黄屹"
+      ],
+      "name_sim": 0.0
+    },
+    {
+      "match_id": "cs:gso:e53d7a2ac4ffd258:xinghai:cd2cda1a043d158a",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:3",
+        "event_id": "e53d7a2ac4ffd258",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-01-10/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:26",
+        "event_id": "cd2cda1a043d158a",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21937"
+      },
+      "event_date": "2027-01-10",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=丁嘉滢|伊曼纽尔·帕胡德"
+      ],
+      "name_sim": 0.0
+    },
+    {
+      "match_id": "cs:gso:e6df0aa2d8f0baa6:xinghai:8e9683db2dafcf69",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:11",
+        "event_id": "e6df0aa2d8f0baa6",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-04-17/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:32",
+        "event_id": "8e9683db2dafcf69",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21939"
+      },
+      "event_date": "2027-04-17",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=克劳斯·彼得·弗洛|刘孟捷"
+      ],
+      "name_sim": 0.0
+    },
+    {
+      "match_id": "cs:gso:fed1e9687c2d026e:xinghai:259e585d701f1641",
+      "match_status": "POSSIBLE_MATCH",
+      "rule_version": "1.1.0-provisional",
+      "left": {
+        "run_id": "83908d4736b740838bd4cbcc6317fa44",
+        "obs_id": "83908d4736b740838bd4cbcc6317fa44:14",
+        "event_id": "fed1e9687c2d026e",
+        "source": "gso",
+        "source_url": "https://www.gso.org.cn/portfolio/concert-2027-05-05/index.html"
+      },
+      "right": {
+        "run_id": "9d1e97ad895243b7a05429e3c8d53cea",
+        "obs_id": "9d1e97ad895243b7a05429e3c8d53cea:34",
+        "event_id": "259e585d701f1641",
+        "source": "xinghai",
+        "source_url": "https://www.concerthall.com.cn/xinghaiconcert/#/ticket/detail/21940"
+      },
+      "event_date": "2027-05-05",
+      "start_time": "20:00",
+      "venue": "星海音乐厅",
+      "venue_hall": "交响乐厅",
+      "matched_fields": [
+        "event_date",
+        "venue",
+        "hall",
+        "start_time",
+        "conductor_or_soloists"
+      ],
+      "evidence": [
+        "same_date",
+        "same_venue",
+        "same_hall",
+        "same_time",
+        "name_low_sim_person_corroborated",
+        "shared_person=马蒂亚斯·戈埃内|黄屹"
+      ],
+      "name_sim": 0.1026
+    }
+  ]
+}

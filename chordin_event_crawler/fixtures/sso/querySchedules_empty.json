@@ -1,0 +1,19 @@
+{
+  "retrieved_at": "2026-09-13T21:30:00+00:00",
+  "endpoint": "https://www.shsymphony.com/thvendor/symphony/programcalendar/querySchedules.xhtml",
+  "request": {
+    "method": "POST",
+    "headers": {
+      "cmpappkey": "shsymphonyPC"
+    },
+    "body": {}
+  },
+  "fixture_kind": "REAL_FIXTURE",
+  "response": {
+    "msg": "日期或项目不存在！",
+    "errcode": "1102",
+    "data": null,
+    "success": false
+  },
+  "note": "Confirmed endpoint. Requires a schedule/project key; empty body returns errcode 1102 '日期或项目不存在'. No projectId available (see report)."
+}

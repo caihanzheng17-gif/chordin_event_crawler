@@ -1,0 +1,84 @@
+{
+  "source": "乐游上海 / Meet in Shanghai (official Shanghai culture bureau aggregator)",
+  "retrieved_at": "2026-09-13T12:27:00.807628+00:00",
+  "endpoint": "https://api1.meet-in-shanghai.net/api/place/public/page",
+  "query": {
+    "searchKey": "音乐会",
+    "siteCode": "cn",
+    "siteId": "4",
+    "size": 50
+  },
+  "total_records_announced": 312,
+  "total_pages_announced": 7,
+  "pages_saved": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "fixture_kind": "REAL_FIXTURE",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page_1.json",
+      "records": 50
+    },
+    {
+      "page": 2,
+      "file": "page_2.json",
+      "records": 50
+    },
+    {
+      "page": 3,
+      "file": "page_3.json",
+      "records": 50
+    },
+    {
+      "page": 4,
+      "file": "page_4.json",
+      "records": 50
+    },
+    {
+      "page": 5,
+      "file": "page_5.json",
+      "records": 50
+    },
+    {
+      "page": 6,
+      "file": "page_6.json",
+      "records": 50
+    },
+    {
+      "page": 7,
+      "file": "page_7.json",
+      "records": 12
+    }
+  ],
+  "cleanup_classification": {
+    "reported_at": "2026-09-13T21:00:00+00:00",
+    "real_fixtures": [
+      "page_1.json",
+      "page_2.json",
+      "page_3.json",
+      "page_4.json",
+      "page_5.json",
+      "page_6.json",
+      "page_7.json",
+      "MANIFEST.json",
+      "STATS.md",
+      "samples.json"
+    ],
+    "synthetic_fixtures": [
+      "synthetic_edge_cases.json",
+      "leyou_page.json"
+    ],
+    "annotated_ambiguous": {
+      "leyou_error.json": "ERROR_FIXTURE; error envelope uses 'message' key (vs success 'msg'); origin UNSPECIFIED",
+      "leyou_empty.json": "EMPTY_RESPONSE_FIXTURE; code 200 empty records, size=100 (confirmed contract); origin UNSPECIFIED"
+    },
+    "contract_note": "Confirmed Discovery contract uses size=100 (pages: 100/100/100/12). Existing page_1..7.json use size=50 (50/50/50/50/50/50/12) and are KEPT as historical REAL fixtures, NOT the formal pagination contract."
+  }
+}

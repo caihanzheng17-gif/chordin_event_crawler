@@ -1,0 +1,92 @@
+{
+  "retrieved_at": "2026-09-13T21:30:00+00:00",
+  "endpoint": "https://www.shsymphony.com/thvendor/symphony/program/getProgramMonths.xhtml",
+  "request": {
+    "method": "POST",
+    "headers": {
+      "cmpappkey": "shsymphonyPC"
+    },
+    "body": {}
+  },
+  "fixture_kind": "REAL_FIXTURE",
+  "response": {
+    "errcode": "0000",
+    "data": {
+      "programMonths": [
+        {
+          "showText": "7月",
+          "endtime": "2026-08-01 00:00:00",
+          "monthNum": 7,
+          "starttime": "2026-07-01 00:00:00"
+        },
+        {
+          "showText": "8月",
+          "endtime": "2026-09-01 00:00:00",
+          "monthNum": 8,
+          "starttime": "2026-08-01 00:00:00"
+        },
+        {
+          "showText": "9月",
+          "endtime": "2026-10-01 00:00:00",
+          "monthNum": 9,
+          "starttime": "2026-09-01 00:00:00"
+        },
+        {
+          "showText": "10月",
+          "endtime": "2026-11-01 00:00:00",
+          "monthNum": 10,
+          "starttime": "2026-10-01 00:00:00"
+        },
+        {
+          "showText": "11月",
+          "endtime": "2026-12-01 00:00:00",
+          "monthNum": 11,
+          "starttime": "2026-11-01 00:00:00"
+        },
+        {
+          "showText": "12月",
+          "endtime": "2027-01-01 00:00:00",
+          "monthNum": 12,
+          "starttime": "2026-12-01 00:00:00"
+        },
+        {
+          "showText": "1月",
+          "endtime": "2027-02-01 00:00:00",
+          "monthNum": 1,
+          "starttime": "2027-01-01 00:00:00"
+        },
+        {
+          "showText": "2月",
+          "endtime": "2027-03-01 00:00:00",
+          "monthNum": 2,
+          "starttime": "2027-02-01 00:00:00"
+        },
+        {
+          "showText": "3月",
+          "endtime": "2027-04-01 00:00:00",
+          "monthNum": 3,
+          "starttime": "2027-03-01 00:00:00"
+        },
+        {
+          "showText": "4月",
+          "endtime": "2027-05-01 00:00:00",
+          "monthNum": 4,
+          "starttime": "2027-04-01 00:00:00"
+        },
+        {
+          "showText": "5月",
+          "endtime": "2027-06-01 00:00:00",
+          "monthNum": 5,
+          "starttime": "2027-05-01 00:00:00"
+        },
+        {
+          "showText": "6月",
+          "endtime": "2027-07-01 00:00:00",
+          "monthNum": 6,
+          "starttime": "2027-06-01 00:00:00"
+        }
+      ]
+    },
+    "success": true
+  }
+}

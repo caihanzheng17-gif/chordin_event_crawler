@@ -1,0 +1,163 @@
+{
+ "code": "200",
+ "data": {
+  "activityTagImg": "",
+  "antiFraud": false,
+  "antiFraudImg": null,
+  "autonymConfig": null,
+  "brief": null,
+  "cRefund": null,
+  "cShow": null,
+  "cityName": "上海",
+  "couponPrompt": null,
+  "couponsLabel": true,
+  "discuss": false,
+  "displayTicketPrice": true,
+  "douYinRefundFlag": false,
+  "douYinShelfStatus": true,
+  "extendDtos": null,
+  "flash": false,
+  "frequency": false,
+  "img": "https://cdn.polyt.cn/jpg/2026-08-13/d1a97557cf5ec736b63d157af6aaee6c.jpg",
+  "introduces": null,
+  "invoiceNotes": null,
+  "invoicingTime": 1785829719000,
+  "isCalendar": "0",
+  "isOpenAddCommonly": false,
+  "isOpenShop": "1",
+  "isOpenticket": "0",
+  "isSellOut": "0",
+  "maxPrice": 680.0,
+  "minPrice": 180.0,
+  "newMode": null,
+  "noticeContent": null,
+  "noticePopup": false,
+  "noticeTitle": null,
+  "outStockRegister": false,
+  "payActivityDetailImg": null,
+  "pcBuyTicket": false,
+  "pickUpType": null,
+  "placeLatitudePoint": "31.222743",
+  "placeLongitudePoint": "121.541278",
+  "platProductStatus": "02",
+  "platShelfStatus": true,
+  "preferentialDto": {
+   "activityTagImg": "",
+   "cultureCouponId": [],
+   "discountTicket": [
+    {
+     "amount": null,
+     "count": null,
+     "discount": 70,
+     "giftCount": null,
+     "price": 680.0
+    },
+    {
+     "amount": null,
+     "count": null,
+     "discount": 70,
+     "giftCount": null,
+     "price": 580.0
+    },
+    {
+     "amount": null,
+     "count": null,
+     "discount": 70,
+     "giftCount": null,
+     "price": 480.0
+    },
+    {
+     "amount": null,
+     "count": null,
+     "discount": 70,
+     "giftCount": null,
+     "price": 380.0
+    },
+    {
+     "amount": null,
+     "count": null,
+     "discount": 70,
+     "giftCount": null,
+     "price": 280.0
+    },
+    {
+     "amount": null,
+     "count": null,
+     "discount": 70,
+     "giftCount": null,
+     "price": 180.0
+    }
+   ],
+   "giftTicket": [],
+   "memberDistription": [
+    "莫扎特90折",
+    "勃拉姆斯95折",
+    "巴赫85折",
+    "普通会员100折"
+   ],
+   "newMemberDistription": [
+    {
+     "happenTime": 1798727400000,
+     "saleClassList": [
+      "莫扎特90折",
+      "勃拉姆斯95折",
+      "巴赫85折",
+      "普通会员100折"
+     ],
+     "showName": "2026.12.31 星期四 22:30"
+    }
+   ],
+   "packageTicket": [],
+   "tagImg": [
+    "https://cdn.polyt.cn/png/2025-04-18/583fff14fae7a623eb0170aee7bfd10f.png",
+    "https://cdn.polyt.cn/png/2025-04-18/08bc3c13b0862e1c0128cecfcc6a00ee.png"
+   ]
+  },
+  "productId": 9831900,
+  "productName": "【跨年专场】2027新年音乐会·12月31日",
+  "productPrice": null,
+  "productReservation": null,
+  "productSource": "POLY",
+  "productStatus": "02",
+  "productSubtypeId": "1099120100000000004",
+  "productSubtypeName": "室内乐",
+  "productTypeId": "1099120000000000001",
+  "productTypeName": "音乐会",
+  "productTypeNameForIo": null,
+  "projectAnnouncement": null,
+  "projectDesp": "<p style=\"line-height: 1.5;\"><span style=\"font-size: 15px;\">*请留意确认所购场次和票档，票品一经售出，恕不退换。</span></p><p style=\"line-height: 1.5;\"><span style=\"font-size: 15px;\">*开演暂无短信提醒服务，购票后请妥善记录已购票演出，以免错过观演时间。</span></p><p style=\"line-height: 1.5;\"><span style=\"font-size: 15px;\">*迟到或中途离场的观众，需待指定时间点入场。具体以现场为准。</span></p><p><br></p><hr/><p><img src=\"https://cdn.polyt.cn/jpg/2026-08-13/518395d492969b2a8b3212853a8425dd.jpg\" alt=\"\" data-href=\"\" style=\"width: 100%;\"/><img src=\"https://cdn.polyt.cn/jpg/2026-08-13/1121bb42724b8f618fae4893be47ef4d.jpg\" alt=\"\" data-href=\"\" style=\"width: 100%;\"/><img src=\"https://cdn.polyt.cn/jpg/2026-08-13/61afbfa9fee4aaea52e540cd414219b6.jpg\" alt=\"\" data-href=\"\" style=\"width: 100%;\"/><img src=\"https://cdn.polyt.cn/jpg/2026-08-13/266e488c6d7624fdb0ddb92b89e27149.jpg\" alt=\"\" data-href=\"\" style=\"width: 100%;\"/></p>",
+  "projectImgs": [],
+  "pxqProductId": null,
+  "returnTicketSet": "0",
+  "salesType": "0",
+  "selfSupport": false,
+  "shelfStatus": true,
+  "shellBeforeStatus": "13",
+  "showBefore": 3,
+  "showDesc": null,
+  "showLasts": "",
+  "showPlaceAddress": "丁香路425号东方艺术中心",
+  "showPlaceName": "上海东方艺术中心",
+  "showSaleBeginTime": true,
+  "showSeatMap": null,
+  "showStartToEndTime": "2026.12.31 星期四",
+  "site": 0,
+  "tagImg": [
+   "https://cdn.polyt.cn/png/2025-04-18/583fff14fae7a623eb0170aee7bfd10f.png",
+   "https://cdn.polyt.cn/png/2025-04-18/08bc3c13b0862e1c0128cecfcc6a00ee.png"
+  ],
+  "theaterId": 1323,
+  "theaterNameForIo": null,
+  "thirdProductStatus": null,
+  "ticketAgent": false,
+  "tourId": null,
+  "video": null,
+  "videoImg": null,
+  "whetherToShowSelfLabel": true,
+  "xiaoGuoSite": false
+ },
+ "errors": null,
+ "ext": {},
+ "state": "SUCCESS",
+ "success": true
+}

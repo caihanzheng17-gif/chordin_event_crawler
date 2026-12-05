@@ -1,0 +1,84 @@
+{
+ "code": 20000,
+ "msg": "响应成功",
+ "data": {
+  "project": {
+   "id": 688,
+   "createDate": 1787650190000,
+   "modifyDate": 1787650272000,
+   "updatedBy": "18696515011",
+   "projectId": "-",
+   "projectImgUrl": "https://concert.oss-cn-shanghai.aliyuncs.com/concert/2baab248481a41aa97a93b3f7834ea18.png",
+   "colProjectImgUrl": "https://concert.oss-cn-shanghai.aliyuncs.com/concert/fccba69a68b141e0aa1e03de4f4f0423.png",
+   "squareProjectImgUrl": "https://concert.oss-cn-shanghai.aliyuncs.com/concert/4e0e425805c7496ab05ca49d37177c4b.png",
+   "projectMaxPrice": 120.0,
+   "projectMinPrice": 80.0,
+   "projectName": "【大师公益系列】阿姆斯特丹美泉宫室内乐团音乐会——巴赫与莫扎特跨越时代的对话 ",
+   "projectFullName": "",
+   "projectEnName": "",
+   "projectTypeId": "373",
+   "projectSeatType": 1,
+   "venueId": 1,
+   "venueName": "大厅",
+   "status": 2,
+   "startTime": 1789731000000,
+   "endTime": 1789736400000,
+   "baseData": "-",
+   "enabled": 1,
+   "bannerImgUrl": "https://concert.oss-cn-shanghai.aliyuncs.com/concert/33b4944adc1c4e75902284d20b2dabcf.png",
+   "activityProjectRowImgUrl": "",
+   "tags": "8,15",
+   "organisers": "凯迪拉克·上海音乐厅",
+   "enOrganisers": "",
+   "detail": "<p><span style=\"color: #ba372a;\"><strong><span style=\"font-size: 14px;\">*本场演出1.2米以下儿童谢绝入场</span></strong></span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3b3939;\">9月18日至19日，公益音乐会品牌“大师公益”系列迎来活跃于古乐界35余年的阿姆斯特丹美泉宫室内乐团，连续两晚登台上海音乐厅。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3b3939;\">9月18日，乐团以&quot;巴赫与莫扎特跨越时代的对话&quot;为题——在莫扎特四首长笛四重奏之间，穿插两首莫扎特改编巴赫之作，以弦乐与长笛的编制重写巴赫的管风琴与键盘赋格。</span></p><p>&nbsp;</p><p><strong>曲目单</strong></p><p>&nbsp;</p><p></p><section><p><span style=\"font-size: 14px; color: #3b3939;\">1.沃尔夫冈·阿玛多伊斯·莫扎特 W.A. Mozart</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">《G大调第二号长笛四重奏》，KV 285a</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">Quartet in G Major，KV 285a</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3b3939;\">2.沃尔夫冈·阿玛多伊斯·莫扎特 / 约翰·塞巴斯蒂安·巴赫 W.A. Mozart / J.S. Bach</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">《C小调慢板与赋格》（改编自巴赫管风琴奏鸣曲第2号，BWV 526）</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">(after J.S. Bach Organ sonata II, BWV 526)</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3b3939;\">3. 沃尔夫冈·阿玛多伊斯·莫扎特 W.A. Mozart</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">《C大调第三号长笛四重奏》，KV 285b</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">Quartet in C Major，KV 285b</span></p></section><section><p>&nbsp;</p></section><section><p><span style=\"font-size: 14px; color: #3b3939;\">——INTERMISSION——</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">中场休息</span></p></section><section><p>&nbsp;</p></section><section><p><span style=\"font-size: 14px; color: #3b3939;\">4. 沃尔夫冈·阿玛多伊斯·莫扎特 W.A. Mozart</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">《A大调第四号长笛四重奏》，KV 298</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">Quartet in A Major，KV 298</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3b3939;\">5. 沃尔夫冈·阿玛多伊斯·莫扎特 / 约翰·塞巴斯蒂安·巴赫 W.A. Mozart / J.S. Bach</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">《G小调慢板与赋格》（赋格改编自巴赫《平均律键盘曲集第二卷》G小调前奏曲与赋格，BWV 883）</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">Adagio and Fugue in G minor ( Fugue after J.S.Bach BWV 883 )</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3b3939;\">6. 沃尔夫冈·阿玛多伊斯·莫扎特 W.A. Mozart</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">《D大调第一号长笛四重奏》，KV 285</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">Quartet in D Major，KV 285</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3b3939;\">*曲目以现场演出为准</span></p></section><p></p><p>&nbsp;</p><p><strong>艺术家</strong></p><p>&nbsp;</p><p><strong><span style=\"font-size: 14px;\">阿姆斯特丹美泉宫室内乐团</span></strong></p><p><strong><span style=\"font-size: 14px;\">Ensemble Schönbrunn Amsterdam</span></strong></p><p><span style=\"font-size: 14px; color: #3b3939;\">阿姆斯特丹美泉宫室内乐团成立 35 年多来一直在古乐界享有盛誉。</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">其创始人马丁-鲁特（Marten Root）在结识了一批十分有实力的古乐演奏家们，以创新的方式演奏和录制知名曲目，同时也展示他在欧洲各地图书馆中发现的鲜为人知的高品质音乐作品。演奏曲目类型范围之广，从弗雷斯科巴尔迪（Frescobaldi）到德彪西（Debussy）等。</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">乐团的规模因曲目而异，从三重奏到九重奏。特别是在演奏和录制莫扎特的长笛协奏曲时，乐团甚至以小型室内乐团的形式演出。该乐团的多张唱片由 Globe Records 唱片公司发行。</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">&nbsp;</span></p><p><strong><span style=\"font-size: 14px;\">大提琴&nbsp;</span></strong></p><p><strong><span style=\"font-size: 14px;\">薇奥拉·德·霍格 </span></strong><strong><span style=\"font-size: 14px;\">Viola de Hoog</span></strong></p><p><strong><span style=\"font-size: 14px;\"><img src=\"https://concert.oss-cn-shanghai.aliyuncs.com/concert/7c62626c11df4e11963ffe905aa17a90.png\" width=\"657\" height=\"892\"/></span></strong></p><p><span style=\"font-size: 14px; color: #3b3939;\">薇奥拉出生于1955年9月16日，是一位多才多艺的音乐家，其杰出的国际音乐家生涯主要专注于古乐的舞台演绎。二十年来，她作为著名的荷兰勋伯格四重奏的大提琴家周游世界。其在阿姆斯特丹音乐学院跟随 Anner Bijlsma 完成学业后，她主要专注于室内乐演奏。薇奥拉在阿姆斯特丹、乌得勒支和不来梅音乐学院教授现代大提琴、巴洛克大提琴和室内乐。她成立了 Narratio，是一个用古乐器演奏贝多芬的弦乐作品的四重奏乐团。她录制的巴赫大提琴组曲和门德尔松大提琴组曲由 Vivat 唱片公司发行。1986 年，她入围了在巴黎举行的第一届巴洛克大提琴国际比赛。她曾与 Anima Eterna、Tafelmusik Toronto、Orchestre Révolutionnaire et Romantique、English Baroque Soloists、荷兰巴赫协会和 Concerto Köln 合作演出。薇奥拉目前担任Nieuwe Philharmonie Utrecht 和 The King&#39;s Consort 的首席大提琴。</span></p><p>&nbsp;</p><p><strong><span style=\"font-size: 14px;\">长笛</span></strong></p><p><strong><span style=\"font-size: 14px;\">马丁· 鲁特 </span></strong><strong><span style=\"font-size: 14px;\">Marten Root</span></strong></p><p><strong><span style=\"font-size: 14px;\"><img src=\"https://concert.oss-cn-shanghai.aliyuncs.com/concert/6bf080ae91d94a68814d60569c938d65.png\" width=\"657\" height=\"892\"/></span></strong></p><p><span style=\"font-size: 14px; color: #3b3939;\">马丁·鲁特出生于1956年3月7日，是研究十八和十九世纪古长笛与音乐演奏的顶尖长笛演奏家和研究者之一。他创建了比德迈尔管乐五重奏（Biedermeier Wind Quintet）和美泉宫乐团（Ensemble Schönbrunn）。除巴赫、库劳和莫扎特的长笛协奏曲外，他还录制了大量室内乐作品。马丁·鲁特与安纳-比尔斯马（Anner Bijlsma) 的Archibudelli 乐团合作，为 SONY 录制了巴赫的《第五勃兰登堡协奏曲》和《那不勒斯国王的嬉游曲》。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3b3939;\">马丁·鲁特担任荷兰巴赫室内乐团（Barokorkest van de Nederlandse Bachvereniging）长笛首席长达 30 多年。1992 年以来，他在由英国著名指挥家约翰·艾略特·加迪纳率领的革命与浪漫管弦乐团以及英国巴洛克独奏 家乐团中担任长笛首席。在与这些乐团合作录制的众多唱片中，可以听到马丁·鲁特演奏的曲目从巴赫到柏辽兹、舒曼、勃拉姆斯、威尔第和德彪西。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3b3939;\">马丁·鲁特在阿姆斯特丹音乐学院教授古长笛，并在德国不来梅音乐学院担任古长笛教授。他也曾在欧洲、美国、加拿大等多个国家举办大师班。</span></p><p>&nbsp;</p><p><strong><span style=\"font-size: 14px;\">小提琴</span></strong></p><p><strong><span style=\"font-size: 14px;\">西尔卡-丽莎-卡基宁-皮尔奇 </span></strong><strong><span style=\"font-size: 14px;\">Sirkka-Liisa Kaakinen-Pilch</span></strong></p><p><strong><span style=\"font-size: 14px;\"><img src=\"https://concert.oss-cn-shanghai.aliyuncs.com/concert/974e2d9d1c864d049e7340a80c446f41.png\" width=\"649\" height=\"881\"/></span></strong></p><p><span style=\"font-size: 14px; color: #3b3939;\">西尔卡-丽莎-卡基宁-皮尔奇，精通演奏各个时代的音乐，其中 1600-1800 年代的音乐作品居多。她除了会演奏中提琴外还精通柔音中提琴Viola da’amore，并在乐团中担任首席和领奏。</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">她曾与许多重要的欧洲乐团合作，如芬兰巴洛克乐团、18 世纪乐团、La Petite Bande、阿姆斯特丹巴洛克乐团、哥本哈根协奏曲乐团和香榭丽舍大街乐团。她担任 Collegium Vocale 领奏也已有十多年。</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">如今，她担任古乐交响乐团的指挥，并指挥多个爱乐乐团，与他们合作演奏的曲目大多来自巴洛克和古典时期。她的独奏曲目和唱片包括比伯的 16 首神秘奏鸣曲、J.S.巴赫的小提琴独奏作品，以及大量 16 和 17 世纪的小提琴独奏曲目。</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">西尔卡-丽莎-卡基宁-皮尔奇在赫尔辛基西贝柳斯学院教授小提琴和室内乐，在克拉科夫音乐学院担任古乐客座教授，并在坦佩雷应用科学大学担任小提琴讲师。</span></p><p>&nbsp;</p><p><strong><span style=\"font-size: 14px;\">中提琴&nbsp;</span></strong></p><p><strong><span style=\"font-size: 14px;\">多萝西娅-沃格尔 Dorothea Vogel</span></strong></p><p><img src=\"https://concert.oss-cn-shanghai.aliyuncs.com/concert/d92b689967fe4014a2e764e27ae43644.png\" width=\"607\" height=\"824\"/></p><p><span style=\"font-size: 14px; color: #3b3939;\">曾在温特图尔师从鲁道夫-韦伯, 先任教于卡迪夫的威尔士皇家音乐戏剧学院。</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">古斯塔夫-马勒青年交响乐团担任首席中提琴时，她对旅行产生了浓厚的兴趣，并获得奖学金前往美国皮博迪学院（Peabody Institute）师从保罗-科莱蒂（Paul Coletti），并在伦敦市政厅学院（Guildhall School）师从大卫-竹野（David Takeno）和米塞拉-康贝蒂（Micaela Comberti）（巴洛克中提琴），毕业时获得了令人羡慕的音乐会独奏证书。</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">室内乐一直是多萝西娅生活中的重要组成部分。16 岁时，她成立了自己的第一个弦乐四重奏乐团。在英国定居后，她离开了弦乐四重奏，在伦敦大多数交响乐团中担任自由中提琴手，同时还在 Kings Consort 和其他巴洛克乐团中担任首席中提琴手，工作十分繁忙。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3b3939;\">作为阿莱格里弦乐四重奏（Allegri String Quartet）的中提琴手，她二十年来一直忙于在英国和国外举办音乐会。</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">2015 年，她加入了荷兰 Narratio 四重奏乐团，该乐团的成立是为了用本真乐器演奏贝多芬的所有四重奏。</span></p><p><span style=\"font-size: 14px; color: #3b3939;\">最近，她录制了中提琴演奏的勃拉姆斯奏鸣曲，并与樱草钢琴四重奏合作录制了勃拉姆斯钢琴四重奏，两张专辑均由 Meridian 唱片公司发行。</span></p><p>&nbsp;</p><p><br/></p>",
+   "enDetail": "<p style=\"white-space: normal;\"><span style=\"color: rgb(59, 57, 57); font-size: 14px;\">1.W.A. Mozart</span></p><p></p><section><p><span style=\"font-size: 14px; color: rgb(59, 57, 57);\">Quartet in G Major，KV 285a</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: rgb(59, 57, 57);\">2.W.A. Mozart / J.S. Bach</span></p><p><span style=\"font-size: 14px; color: rgb(59, 57, 57);\">(after J.S. Bach Organ sonata II, BWV 526)</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: rgb(59, 57, 57);\">3. W.A. Mozart</span></p><p><span style=\"font-size: 14px; color: rgb(59, 57, 57);\">Quartet in C Major，KV 285b</span></p></section><section><p>&nbsp;</p></section><section><p><span style=\"font-size: 14px; color: rgb(59, 57, 57);\">——INTERMISSION——</span></p></section><section><p>&nbsp;</p></section><section><p><span style=\"font-size: 14px; color: rgb(59, 57, 57);\">4. W.A. Mozart</span></p><p><span style=\"font-size: 14px; color: rgb(59, 57, 57);\">Quartet in A Major，KV 298</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: rgb(59, 57, 57);\">5. W.A. Mozart / J.S. Bach</span></p><p><span style=\"font-size: 14px; color: rgb(59, 57, 57);\">Adagio and Fugue in G minor ( Fugue after J.S.Bach BWV 883 )</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: rgb(59, 57, 57);\">6. W.A. Mozart</span></p><p><span style=\"font-size: 14px; color: rgb(59, 57, 57);\">Quartet in D Major，KV 285</span></p></section><p></p><p><br/></p><p><br/></p>",
+   "artistImgUrl": "",
+   "buyNotice": "<p style=\"line-height: 1.5; text-align: justify;\"><span style=\"font-size: 14px; color: #7f7f7f;\"><span style=\"color: #2e2d2d;\">1.请合理安排您的行程，购票时请确认演出时间、地点、座位。</span><span style=\"color: #ba372a;\"><strong>演出票一经售出，恕不退换。</strong></span></span></p><p style=\"line-height: 1.5; text-align: justify;\"><span style=\"font-size: 14px; color: #2e2d2d;\">2. 因不可抗力及客观原因，导致演出不能正常进行，主办机构只负责退回官方渠道购买的门票，并返还相应购票金额，不承担任何其他损失。</span></p><p style=\"line-height: 1.5; text-align: justify;\"><span style=\"font-size: 14px; color: #2e2d2d;\">3. 请从官方正规渠道购票。保持票张完整、清洁。正（副）联缺失，或者擅自涂改、遮挡票面内容的，均视为无效废票谢绝入场。</span></p><p style=\"line-height: 1.5; text-align: justify;\"><span style=\"font-size: 14px; color: #7f7f7f;\">4.<span style=\"color: #ba372a;\"><strong> 一人一票，1.2米以下儿童谢绝入场</strong></span>。</span></p><p><span style=\"font-size: 14px; color: #2e2d2d;\">5. 对号入座，衣冠不整者、酗酒者谢绝入场。</span></p><p><span style=\"font-size: 14px; color: #2e2d2d;\">6. 特殊优惠票持有者，须出示有效身份证件并经核实后方可入场。</span></p><p><span style=\"font-size: 14px; color: #2e2d2d;\">7. 迟到观众请待幕间由工作人员安排入场。</span></p><p><span style=\"font-size: 14px; color: #2e2d2d;\">8. 请自觉配合安检，严禁携带危险物品、塑料袋、饮料及食品入场。剧场内严禁吸烟，禁止使用明火。</span></p><p><span style=\"font-size: 14px; color: #2e2d2d;\">9. 入场后请保持安静，演出期间请关闭手机或调至静音状态，文明观演。</span></p><p><span style=\"font-size: 14px; color: #2e2d2d;\">10. 未经许可，观众厅内请勿对演出进行摄影、摄像和录音。严禁使用闪光灯。</span></p><p style=\"line-height: 1.5;\"><br/><span style=\"font-size: 14px; color: #2e2d2d;\">上海音乐厅票务咨询：400-8918-182（</span><span style=\"font-size: 14px; color: #2e2d2d;\">时间：每天9:00-20:00）</span><br/><span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px; color: #3f3d3d;\">上海音乐厅监督电话：63868920<span style=\"color: rgb(46, 45, 45);\">（</span><span style=\"color: rgb(46, 45, 45);\">时间：工作日9:30-17:30）</span></span><br/><span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px; color: #3f3d3d;\">谢谢您的配合，祝您观演愉快！</span></p><p><br/></p>",
+   "isRecommend": true,
+   "descriptionId": "3",
+   "additionalInfo": "",
+   "category": 0,
+   "pointPay": false,
+   "mainTitle": "阿姆斯特丹美泉宫室内乐团音乐会——巴赫与莫扎特跨越时代的对话 ",
+   "subtitle": "【大师公益系列】",
+   "enMainTitle": "Special Priced Master Concert Ensemble Schönbrunn Amsterdam From Bach to Mozart",
+   "enSubtitle": "Special Priced Master Concert Ensemble Schönbrunn Amsterdam From Bach to Mozart",
+   "series": "",
+   "enSeries": "",
+   "monthQuarter": "",
+   "enMonthQuarter": "",
+   "evaluateUrl": "",
+   "goodDiscount": 0,
+   "canSales": 1
+  },
+  "eventDTOS": [
+   {
+    "startTime": 1789731000000,
+    "endTime": 1789736400000,
+    "name": "2026.9.18",
+    "enName": "2026.9.18",
+    "eventSaleState": 2,
+    "eventId": "1",
+    "eventLimitType": 0,
+    "eventPrices": [
+     {
+      "priceId": "1",
+      "priceName": "普通票",
+      "price": 80.0,
+      "priceColor": "#FD6566",
+      "zeroNoShow": 0
+     },
+     {
+      "priceId": "1",
+      "priceName": "普通票",
+      "price": 120.0,
+      "priceColor": "#FD6566",
+      "zeroNoShow": 0
+     }
+    ]
+   }
+  ],
+  "orderAllLimit": 20
+ },
+ "requestId": "7575b69ee79e4db9bcea137a8948f2b8"
+}

@@ -1,0 +1,112 @@
+# ==============================================================================
+# Chordins / chordin_event_crawler — .gitignore
+# S1-A2 Git ignore rule design & validation (2026-12-05)
+#
+# Scope: first git initialization. Keeps committed the canonical source
+# (sources/, pipeline/, models/, scripts/, tests/, fixtures/ + root drivers),
+# while excluding M4 formal deliveries, historical run evidence, SQLite
+# projections, temp/cache output, and agent personal environment.
+#
+# IMPORTANT AUDIT NOTES (do not "simplify" these away):
+#  * Fixtures under chordin_event_crawler/fixtures/ contain .html/.json/.js/.ndjson
+#    used by offline tests. These MUST be committed. Therefore there are NO
+#    global `*.html` / `*.json` / `*.ndjson` ignore rules. Data is excluded only
+#    via directory-level rules below (M4_*, run dirs, evidence dirs).
+#  * Root reports (`*.md`) are real documents (A/B/C set per S1-A1) and are NOT
+#    ignored here. Whether D/E reports are committed is a git-add decision at
+#    A3, not a .gitignore concern.
+# ==============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. Python caches / bytecode / test caches (recursive, any directory)
+# -----------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.python-version
+*.log
+
+# -----------------------------------------------------------------------------
+# 2. SQLite / DB projections (recursive) — all are recomputable projections
+# -----------------------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.db
+
+# -----------------------------------------------------------------------------
+# 3. M4 formal deliveries & validation/rendered output (repo root)
+# -----------------------------------------------------------------------------
+/M4_S3_RUNS/
+/M4_S3_CURRENT/
+/M4_S2_validation_output/
+/M4_S3_validation_output/
+/M4_S5_S2_rendered/
+
+# -----------------------------------------------------------------------------
+# 4. Root historical run / evidence / recon / temp directories
+#    (all root hidden entries are runtime/evidence; none is source)
+# -----------------------------------------------------------------------------
+# hidden run dirs produced by real-run scripts
+/._m7_*/
+/.m4_*/
+/.m6_*/
+/.m7_*/
+/.phase2_*/
+/.smh_*/
+/.beijing_music_hall_run_*/
+/.recon_*/
+/.pytest_cache/
+# hidden scratch files at root
+/._*
+# underscore-prefixed evidence / recon dirs at root
+/_m7_*/
+/_mct_recon/
+/_recon_tmp/
+/_shcm_recon/
+/_wu_case_e_evidence/
+# root scratch scrape note (M6 NCPA URL-enumeration evidence)
+/_m6_ncpa_url.txt
+/beijing_recon/
+/bj_rec/
+/bjrecon/
+/chordin_recon/
+/recon/
+
+# -----------------------------------------------------------------------------
+# 5. Stale alternate root (m4_s5_s1_root_sIVxcE)
+#    Keep publish_driver.py (referenced by code); exclude only its DATA.
+# -----------------------------------------------------------------------------
+/m4_s5_s1_root_sIVxcE/M4_S3_RUNS/
+/m4_s5_s1_root_sIVxcE/M4_S3_CURRENT/
+/m4_s5_s1_root_sIVxcE/M5_S2_S1_S2/
+/m4_s5_s1_root_sIVxcE/M5_S2_S3/
+/m4_s5_s1_root_sIVxcE/consume_result*.json
+/m4_s5_s1_root_sIVxcE/consume_stderr*.txt
+
+# -----------------------------------------------------------------------------
+# 6. Nested canonical source tree (chordin_event_crawler/) — scratch evidence
+#    Keep sources/, pipeline/, models/, tests/, fixtures/ and pyproject/etc.
+# -----------------------------------------------------------------------------
+/chordin_event_crawler/_recon_tmp/
+/chordin_event_crawler/_ev.txt
+/chordin_event_crawler/_wt.txt
+/chordin_event_crawler/_projdesp_struct.txt
+/chordin_event_crawler/_review_leyou_out.txt
+/chordin_event_crawler/.pytest_cache/
+# inactive pre-fix source backups (not the active adapter)
+/chordin_event_crawler/sources/*.py.*
+
+# -----------------------------------------------------------------------------
+# 7. Agent personal environment & credentials (defensive; normally outside repo)
+# -----------------------------------------------------------------------------
+.claude/
+.claude.json
+.codex/
+.codex/
+.auth.toml
+auth.json
+*.pem
+*.key
+.env
+.env.*

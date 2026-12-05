@@ -1,0 +1,106 @@
+{
+ "code": 20000,
+ "msg": "响应成功",
+ "data": {
+  "project": {
+   "id": 689,
+   "createDate": 1787824286000,
+   "modifyDate": 1787824397000,
+   "updatedBy": "18696515011",
+   "projectId": "-",
+   "projectImgUrl": "https://concert.oss-cn-shanghai.aliyuncs.com/concert/44c6fd68c08b411eaa177ea560e68f0e.png",
+   "colProjectImgUrl": "https://concert.oss-cn-shanghai.aliyuncs.com/concert/54cdc59c0abc48ecb36997624839ed32.png",
+   "squareProjectImgUrl": "https://concert.oss-cn-shanghai.aliyuncs.com/concert/0bc435b7c5f041a5865575b72403b561.png",
+   "projectMaxPrice": 480.0,
+   "projectMinPrice": 80.0,
+   "projectName": "本杰明·格罗夫纳钢琴独奏音乐会 ",
+   "projectFullName": "",
+   "projectEnName": "",
+   "projectTypeId": "371",
+   "projectSeatType": 1,
+   "venueId": 1,
+   "venueName": "大厅",
+   "status": 2,
+   "startTime": 1791027000000,
+   "endTime": 1791032400000,
+   "baseData": "-",
+   "enabled": 1,
+   "bannerImgUrl": "https://concert.oss-cn-shanghai.aliyuncs.com/concert/0a37684639e34c77b14094c8fd546f4d.png",
+   "activityProjectRowImgUrl": "",
+   "tags": "15",
+   "organisers": "凯迪拉克·上海音乐厅",
+   "enOrganisers": "",
+   "detail": "<p><span style=\"font-size: 14px; color: #3c3a3a;\">10月3日，<span style=\"color: #ba372a;\"><strong>入选《留声机》“历史50大钢琴家”</strong></span>的英国钢琴家本杰明·格罗夫纳将与上海音乐厅的观众首次见面。2024年，格罗夫纳曾在上海举办独奏音乐会，当时好评如潮，此次<span style=\"color: #ba372a;\"><strong>中国大陆仅此一站</strong></span>。音乐会将带来莫扎特、贝多芬、李斯特、肖邦四位作曲家的经典之作，以纯粹的钢琴独奏演绎，为沪上乐迷献上一场国庆专属的古典之夜。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3c3a3a;\">本杰明·格罗夫纳是一位享誉国际的独奏家与室内乐演奏家，他凭借极致精湛的演绎水准，成功入选权威古典杂志《留声机》“历史50大钢琴家”，跻身世界顶级钢琴演奏家行列。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3c3a3a;\">2011年，年纪轻轻的格罗夫纳成功签约迪卡唱片（Decca Classics），成为该品牌史上最年轻的英国签约钢琴家，也是近60年来首位签约的英国钢琴家。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3c3a3a;\">格罗夫纳的唱片作品涵盖独奏、室内乐及协奏曲，广受赞誉，曾获得“年度震撼奖”“凯西莉亚奖”“年度金音叉奖”和《留声机》大奖等多个重要奖项。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3c3a3a;\">他常年与克利夫兰管弦乐团、芝加哥交响乐团、波士顿交响乐团、莱比锡布商大厦管弦乐团等乐团合作，携手众多知名指挥家登上国际一线舞台。与此同时，他始终深耕公益领域，担任音乐慈善机构形象大使，以音乐传递温暖，兼具艺术高度与人文温度。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3c3a3a;\">本场音乐会是本年度唯一一次在中国大陆聆听本杰明·格罗夫纳演绎的机会，曲目编排上展现了格罗夫纳对德奥古典与浪漫主义作品的深刻理解。</span></p><p>&nbsp;</p><p><strong>曲目单</strong></p><p><strong><span style=\"font-size: 14px;\">沃尔夫冈·阿玛多伊斯·莫扎特</span></strong></p><p><strong><span style=\"font-size: 14px;\">Wolfgang Amadeus Mozart</span></strong></p><p><span style=\"font-size: 14px; color: #3e3c3c;\">降B大调钢琴奏鸣曲, K.333</span></p><p><span style=\"font-size: 14px; color: #3e3c3c;\">Piano Sonata in B-flat major, K.333</span></p><p>&nbsp;</p><p><strong><span style=\"font-size: 14px;\">路德维希·凡·贝多芬</span></strong></p><p><strong><span style=\"font-size: 14px;\">Ludwig van Beethoven</span></strong></p><p><span style=\"font-size: 14px; color: #3e3c3c;\">升C小调第十四钢琴奏鸣曲“月光”，作品27号第2首</span></p><p><span style=\"font-size: 14px; color: #3e3c3c;\">Piano Sonata No.14 in C-sharp minor, Op.27 No.2, “Moonlight”</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3e3c3c;\">—— 中场休息 ——</span></p><p>&nbsp;</p><p><strong><span style=\"font-size: 14px;\">亚历山大·斯克里亚宾</span></strong></p><p><strong><span style=\"font-size: 14px;\">Alexander Scriabin</span></strong></p><p><span style=\"font-size: 14px; color: #3e3c3c;\">升G小调第二钢琴奏鸣曲，作品19号</span></p><p><span style=\"font-size: 14px; color: #3e3c3c;\">Sonata No. 2 in G-sharp minor, Op. 19</span></p><p>&nbsp;</p><p><strong><span style=\"font-size: 14px;\">弗朗茨·李斯特</span></strong></p><p><strong><span style=\"font-size: 14px;\">Franz Liszt</span></strong></p><p><span style=\"font-size: 14px; color: #3e3c3c;\">《彼特拉克十四行诗》第104首, S. 161 No.5</span></p><p><span style=\"font-size: 14px; color: #3e3c3c;\">Sonetto 104 del Petrarca, S. 161 No.5</span></p><p>&nbsp;</p><p><strong><span style=\"font-size: 14px;\">弗里德里克·肖邦</span></strong></p><p><strong><span style=\"font-size: 14px;\">Frédéric Chopin</span></strong></p><p><span style=\"font-size: 14px; color: #3e3c3c;\">降B小调第二钢琴奏鸣曲，作品35号</span></p><p><span style=\"font-size: 14px; color: #3e3c3c;\">Piano Sonata No.2 in B-flat minor, Op.35</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3e3c3c;\">*全场为纯音乐，无歌词</span></p><p></p><section><section><p><span style=\"font-size: 14px; color: #3c3a3a;\">*曲目以现场为准</span></p><p>&nbsp;</p><p><strong>艺术家</strong></p><p><span style=\"font-size: 14px; color: #3c3a3a;\">&nbsp;</span></p><p><strong><span style=\"font-size: 14px;\">本杰明·格罗夫纳</span></strong></p><p><strong><span style=\"font-size: 14px;\">Benjamin Grosvenor</span></strong></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3c3a3a;\"><img src=\"https://concert.oss-cn-shanghai.aliyuncs.com/concert/4a03aa81394f461ca2223a3fab44d623.png\"/></span></p><p><span style=\"font-size: 14px; color: #3c3a3a;\">“顶级的钢琴演奏技艺”（《波士顿古典评论》）</span></p><p><span style=\"font-size: 14px; color: #3c3a3a;\">“格罗夫纳是真正的实力派”（《金融时报》）</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3c3a3a;\">英国钢琴家本杰明·格罗夫纳是一位享誉国际的独奏家与室内乐演奏家，这一点也体现在他与 Decca Classics 唱片公司合作推出的丰富录音作品中。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3c3a3a;\">在2025/26乐季中，本杰明首次与瑞典广播交响乐团合作（演出贝多芬第一钢琴协奏曲），并与斯卡拉爱乐乐团、圣地亚哥交响乐团、伯明翰市交响乐团以及瑞士意大利语区管弦乐团合作演奏拉威尔《G大调钢琴协奏曲》；此外，他随英国爱乐乐团展开英国巡演，以施特劳斯《滑稽曲》为该团80周年纪念乐季画上句号。他重返阿姆斯特丹皇家音乐厅，与约翰·威尔逊指挥的伦敦管弦乐团（Sinfonia of London）首次合作登台。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3c3a3a;\">他此前合作过协奏曲的乐团包括美国克利夫兰管弦乐团、芝加哥交响乐团、波士顿交响乐团、NHK交响乐团、莱比锡布商大厦管弦乐团、柏林德意志交响乐团、法国国家交响乐团以及意大利圣切契利亚国立音乐学院管弦乐团。在英国，本杰明与伦敦所有主要乐团均有合作，并经常亮相BBC逍遥音乐节，包括开幕夜和闭幕夜。他不仅在皇家阿尔伯特音乐厅举办过独奏音乐会，其在逍遥音乐节的协奏曲演出涵盖了包括贝多芬、肖邦、李斯特、布索尼、肖斯塔科维奇和布里顿在内的诸多作曲家的作品。本杰明合作过的指挥家包括马林·阿尔索普、陈以琳、爱德华·加德纳、帕沃·雅尔维、娜塔莉·施图茨曼等。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3c3a3a;\">本杰明的独奏音乐会足迹遍及东京、柏林、华沙、巴比肯中心、南岸中心、威格莫尔音乐厅，以及鲁尔钢琴音乐节和拉罗克-当泰龙国际钢琴音乐节。上个乐季，他曾作为特邀艺术家在巴黎香榭丽舍剧院演出，并于2024年首演了布雷特·迪恩创作的《致敬李斯特》。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3c3a3a;\">2011年，本杰明签约Decca Classics，成为该公司史上最年轻的英国音乐家，同时也是近60年来首位签约的英国钢琴家。他的唱片作品涵盖独奏、室内乐及协奏曲，广受赞誉，曾获得“年度震撼奖”“凯西莉亚奖”“年度金音叉奖”和《留声机》大奖等多个重要奖项。他最近发行的专辑收录了肖邦的钢琴独奏作品。</span></p><p>&nbsp;</p><p><span style=\"font-size: 14px; color: #3c3a3a;\">本杰明还是“音乐大师”（Music Masters）慈善机构的形象大使，该机构致力于让所有儿童，无论背景如何，都能接受音乐教育，倡导多元与包容。</span></p></section></section><p></p><p>&nbsp;</p><p><br/></p>",
+   "enDetail": "",
+   "artistImgUrl": "",
+   "enContent": "<p style=\"white-space: normal;\"><strong><span style=\"font-size: 14px;\">Wolfgang Amadeus Mozart</span></strong></p><p style=\"white-space: normal;\"><span style=\"font-size: 14px; color: rgb(62, 60, 60);\">Piano Sonata in B-flat major, K.333</span></p><p style=\"white-space: normal;\"><br/></p><p style=\"white-space: normal;\"><strong><span style=\"font-size: 14px;\">Ludwig van Beethoven</span></strong></p><p style=\"white-space: normal;\"><span style=\"font-size: 14px; color: rgb(62, 60, 60);\">Piano Sonata No.14 in C-sharp minor, Op.27 No.2, “Moonlight”</span></p><p style=\"white-space: normal;\">&nbsp;</p><p style=\"white-space: normal;\"><span style=\"font-size: 14px; color: rgb(62, 60, 60);\">—— 中场休息 ——</span></p><p style=\"white-space: normal;\"><br/></p><p style=\"white-space: normal;\"><strong><span style=\"font-size: 14px;\">Alexander Scriabin</span></strong></p><p style=\"white-space: normal;\"><span style=\"font-size: 14px; color: rgb(62, 60, 60);\">Sonata No. 2 in G-sharp minor, Op. 19</span></p><p style=\"white-space: normal;\"><br/></p><p style=\"white-space: normal;\"><strong><span style=\"font-size: 14px;\">Franz Liszt</span></strong></p><p style=\"white-space: normal;\"><span style=\"font-size: 14px; color: rgb(62, 60, 60);\">Sonetto 104 del Petrarca, S. 161 No.5</span></p><p style=\"white-space: normal;\"><br/></p><p style=\"white-space: normal;\"><strong><span style=\"font-size: 14px;\">Frédéric Chopin</span></strong></p><p style=\"white-space: normal;\"><span style=\"font-size: 14px; color: rgb(62, 60, 60);\">Piano Sonata No.2 in B-flat minor, Op.35</span></p>",
+   "buyNotice": "<p style=\"line-height: 1.5; text-align: justify;\"><span style=\"font-size: 14px; color: #7f7f7f;\"><span style=\"color: #2e2d2d;\">1.请合理安排您的行程，购票时请确认演出时间、地点、座位。</span><span style=\"color: #ba372a;\"><strong>演出票一经售出，恕不退换。</strong></span></span></p><p style=\"line-height: 1.5; text-align: justify;\"><span style=\"font-size: 14px; color: #2e2d2d;\">2. 因不可抗力及客观原因，导致演出不能正常进行，主办机构只负责退回官方渠道购买的门票，并返还相应购票金额，不承担任何其他损失。</span></p><p style=\"line-height: 1.5; text-align: justify;\"><span style=\"font-size: 14px; color: #2e2d2d;\">3. 请从官方正规渠道购票。保持票张完整、清洁。正（副）联缺失，或者擅自涂改、遮挡票面内容的，均视为无效废票谢绝入场。</span></p><p style=\"line-height: 1.5; text-align: justify;\"><span style=\"font-size: 14px; color: #7f7f7f;\">4.<span style=\"color: #ba372a;\"><strong> 一人一票，1.2米以下儿童谢绝入场</strong></span>。</span></p><p><span style=\"font-size: 14px; color: #2e2d2d;\">5. 对号入座，衣冠不整者、酗酒者谢绝入场。</span></p><p><span style=\"font-size: 14px; color: #2e2d2d;\">6. 特殊优惠票持有者，须出示有效身份证件并经核实后方可入场。</span></p><p><span style=\"font-size: 14px; color: #2e2d2d;\">7. 迟到观众请待幕间由工作人员安排入场。</span></p><p><span style=\"font-size: 14px; color: #2e2d2d;\">8. 请自觉配合安检，严禁携带危险物品、塑料袋、饮料及食品入场。剧场内严禁吸烟，禁止使用明火。</span></p><p><span style=\"font-size: 14px; color: #2e2d2d;\">9. 入场后请保持安静，演出期间请关闭手机或调至静音状态，文明观演。</span></p><p><span style=\"font-size: 14px; color: #2e2d2d;\">10. 未经许可，观众厅内请勿对演出进行摄影、摄像和录音。严禁使用闪光灯。</span></p><p style=\"line-height: 1.5;\"><br/><span style=\"font-size: 14px; color: #2e2d2d;\">上海音乐厅票务咨询：400-8918-182（</span><span style=\"font-size: 14px; color: #2e2d2d;\">时间：每天9:00-20:00）</span><br/><span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px; color: #3f3d3d;\">上海音乐厅监督电话：63868920<span style=\"color: rgb(46, 45, 45);\">（</span><span style=\"color: rgb(46, 45, 45);\">时间：工作日9:30-17:30）</span></span><br/><span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px; color: #3f3d3d;\">谢谢您的配合，祝您观演愉快！</span></p>",
+   "isRecommend": true,
+   "descriptionId": "3",
+   "additionalInfo": "",
+   "category": 0,
+   "pointPay": false,
+   "mainTitle": "本杰明·格罗夫纳钢琴独奏音乐会 ",
+   "subtitle": "",
+   "enMainTitle": "Benjamin Grosvenor piano recital",
+   "enSubtitle": "",
+   "series": "",
+   "enSeries": "",
+   "monthQuarter": "",
+   "enMonthQuarter": "",
+   "evaluateUrl": "",
+   "goodDiscount": 0,
+   "canSales": 1
+  },
+  "eventDTOS": [
+   {
+    "startTime": 1791027000000,
+    "endTime": 1791032400000,
+    "name": "2026.10.3",
+    "enName": "2026.10.3",
+    "eventSaleState": 2,
+    "eventId": "1",
+    "eventLimitType": 0,
+    "eventPrices": [
+     {
+      "priceId": "1",
+      "priceName": "普通票",
+      "price": 180.0,
+      "priceColor": "#FD6566",
+      "zeroNoShow": 0
+     },
+     {
+      "priceId": "1",
+      "priceName": "普通票",
+      "price": 280.0,
+      "priceColor": "#FD6566",
+      "zeroNoShow": 0
+     },
+     {
+      "priceId": "1",
+      "priceName": "普通票",
+      "price": 380.0,
+      "priceColor": "#FD6566",
+      "zeroNoShow": 0
+     },
+     {
+      "priceId": "1",
+      "priceName": "普通票",
+      "price": 480.0,
+      "priceColor": "#FD6566",
+      "zeroNoShow": 0
+     },
+     {
+      "priceId": "1",
+      "priceName": "普通票",
+      "price": 80.0,
+      "priceColor": "#FD6566",
+      "zeroNoShow": 0
+     }
+    ]
+   }
+  ],
+  "orderAllLimit": 20
+ },
+ "requestId": "0bf791e664384d3ebf052f98f156b0c7"
+}

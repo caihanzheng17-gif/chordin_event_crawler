@@ -1,0 +1,19 @@
+{
+  "retrieved_at": "2026-09-13T21:30:00+00:00",
+  "endpoint": "https://www.shsymphony.com/thvendor/symphony/program/getTicketPriceList.xhtml",
+  "request": {
+    "method": "POST",
+    "headers": {
+      "cmpappkey": "shsymphonyPC"
+    },
+    "body": {}
+  },
+  "fixture_kind": "REAL_FIXTURE",
+  "response": {
+    "msg": "项目Id不能为空！",
+    "errcode": "1102",
+    "data": null,
+    "success": false
+  },
+  "note": "Confirmed endpoint. Requires projectId before returning prices; empty body returns errcode 1102 '项目Id不能为空'. No projectId available (see report)."
+}

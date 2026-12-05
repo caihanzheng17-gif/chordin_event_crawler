@@ -1,0 +1,44 @@
+{
+  "code": 200,
+  "data": {
+    "records": [
+      {
+        "translatorFile": "piano-recital-286852",
+        "title": "未来大师：钢琴独奏音乐会",
+        "subjectCode": "concert",
+        "subjectName": "音乐会",
+        "venueName": "上海东方艺术中心",
+        "address": "上海市浦东新区丁香路425号",
+        "district": "浦东新区",
+        "dateTimer": "2026-09-27~2026-09-27",
+        "description": "钢琴独奏音乐会"
+      },
+      {
+        "translatorFile": "symphony-multi-date-123456",
+        "title": "上海交响音乐会",
+        "subjectCode": "concert",
+        "subjectName": "音乐会",
+        "venueName": "捷豹上海交响音乐厅",
+        "address": "上海市徐汇区复兴中路1380号",
+        "district": "徐汇区",
+        "dateTimer": "2026-09-16~2026-09-16,2026-09-18~2026-09-18"
+      },
+      {
+        "translatorFile": "undated-concert-789012",
+        "title": "取消 未来演出",
+        "subjectCode": "concert",
+        "subjectName": "音乐会",
+        "venueName": "上海音乐厅",
+        "address": "",
+        "district": "",
+        "dateTimer": "6月12日 19:30-21:00"
+      }
+    ],
+    "total": 3,
+    "pages": 1,
+    "current": 1,
+    "size": 100
+  },
+  "fixture_kind": "SYNTHETIC_FIXTURE",
+  "_cleanup_note": "Annotated during fixture cleanup 2026-09-13. Content is hand-crafted test rows (e.g. slugs 'piano-recital-286852', '上海音乐厅' with '6月12日 19:30-21:00') and is NOT a captured HTTP response. Added explicit SYNTHETIC_FIXTURE marker because none was previously present. Raw records left byte-for-byte intact."
+}

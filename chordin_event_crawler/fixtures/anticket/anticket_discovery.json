@@ -1,0 +1,27 @@
+{
+  "errcode": "0000",
+  "data": [
+    {
+      "id": 22557,
+      "cnName": "一个人的古典——巴拉蒂演绎巴赫无伴奏小提琴奏鸣曲与组曲（091926）",
+      "stadiumName": "上海大剧院",
+      "venueName": "中剧场",
+      "startTime": "2026-09-19 19:30:00",
+      "endTime": "2026-09-19 21:05:00",
+      "minPrice": 100.0,
+      "maxPrice": 380.0,
+      "stadiumCityName": "上海市"
+    },
+    {
+      "id": 22676,
+      "cnName": "一息春风—《剑来》动画国漫音乐会（091926）",
+      "stadiumName": "上海大剧院",
+      "venueName": "大剧场",
+      "startTime": "2026-09-19 14:30:00",
+      "endTime": "2026-09-19 21:00:00",
+      "minPrice": 100.0,
+      "maxPrice": 880.0,
+      "stadiumCityName": "上海市"
+    }
+  ]
+}

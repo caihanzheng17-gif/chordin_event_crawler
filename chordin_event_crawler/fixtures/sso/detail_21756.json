@@ -1,0 +1,16 @@
+{
+  "code": 200,
+  "data": {
+    "programId": "21756",
+    "cnName": "交响音乐会：贝多芬与柴可夫斯基",
+    "fullCnName": "上海交响乐团 2026 音乐会",
+    "startTime": "2026-09-18 19:30",
+    "endTime": "2026-09-18 21:30",
+    "stadiumName": "捷豹上海交响音乐厅",
+    "venueName": "主厅",
+    "stadiumCityCode": "310000",
+    "programKey": "sso-21756",
+    "castList": "<div>指挥：余隆</div><p>小提琴独奏：宁峰</p><p>演奏：上海交响乐团</p>",
+    "programInfo": "<p>贝多芬：C大调第一交响曲，作品21<br><strong>柴可夫斯基：e小调第五交响曲，作品64</strong></p>"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "//": "Source-information lifecycle probe frequency config (Task C §六).",
+  "//note": "Frequencies are config — never hardcoded in collection logic. A daily Windows Task Scheduler run of `run_source_tracker.py --due` respects these intervals and no-ops sources not yet due.",
+  "gzdjy": {
+    "enabled": true,
+    "interval_days": 7,
+    "//category": "地方剧院（广州大剧院）默认每 7 天"
+  },
+  "cpo": {
+    "enabled": true,
+    "interval_days": 7,
+    "//category": "地方乐团（中国爱乐）默认每 7 天"
+  },
+  "//future": {
+    "shoac": {"enabled": false, "interval_days": 7},
+    "xinghai": {"enabled": false, "interval_days": 7},
+    "gso": {"enabled": false, "interval_days": 7},
+    "szso": {"enabled": false, "interval_days": 7},
+    "szyyt": {"enabled": false, "interval_days": 7},
+    "szdjy": {"enabled": false, "interval_days": 7},
+    "sso": {"enabled": false, "interval_days": 7},
+    "official_approval": {"enabled": false, "interval_days": 30}
+  }
+}

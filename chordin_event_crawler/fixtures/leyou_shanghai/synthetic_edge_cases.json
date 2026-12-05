@@ -1,0 +1,54 @@
+{
+  "marker": "SYNTHETIC_FIXTURE",
+  "_warning": "THESE ARE SYNTHETIC TEST CASES, NOT REAL HTTP RESPONSES. They mirror the Meet-in-Shanghai discovery record shape (fields: title/venueName/district/address/dateTimer/subjectName/subjectCode/translatorFile) purely to exercise downstream pipeline edge cases. Never load into production storage. They are hand-written, clearly-labelled, and intentionally NOT marked REAL.",
+  "shape_of": "fixtures/leyou_shanghai/page_*.json records",
+  "cases": {
+    "empty_list": {
+      "_desc": "A discovery response whose records is an empty array (usable for 'no matches' handling tests).",
+      "data": []
+    },
+    "missing_fields": {
+      "_desc": "A record with several fields missing/null — tests tolerance to partial data from the Discovery layer.",
+      "data": [
+        { "title": "某钢琴独奏音乐会", "venueName": null, "district": null, "address": null, "dateTimer": null, "subjectName": "音乐会", "subjectCode": "concert", "translatorFile": "some-piano-recital" }
+      ]
+    },
+    "multi_date_range": {
+      "_desc": "A record whose dateTimer bundles MULTIPLE concrete dates as comma-separated date-pairs (4 dates shown). Tests session/date expansion.",
+      "data": [
+        { "title": "某交响乐团音乐季 系列音乐会", "venueName": "捷豹上海交响音乐厅", "district": "徐汇区", "address": "上海市徐汇区复兴中路1380号", "dateTimer": "2026-10-19~2026-10-19,2026-10-20~2026-10-20,2026-10-21~2026-10-21,2026-10-22~2026-10-22", "subjectName": "音乐会", "subjectCode": "concert", "translatorFile": "series-four-dates" }
+      ]
+    },
+    "duplicate_records": {
+      "_desc": "The SAME record appearing twice (identical translatorFile) — tests whether the Discovery layer or downstream dedup collapses it.",
+      "data": [
+        { "title": "贝多芬第五交响曲音乐会", "venueName": "上海东方艺术中心", "district": "浦东新区", "address": "上海市浦东新区丁香路425号", "dateTimer": "2026-09-16~2026-09-16", "subjectName": "音乐会", "subjectCode": "concert", "translatorFile": "duplicate-beethoven-five" },
+        { "title": "贝多芬第五交响曲音乐会", "venueName": "上海东方艺术中心", "district": "浦东新区", "address": "上海市浦东新区丁香路425号", "dateTimer": "2026-09-16~2026-09-16", "subjectName": "音乐会", "subjectCode": "concert", "translatorFile": "duplicate-beethoven-five" }
+      ]
+    },
+    "invalid_date": {
+      "_desc": "A record with a malformed dateTimer that cannot be a real ISO date — tests downstream date parsing tolerance.",
+      "data": [
+        { "title": "某音乐会", "venueName": "贺绿汀音乐厅", "district": "徐汇区", "address": "上海市徐汇区汾阳路20号", "dateTimer": "2026-13-40~2026-99-99", "subjectName": "音乐会", "subjectCode": "concert", "translatorFile": "invalid-date-case" }
+      ]
+    },
+    "yearless_chinese_date_with_time": {
+      "_desc": "Rare observed format '6月12日 19:30-21:00' carrying an actual clock time but no year — tests year-hint / time extraction handling.",
+      "data": [
+        { "title": "某大师班音乐会", "venueName": "上海文化广场", "district": "黄浦区", "address": "上海市黄浦区复兴中路597号", "dateTimer": "6月12日 19:30-21:00", "subjectName": "音乐会", "subjectCode": "concert", "translatorFile": "yearless-time-case" }
+      ]
+    },
+    "non_classical": {
+      "_desc": "A clearly non-classical pop/film concert title — tests NON_CLASSICAL classification path on real record shape.",
+      "data": [
+        { "title": "流行金曲巡回演唱会", "venueName": "上海文化广场", "district": "黄浦区", "address": "上海市黄浦区复兴中路597号", "dateTimer": "2026-11-15~2026-11-15", "subjectName": "演唱会音乐节", "subjectCode": "concert-music-festival", "translatorFile": "pop-tour-concert" }
+      ]
+    },
+    "outside_shanghai_address": {
+      "_desc": "An address clearly outside Shanghai — tests city-scope filtering / district handling for a not-SH event.",
+      "data": [
+        { "title": "某交响音乐会（外省市）", "venueName": "外地某音乐厅", "district": "OtherCity", "address": "浙江省杭州市某路1号", "dateTimer": "2026-12-01~2026-12-01", "subjectName": "音乐会", "subjectCode": "concert", "translatorFile": "outside-shanghai-case" }
+      ]
+    }
+  }
+}

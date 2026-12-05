@@ -1,0 +1,10 @@
+{
+  "code": "1002",
+  "data": null,
+  "errors": [
+    "项目不存在或未上架，稍后再来看看吧"
+  ],
+  "ext": {},
+  "state": "FAIL",
+  "success": false
+}
