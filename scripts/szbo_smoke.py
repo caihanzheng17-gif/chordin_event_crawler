@@ -26,9 +26,9 @@ from datetime import date
 sys.path.insert(0, ".")
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="ignore")
 
-from sources import szbo  # noqa: E402
-from models.event import DataStatus, MusicScope  # noqa: E402
-from pipeline import audit_log  # noqa: E402
+from chordins_core.sources import szbo  # noqa: E402
+from chordins_core.models.event import DataStatus, MusicScope  # noqa: E402
+from chordins_core.pipeline import audit_log  # noqa: E402
 
 _PACE = 0.6  # seconds between prices calls (service rate-limits rapid posts)
 

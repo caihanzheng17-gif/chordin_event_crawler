@@ -37,9 +37,9 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from sources.wu_promotion import (  # noqa: E402
+from chordins_core.sources.wu_promotion import (  # noqa: E402
     SOURCE_NAME,
     WuPromotionError,
     _group_from_title,
@@ -50,7 +50,7 @@ from sources.wu_promotion import (  # noqa: E402
     parse_article,
     parse_homepage_windows,
 )
-from pipeline import audit_log  # noqa: E402
+from chordins_core.pipeline import audit_log  # noqa: E402
 
 _CITY_LABEL = {"上海": "Shanghai", "广州": "Guangzhou", "深圳": "Shenzhen"}
 

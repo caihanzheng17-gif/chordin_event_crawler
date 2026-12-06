@@ -71,7 +71,7 @@ _PKG_ROOT = (Path(__file__).resolve().parent.parent / "chordin_event_crawler")
 if str(_PKG_ROOT) not in sys.path:
     sys.path.insert(0, str(_PKG_ROOT))
 
-from pipeline import bridge_candidate, candidate_export  # noqa: E402
+from chordins_core.pipeline import bridge_candidate, candidate_export  # noqa: E402
 
 
 # ---------------------------------------------------------------------------

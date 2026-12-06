@@ -9,9 +9,9 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from sources.anticket import (
+from chordins_core.sources.anticket import (
     AnticketError,
     discover,
     fetch_detail,

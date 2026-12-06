@@ -26,11 +26,11 @@ import sys
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
-_CODE_ROOT = Path(__file__).resolve().parents[1] / "chordin_event_crawler"
+_CODE_ROOT = Path(__file__).resolve().parents[1]
 if str(_CODE_ROOT) not in sys.path:
     sys.path.insert(0, str(_CODE_ROOT))
 
-from sources import gd_whly_approval as gd  # noqa: E402
+from chordins_core.sources import gd_whly_approval as gd  # noqa: E402
 
 
 DETAIL_PREFIX = "https://whly.gd.gov.cn/audit_newspjggg/content/post_"
@@ -169,7 +169,7 @@ def _write_csv(out_dir: Path, candidates: List[gd.ApprovalCandidate]) -> Path:
 
 
 def _default_fixtures_dir() -> Path:
-    return _CODE_ROOT / "fixtures" / "gd_whly_approval"
+    return _CODE_ROOT / "chordins_core" / "fixtures" / "gd_whly_approval"
 
 
 def main(argv=None) -> int:

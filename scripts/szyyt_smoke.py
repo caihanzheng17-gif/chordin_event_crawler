@@ -6,7 +6,7 @@ import sys
 
 sys.path.insert(0, "chordin_event_crawler")
 
-from sources.szyyt import BASE_URL, SOURCE_NAME, build_event, crawl, discover, fetch, parse_detail  # noqa: E402
+from chordins_core.sources.szyyt import BASE_URL, SOURCE_NAME, build_event, crawl, discover, fetch, parse_detail  # noqa: E402
 
 
 def main():

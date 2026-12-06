@@ -11,7 +11,7 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 try:  # tolerate CJK / ¥ on a GBK Windows console
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -27,7 +27,7 @@ def main():
     args = parser.parse_args()
     today = datetime.date.fromisoformat(args.today) if args.today else None
 
-    from sources.beijing_music_hall import build_events, fetch_list
+    from chordins_core.sources.beijing_music_hall import build_events, fetch_list
 
     months = [args.month] if args.month else ["2026-10", "2026-11", "2026-12"]
     events = []

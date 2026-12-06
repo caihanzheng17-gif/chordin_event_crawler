@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chordins-core"
+version = "0.1.0"
+description = "Chordins Core — classical-music event discovery adapters, pipeline, and tests"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools]
+
+# Canonical layout: the unified namespace package lives under chordins_core/.
+# Its code sub-packages (models/pipeline/sources) ship in the wheel.
+[tool.setuptools.packages.find]
+include = ["chordins_core", "chordins_core.models", "chordins_core.pipeline", "chordins_core.sources"]
+exclude = ["chordins_core.fixtures", "chordins_core.fixtures.*"]
+
+# fixtures boundary: chordins_core/fixtures carries offline/test sample data
+# (json/html/xlsx) and helper modules for in-repo tests and offline runs.
+# It stays in the repo and is resolved from the repo filesystem (via the
+# repo-root sys.path used by scripts/tests and the editable install), but it is
+# intentionally NOT a distributed package: it is excluded from package
+# discovery above so that NO fixture files are part of the formal
+# `chordins-core` wheel.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

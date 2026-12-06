@@ -64,13 +64,13 @@ from pathlib import Path
 # --- resolve the package / scripts roots relative to THIS file --------------
 SCRIPTS = Path(__file__).resolve().parent
 ROOT = SCRIPTS.parent
-PKG = ROOT / "chordin_event_crawler"
+PKG = ROOT
 for d in (str(PKG), str(SCRIPTS)):
     if d not in sys.path:
         sys.path.insert(0, d)
 
-from pipeline import audit_log  # noqa: E402
-from pipeline import recommendation_filter as rf  # noqa: E402
+from chordins_core.pipeline import audit_log  # noqa: E402
+from chordins_core.pipeline import recommendation_filter as rf  # noqa: E402
 import run_m4_s3_recommendations as rm  # noqa: E402
 
 # The SHOAC real run captured 2026-11-26 (immutable audit evidence).

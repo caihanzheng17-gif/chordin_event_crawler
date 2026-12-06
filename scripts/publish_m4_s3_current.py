@@ -43,14 +43,14 @@ from pathlib import Path
 # --- Resolve paths relative to THIS file (stable, CWD-independent). ---------
 # This script lives at <project_root>/scripts/, so parents[1] == project root.
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "chordin_event_crawler"
+PKG = ROOT
 SCRIPTS = ROOT / "scripts"
 
 sys.path.insert(0, str(PKG))
 sys.path.insert(0, str(SCRIPTS))
 
 import run_m4_s3_recommendations as rm  # noqa: E402
-from pipeline import recommendation_filter as rf  # noqa: E402
+from chordins_core.pipeline import recommendation_filter as rf  # noqa: E402
 
 RUNS_DIR_NAME = "M4_S3_RUNS"
 CURRENT_DIR_NAME = "M4_S3_CURRENT"

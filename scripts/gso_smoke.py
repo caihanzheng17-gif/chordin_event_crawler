@@ -22,8 +22,8 @@ from datetime import date
 sys.path.insert(0, ".")
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="ignore")
 
-from sources import gso  # noqa: E402
-from models.event import DataStatus, MusicScope  # noqa: E402
+from chordins_core.sources import gso  # noqa: E402
+from chordins_core.models.event import DataStatus, MusicScope  # noqa: E402
 
 
 def main() -> int:

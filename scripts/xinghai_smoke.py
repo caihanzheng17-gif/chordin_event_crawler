@@ -20,10 +20,10 @@ import os
 import sys
 from collections import Counter
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from models.event import DataStatus, MusicScope, TicketStatus  # noqa: E402
-from sources.xinghai import (  # noqa: E402
+from chordins_core.models.event import DataStatus, MusicScope, TicketStatus  # noqa: E402
+from chordins_core.sources.xinghai import (  # noqa: E402
     CANONICAL_VENUE,
     SOURCE_NAME,
     crawl_program,
@@ -32,7 +32,7 @@ from sources.xinghai import (  # noqa: E402
     fetch_schedule_dates,
     fetch_sessions,
 )
-from pipeline import audit_log  # noqa: E402
+from chordins_core.pipeline import audit_log  # noqa: E402
 
 
 def _can_encode(ch: str, encoding: str) -> bool:
@@ -140,7 +140,7 @@ def main(argv=None) -> int:
     _safe_print("  Guangzhou=", sum(1 for p in programs if p.city == "广州"))
 
     # --- Drill-down ----------------------------------------------------------
-    from sources.xinghai import DiscoveredProgram
+    from chordins_core.sources.xinghai import DiscoveredProgram
     by_id = {p.program_id: p for p in programs}
     events = []
     exceptions = 0

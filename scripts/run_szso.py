@@ -62,14 +62,13 @@ from pathlib import Path
 
 
 # --- Resolve the package root relative to THIS file (stable, CWD-independent).
-_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
-                                          "chordin_event_crawler"))
+_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if _CODE_ROOT not in sys.path:
     sys.path.insert(0, _CODE_ROOT)
 
-from pipeline import audit_log  # noqa: E402
-from pipeline import sqlite_store  # noqa: E402
-from sources import szso  # noqa: E402
+from chordins_core.pipeline import audit_log  # noqa: E402
+from chordins_core.pipeline import sqlite_store  # noqa: E402
+from chordins_core.sources import szso  # noqa: E402
 
 # Route A: the existing interface does not expose the specific discovery
 # termination reason (cap_reached / page_error_break / empty_page_end); all are
@@ -116,7 +115,7 @@ def _detail_slug(name: str) -> str | None:
 
 
 def _default_fixtures_dir() -> Path:
-    return Path(_CODE_ROOT) / "fixtures" / "szso"
+    return Path(_CODE_ROOT) / "chordins_core" / "fixtures" / "szso"
 
 
 def _load_offline(fixtures_dir: Path):

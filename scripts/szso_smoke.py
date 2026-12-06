@@ -27,11 +27,11 @@ import sys
 from collections import Counter
 from datetime import date
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="ignore")
 
-from sources import szso  # noqa: E402
-from models.event import MusicScope  # noqa: E402
+from chordins_core.sources import szso  # noqa: E402
+from chordins_core.models.event import MusicScope  # noqa: E402
 
 
 def main() -> int:

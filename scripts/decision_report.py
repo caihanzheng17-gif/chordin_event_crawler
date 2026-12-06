@@ -30,12 +30,12 @@ from pathlib import Path
 from typing import Any, Optional
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
-_PKG_ROOT = _REPO_ROOT / "chordin_event_crawler"
+_PKG_ROOT = _REPO_ROOT
 for _path in (_REPO_ROOT, _PKG_ROOT):
     if str(_path) not in sys.path:
         sys.path.insert(0, str(_path))
 
-from pipeline import review_log  # noqa: E402
+from chordins_core.pipeline import review_log  # noqa: E402
 
 # Frozen process-exit mapping for the two durability semantics (B0-S1 / S3
 # contract): 5A -> 5, 5B -> 7. This read-only report never reaches them (no

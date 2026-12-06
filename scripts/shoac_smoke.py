@@ -12,10 +12,10 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from sources import shoac  # noqa: E402
-from sources.shoac import discover, fetch_discovery, fetch_show_detail, parse_show_detail_to_events  # noqa: E402
+from chordins_core.sources import shoac  # noqa: E402
+from chordins_core.sources.shoac import discover, fetch_discovery, fetch_show_detail, parse_show_detail_to_events  # noqa: E402
 
 
 def main():

@@ -27,6 +27,11 @@ __pycache__/
 .python-version
 *.log
 
+# Python package build artifacts (editable install / wheel builds)
+build/
+dist/
+*.egg-info/
+
 # -----------------------------------------------------------------------------
 # 2. SQLite / DB projections (recursive) — all are recomputable projections
 # -----------------------------------------------------------------------------
@@ -94,7 +99,9 @@ __pycache__/
 /chordin_event_crawler/_projdesp_struct.txt
 /chordin_event_crawler/_review_leyou_out.txt
 /chordin_event_crawler/.pytest_cache/
-# inactive pre-fix source backups (not the active adapter)
+# inactive pre-fix source backups (not the active adapter) — under chordins_core/
+# after the S2 package migration
+/chordins_core/sources/*.py.*
 /chordin_event_crawler/sources/*.py.*
 
 # -----------------------------------------------------------------------------

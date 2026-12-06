@@ -38,7 +38,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "chordin_event_crawler"
+PKG = ROOT
 if str(PKG) not in sys.path:
     sys.path.insert(0, str(PKG))
 

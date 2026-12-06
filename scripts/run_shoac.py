@@ -74,14 +74,13 @@ from pathlib import Path
 from typing import Optional
 
 # --- Resolve the package root relative to THIS file (stable, CWD-independent).
-_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
-                                          "chordin_event_crawler"))
+_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if _CODE_ROOT not in sys.path:
     sys.path.insert(0, _CODE_ROOT)
 
-from pipeline import audit_log  # noqa: E402
-from pipeline import sqlite_store  # noqa: E402
-from sources import shoac  # noqa: E402
+from chordins_core.pipeline import audit_log  # noqa: E402
+from chordins_core.pipeline import sqlite_store  # noqa: E402
+from chordins_core.sources import shoac  # noqa: E402
 
 
 # Route-A style: SHOAC single-page Discovery does not expose a distinct
@@ -225,7 +224,7 @@ def _parse_today(value) -> date:
 
 
 def _default_fixtures_dir() -> Path:
-    return Path(_CODE_ROOT) / "fixtures" / "shoac"
+    return Path(_CODE_ROOT) / "chordins_core" / "fixtures" / "shoac"
 
 
 def _args(argv=None):

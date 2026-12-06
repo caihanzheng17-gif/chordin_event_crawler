@@ -12,7 +12,7 @@ import os
 import sys
 import json
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 try:  # tolerate CJK on a GBK Windows console
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -23,7 +23,7 @@ except Exception:
 def main():
     import datetime
     from collections import Counter
-    from sources.cpo import (
+    from chordins_core.sources.cpo import (
         fetch_homepage, discover_program_links, fetch_program_page,
         parse_program_page, program_to_event,
         _marker, _parse_cn_datetime, _is_past_event_date,

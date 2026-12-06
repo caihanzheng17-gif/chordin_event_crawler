@@ -7,11 +7,11 @@ import sys
 from pathlib import Path
 from typing import Any, Optional
 
-_PKG_ROOT = Path(__file__).resolve().parent.parent / "chordin_event_crawler"
+_PKG_ROOT = Path(__file__).resolve().parent.parent
 if str(_PKG_ROOT) not in sys.path:
     sys.path.insert(0, str(_PKG_ROOT))
 
-from pipeline import review_log  # noqa: E402
+from chordins_core.pipeline import review_log  # noqa: E402
 
 _PROCESS_EXIT_CODES = {
     review_log.EXIT_REPLACED_NOT_DURABLE: 5,

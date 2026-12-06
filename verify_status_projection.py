@@ -10,8 +10,8 @@ import sys, sqlite3, json, tempfile, shutil
 from pathlib import Path
 from collections import Counter
 sys.path.insert(0, 'chordin_event_crawler')
-from pipeline import sqlite_store, recommend, recommendation_filter as rf
-from models.event import Event
+from chordins_core.pipeline import sqlite_store, recommend, recommendation_filter as rf
+from chordins_core.models.event import Event
 
 TODAY_STR = sys.argv[2] if len(sys.argv) > 2 else "2026-12-04"
 TARGETS = {"0657d77ad1d46068", "81e69f3fcae92663", "4b72d73821e58a51",

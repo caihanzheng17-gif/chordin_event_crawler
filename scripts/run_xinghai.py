@@ -45,14 +45,13 @@ import sys
 from datetime import date, datetime
 from pathlib import Path
 
-_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
-                                          "chordin_event_crawler"))
+_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if _CODE_ROOT not in sys.path:
     sys.path.insert(0, _CODE_ROOT)
 
-from pipeline import audit_log  # noqa: E402
-from pipeline import sqlite_store  # noqa: E402
-from sources import xinghai  # noqa: E402
+from chordins_core.pipeline import audit_log  # noqa: E402
+from chordins_core.pipeline import sqlite_store  # noqa: E402
+from chordins_core.sources import xinghai  # noqa: E402
 
 _DISCOVERY_STATUS = "UNKNOWN"  # flat getHotProgramList; no paging termination signal
 
@@ -130,7 +129,7 @@ def _parse_today(value) -> date:
 
 
 def _default_fixtures_dir() -> Path:
-    return Path(_CODE_ROOT) / "fixtures" / "xinghai"
+    return Path(_CODE_ROOT) / "chordins_core" / "fixtures" / "xinghai"
 
 
 def _args(argv=None):

@@ -41,12 +41,12 @@ import sys
 from datetime import date
 from pathlib import Path
 
-_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if _CODE_ROOT not in sys.path:
     sys.path.insert(0, _CODE_ROOT)
 
-from pipeline import audit_log, sqlite_store  # noqa: E402
-from sources import verbier_festival  # noqa: E402
+from chordins_core.pipeline import audit_log, sqlite_store  # noqa: E402
+from chordins_core.sources import verbier_festival  # noqa: E402
 
 
 # Formal source uses the REAL programme URL.  Offline replaces only the HTML
@@ -69,7 +69,7 @@ class _OfflineFixture:
 
 
 def _default_fixtures_dir() -> Path:
-    return Path(_CODE_ROOT) / "fixtures" / "verbier_festival"
+    return Path(_CODE_ROOT) / "chordins_core" / "fixtures" / "verbier_festival"
 
 
 def _collect_events(fetcher, source_url: str, today: date):

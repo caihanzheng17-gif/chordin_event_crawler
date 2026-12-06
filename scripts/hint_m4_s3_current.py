@@ -52,11 +52,11 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 # --- Paths relative to THIS file (stable, CWD-independent). -----------------
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "chordin_event_crawler"
+PKG = ROOT
 if str(PKG) not in sys.path:
     sys.path.insert(0, str(PKG))
 
-from pipeline import bridge_candidate  # noqa: E402
+from chordins_core.pipeline import bridge_candidate  # noqa: E402
 
 CSV_NAME = "m4_s3_recommendations.csv"
 MANIFEST_NAME = "m4_s3_manifest.json"

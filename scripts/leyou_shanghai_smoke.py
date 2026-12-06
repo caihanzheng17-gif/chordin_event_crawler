@@ -7,9 +7,9 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from sources.leyou_shanghai import LeyouShanghaiError, fetch_page, records_to_events
+from chordins_core.sources.leyou_shanghai import LeyouShanghaiError, fetch_page, records_to_events
 
 
 def main():

@@ -18,9 +18,9 @@ import json
 import re
 from datetime import date
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from sources.cnso import (  # noqa: E402
+from chordins_core.sources.cnso import (  # noqa: E402
     CNSOError,
     articles_to_events,
     discover_article_urls,
@@ -28,7 +28,7 @@ from sources.cnso import (  # noqa: E402
     LIST_PATH,
     parse_article, extract_concert, _DATE_RE, _BEIJING_VENUE, _year_hint,
 )
-from pipeline.build_event import build_event
+from chordins_core.pipeline.build_event import build_event
 
 try:  # tolerate CJK on a GBK Windows console
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")

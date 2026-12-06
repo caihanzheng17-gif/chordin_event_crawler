@@ -3,9 +3,9 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from sources.sso import (
+from chordins_core.sources.sso import (
     SSOError,
     build_events,
     discover,

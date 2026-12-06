@@ -11,7 +11,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "chordin_event_crawler"
+PKG = ROOT
 
 
 def inspect_inputs(inputs):
@@ -70,7 +70,7 @@ def run(inputs, output_dir):
         if db.exists() or Path(str(db)+".tmp").exists(): raise RuntimeError("temporary DB path unexpectedly exists")
         import sys
         sys.path.insert(0,str(PKG))
-        from pipeline import sqlite_store
+        from chordins_core.pipeline import sqlite_store
         result=sqlite_store.rebuild(inp,db)
         uri=db.resolve().as_uri()+"?mode=ro"
         conn=sqlite3.connect(uri,uri=True)

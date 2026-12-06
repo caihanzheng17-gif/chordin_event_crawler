@@ -22,10 +22,10 @@ import sys
 
 # Make the package importable when run from the repo root (mirrors the other
 # scripts/*.py convention).
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from models.event import Event, DataStatus, MusicScope, TicketStatus, EventStatus  # noqa: E402
-from pipeline import quality  # noqa: E402
+from chordins_core.models.event import Event, DataStatus, MusicScope, TicketStatus, EventStatus  # noqa: E402
+from chordins_core.pipeline import quality  # noqa: E402
 
 ISSUE_LABELS = {
     "missing_date": "缺日期",

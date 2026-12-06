@@ -30,7 +30,7 @@ from datetime import datetime, timezone
 
 BASE_URL = "https://api1.meet-in-shanghai.net/api/place/public/page"
 FIXTURE_DIR = os.path.join(
-    os.path.dirname(__file__), "..", "chordin_event_crawler", "fixtures", "leyou_shanghai"
+    os.path.dirname(__file__), "..", "chordins_core", "fixtures", "leyou_shanghai"
 )
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"

@@ -27,15 +27,15 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "chordin_event_crawler"
+PKG = ROOT
 SCRIPTS = ROOT / "scripts"
 
 sys.path.insert(0, str(PKG))
 sys.path.insert(0, str(SCRIPTS))
 # Reuse the M4-S2 read-path helpers (inspect_inputs gate) without re-implementing.
 import run_m4_s2_read_path as m4s2  # noqa: E402
-from pipeline import recommendation_filter as rf  # noqa: E402
-from pipeline import sqlite_store  # noqa: E402
+from chordins_core.pipeline import recommendation_filter as rf  # noqa: E402
+from chordins_core.pipeline import sqlite_store  # noqa: E402
 
 
 def read_recommendable_rows(inputs, db):

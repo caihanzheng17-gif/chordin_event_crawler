@@ -17,12 +17,12 @@ import sys
 from datetime import date
 from pathlib import Path
 
-_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if _CODE_ROOT not in sys.path:
     sys.path.insert(0, _CODE_ROOT)
 
-from pipeline import audit_log, sqlite_store  # noqa: E402
-from sources import cpo  # noqa: E402
+from chordins_core.pipeline import audit_log, sqlite_store  # noqa: E402
+from chordins_core.sources import cpo  # noqa: E402
 
 
 # Default season-schedule article (2026-27). Overridable via --season-url.
@@ -43,7 +43,7 @@ class _OfflineFixture:
 
 
 def _default_fixtures_dir() -> Path:
-    return Path(_CODE_ROOT) / "fixtures" / "cpo"
+    return Path(_CODE_ROOT) / "chordins_core" / "fixtures" / "cpo"
 
 
 def _collect_events(fetcher, season_url: str, today: date):

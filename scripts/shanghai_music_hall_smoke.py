@@ -11,9 +11,9 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from sources.shanghai_music_hall import (  # noqa: E402
+from chordins_core.sources.shanghai_music_hall import (  # noqa: E402
     MusicHallError,
     build_events,
     fetch_detail,

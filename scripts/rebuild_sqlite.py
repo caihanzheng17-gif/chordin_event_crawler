@@ -29,7 +29,7 @@ from pathlib import Path
 sys.path.insert(0, ".")
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="ignore")
 
-from pipeline import sqlite_store  # noqa: E402
+from chordins_core.pipeline import sqlite_store  # noqa: E402
 
 
 def _args(argv=None):

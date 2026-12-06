@@ -11,7 +11,7 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 try:  # tolerate CJK on a GBK Windows console
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -22,7 +22,7 @@ except Exception:
 def main():
     import datetime
     from collections import Counter
-    from sources.beijing_tourism import (
+    from chordins_core.sources.beijing_tourism import (
         fetch_article, _extract_cs_article, _xlsx_url, fetch_xlsx,
         parse_xlsx, rows_to_events,
     )

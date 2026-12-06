@@ -15,9 +15,9 @@ import os
 import sys
 import io
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "chordin_event_crawler"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from sources.kajimoto import (  # noqa: E402
+from chordins_core.sources.kajimoto import (  # noqa: E402
     SOURCE_NAME,
     KajimotoError,
     build_events_from_project,

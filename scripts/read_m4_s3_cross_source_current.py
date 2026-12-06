@@ -51,7 +51,7 @@ from pathlib import Path
 from typing import Dict, Optional, Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "chordin_event_crawler"
+PKG = ROOT
 
 sys.path.insert(0, str(PKG))
 sys.path.insert(0, str(ROOT / "scripts"))

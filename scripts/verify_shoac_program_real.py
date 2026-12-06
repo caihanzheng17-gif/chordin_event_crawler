@@ -27,14 +27,13 @@ import os
 import sys
 from pathlib import Path
 
-_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
-                                          "chordin_event_crawler"))
+_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if _CODE_ROOT not in sys.path:
     sys.path.insert(0, _CODE_ROOT)
 
-from pipeline import audit_log  # noqa: E402
-from pipeline import sqlite_store  # noqa: E402
-from sources import shoac  # noqa: E402
+from chordins_core.pipeline import audit_log  # noqa: E402
+from chordins_core.pipeline import sqlite_store  # noqa: E402
+from chordins_core.sources import shoac  # noqa: E402
 
 # The single qualifying live sample (verified 2026-12-02): 拉赫玛尼诺夫之夜.
 PROJECT_ID = "1321484064917864448"

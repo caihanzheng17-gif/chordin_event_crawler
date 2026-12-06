@@ -64,11 +64,11 @@ ROOT = Path(__file__).resolve().parents[1]
 # matcher's MATCHING_RULE_VERSION (read-only import; never modified). Any other
 # / missing / unknown version is treated as non-authoritative and the sidecar is
 # rejected (the caller falls back to passthrough, never guessing a match).
-_PKG = ROOT / "chordin_event_crawler"
+_PKG = ROOT
 if str(_PKG) not in sys.path:
     sys.path.insert(0, str(_PKG))
 
-from pipeline.cross_source_matching import MATCHING_RULE_VERSION  # noqa: E402
+from chordins_core.pipeline.cross_source_matching import MATCHING_RULE_VERSION  # noqa: E402
 
 _EXIT = {"OK": 0, "CSV_INVALID": 2, "CSV_EMPTY": 3, "CSV_UNWRITABLE": 4,
          "OUTPUT_INSIDE_ARCHIVE": 5, "SIDECAR_INVALID": 6}

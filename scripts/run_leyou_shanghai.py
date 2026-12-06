@@ -79,14 +79,13 @@ from pathlib import Path
 
 
 # --- Resolve the package root relative to THIS file (stable, CWD-independent).
-_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
-                                          "chordin_event_crawler"))
+_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if _CODE_ROOT not in sys.path:
     sys.path.insert(0, _CODE_ROOT)
 
-from pipeline import audit_log  # noqa: E402
-from pipeline import sqlite_store  # noqa: E402
-from sources import leyou_shanghai as leyou  # noqa: E402
+from chordins_core.pipeline import audit_log  # noqa: E402
+from chordins_core.pipeline import sqlite_store  # noqa: E402
+from chordins_core.sources import leyou_shanghai as leyou  # noqa: E402
 
 
 # ---------------------------------------------------------------------------

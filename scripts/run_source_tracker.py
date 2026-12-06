@@ -31,12 +31,12 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Dict, Optional
 
-_CODE_ROOT = Path(__file__).resolve().parents[1] / "chordin_event_crawler"
+_CODE_ROOT = Path(__file__).resolve().parents[1]
 if str(_CODE_ROOT) not in sys.path:
     sys.path.insert(0, str(_CODE_ROOT))
 
-from pipeline import source_tracker as st  # noqa: E402
-from sources import probes  # noqa: E402
+from chordins_core.pipeline import source_tracker as st  # noqa: E402
+from chordins_core.sources import probes  # noqa: E402
 
 DEFAULT_CONFIG = {
     # Task C §六 default frequencies (configurable, never in collection logic).

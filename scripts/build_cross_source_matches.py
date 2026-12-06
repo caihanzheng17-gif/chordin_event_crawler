@@ -32,12 +32,12 @@ from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 # --- Paths relative to THIS file (stable, CWD-independent). -----------------
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "chordin_event_crawler"
+PKG = ROOT
 if str(PKG) not in sys.path:
     sys.path.insert(0, str(PKG))
 
-from pipeline import audit_log  # noqa: E402
-from pipeline.cross_source_matching import (  # noqa: E402
+from chordins_core.pipeline import audit_log  # noqa: E402
+from chordins_core.pipeline.cross_source_matching import (  # noqa: E402
     SAME_EVENT,
     POSSIBLE_MATCH,
     MATCHING_RULE_VERSION,
