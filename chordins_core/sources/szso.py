@@ -59,7 +59,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from html import unescape
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 from urllib.request import Request, urlopen
 
 from chordins_core.models.event import Event, EventStatus, TicketStatus
