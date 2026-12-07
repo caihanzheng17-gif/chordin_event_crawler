@@ -54,6 +54,12 @@ def _assert_honest_provenance(events):
 # --- adapters with a verified per-event URL ---------------------------------
 
 def test_ncpa_carries_verified_concert_hall_url():
+    # NCPA calendar Discovery path carries the OFFICIAL ticketing column page
+    # https://www.chncpa.org/ycgp_220/ (演出购票栏目页, verified HTTP 200) as its
+    # source_url, NOT a per-event detail page. The per-event /ycxm/...html link
+    # cannot be derived from any reachable source (M6 fix: the earlier
+    # product_id-in-ycxm-slot URLs were HTTP 404 on every row), so the honest
+    # provenance surface is the column page — see tests/test_ncpa_calendar.py.
     from datetime import date
     from chordins_core.sources.ncpa import calendar_to_events, parse_calendar
     raw = _load("ncpa", "calendar_2026_10.json")
@@ -64,8 +70,7 @@ def test_ncpa_carries_verified_concert_hall_url():
     assert events
     for ev in events:
         assert ev.source == "NCPA"
-        assert ev.source_url.startswith("https://www.chncpa.org/ycxm/")
-        assert ev.source_url.endswith(".html")
+        assert ev.source_url == "https://www.chncpa.org/ycgp_220/"
 
 
 def test_music_hall_carries_verified_detail_url():
