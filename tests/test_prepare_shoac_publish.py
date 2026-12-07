@@ -12,6 +12,7 @@ All offline; no network, no publish, no current_run change.
 """
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -102,7 +103,9 @@ def test_city_literal_mismatch_causes_needs_review():
         "event_name": ev["event_name"], "program": None,
         "performers": None, "ticket_status": ev["ticket_status"],
     }
-    today = rf.local_today("上海")
+    # Pin the window baseline so the fixed fixture date (2026-12-03) stays
+    # inside the 30-day window regardless of the real wall-clock date.
+    today = date(2026, 11, 20)
 
     base["city"] = "上海市"
     raw = rf.classify(dict(base), today)
