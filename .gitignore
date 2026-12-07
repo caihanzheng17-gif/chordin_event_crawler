@@ -24,8 +24,12 @@ __pycache__/
 *.py[cod]
 *.so
 .pytest_cache/
-.python-version
 *.log
+# project virtual environment (never commit; created per-machine via uv/pip)
+.venv/
+venv/
+env/
+.venv
 
 # Python package build artifacts (editable install / wheel builds)
 build/
