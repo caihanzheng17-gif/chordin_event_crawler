@@ -17,6 +17,8 @@ import re
 import sqlite3
 from pathlib import Path
 
+import pytest
+
 # ---------------------------------------------------------------------------
 # 方案 A' rules (mirrored inline; NOT applied to frozen source)
 # ---------------------------------------------------------------------------
@@ -148,7 +150,24 @@ def _events():
 def _quoted(prog):
     return set(re.findall(r"《[^》]+》", prog)) if prog else set()
 
+def _require_ndjson():
+    """Skip 验证 C's NDJSON-backed tests when the local S6 run NDJSON is
+    absent. The file lives only on the machine that produced the S6 run (it is
+    git-ignored and never checked into the repo), so these tests are local
+    integration regressions: when the data is present they run for real;
+    otherwise we skip rather than fail on a missing environment. We guard on
+    file existence only — never on content, platform name or exception."""
+    if not _NDJSON.is_file():
+        pytest.skip(f"local S6 NDJSON missing: {_NDJSON}")
+
+def _require_sqlite():
+    """Skip 验证 C's SQLite-backed test when the local S6 run SQLite is absent
+    (same local-integration rationale as :func:`_require_ndjson`)."""
+    if not _SQLITE.is_file():
+        pytest.skip(f"local S6 SQLite missing: {_SQLITE}")
+
 def test_C_all_28_retain_real_tracks_and_no_new_empty():
+    _require_ndjson()
     evs = _events()
     assert len(evs) == 28
     empties = 0
@@ -169,6 +188,7 @@ def test_C_all_28_retain_real_tracks_and_no_new_empty():
     assert losses == [], losses
 
 def test_C_four_problem_events_noise_cleared():
+    _require_ndjson()
     evs = _events()
     for name, ej in evs.items():
         if any(k in name for k in ["香港影视金曲", "意大利爱乐", "席夫"]):
@@ -179,6 +199,7 @@ def test_C_four_problem_events_noise_cleared():
             assert _quoted(ej["program"]) <= _quoted(r), name  # all real tracks kept
 
 def test_C_dup_events_collapse_to_single():
+    _require_ndjson()
     evs = _events()
     for name in ["翩跹琴舞——扬·利谢茨基钢琴独奏音乐会",
                  "维也纳圆舞曲乐团新年音乐会"]:
@@ -186,6 +207,7 @@ def test_C_dup_events_collapse_to_single():
         assert r is not None and r.count("；") == 0, (name, r)
 
 def test_C_recommendable_count_unchanged_at_22():
+    _require_sqlite()
     con = sqlite3.connect("file:" + str(_SQLITE).replace("\\", "/") + "?mode=ro", uri=True)
     rec = [r for r in con.execute("select is_recommendable from events") if r[0]]
     con.close()
