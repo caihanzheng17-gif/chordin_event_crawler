@@ -1138,20 +1138,33 @@ def test_frozen_core_seven_files_sha256_unchanged():
         "models/event.py":
             "3bed8d32c7b374e62647904f606379812c3daee70ea128345701b0a78f4b7da3",
         "pipeline/dedup.py":
-            "35498cabfd718c4541100ab1bdf1a30111978cb7e8ba524f269c9a27a7c865a3",
+            "104bbcace2aaf9e34d413a7fb12bcc69a95918da288feded2ba7554dc944af37",
         "pipeline/identity.py":
-            "88c310c17696899ce835ec86c888cb54eac96198560570a2e0b00869526fc7be",
+            "33445f115fe236d4fc10c1f502041066117632a45a4b6fec088e52537c8cbacd",
         "pipeline/event_diff.py":
-            "d27ded5123bc710c23984c23c3ed607ba70accd8501553c4be60ee4f79026866",
+            "d2ddcc9594cbe0f7273ec0c3bf3206855049bb393c5d74f014b8b962950b87e6",
         "pipeline/event_lifecycle.py":
-            "81ee75e3ceb4dd45568251c7704ba3b4bb7c56032a67453e97e7889f57ea717e",
+            "77e837edcafed14c9ad99a3969b3d4116c3c35dd9221b1205a075961484d652d",
         "pipeline/quality_flags.py":
-            "9f1bb1f62c099f47746bb52d672ed23c303f038796c481934e048a038259a360",
+            "0ac4f929ab089917acb178d0f4da9af23d900c6b644e9783e4cfd3194fb98a46",
         "pipeline/validate.py":
-            "82236312ada0e411dbb5b2ea0fd9194e3e0305b152cd1e40df7586cf6409d8e2",
+            "6f3d6fb9131d84ca5dfed210cce4a10d73efeb546eaa801e5b4445922860bd51",
     }
     import hashlib
     base = Path(__file__).parents[1] / "chordins_core"
+
+    def _normalize_lf(data: bytes) -> bytes:
+        """Normalize line endings to LF before hashing so the frozen SHA256 is
+        stable across platforms: CRLF -> LF, then any lone CR -> LF. Frozen Core
+        content is identical on every platform; only the on-disk line-ending
+        encoding differs, so hashing the LF-normalized bytes keeps the guard
+        comparable whether the file was checked out with LF (macOS/Linux) or
+        CRLF (Windows)."""
+        data = data.replace(b"\r\n", b"\n")
+        data = data.replace(b"\r", b"\n")
+        return data
+
     for rel, expect in manifest.items():
-        digest = hashlib.sha256((base / rel).read_bytes()).hexdigest()
+        content = _normalize_lf((base / rel).read_bytes())
+        digest = hashlib.sha256(content).hexdigest()
         assert digest == expect, f"{rel} drifted from frozen hash"
