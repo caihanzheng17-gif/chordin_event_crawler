@@ -11,6 +11,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -156,7 +157,9 @@ def test_success_via_frozen_publisher(tmp_path):
     data.mkdir()
     p = data / "szso.ndjson"
     _ndjson(p, "szso", "run-szso-1", on_sale=True)
-    pub.publish([(p, "szso", "REAL_RUNTIME")], root, today=None,
+    # Pin the window baseline so the fixed fixture date (2026-11-22) stays
+    # inside the 30-day window regardless of the real wall-clock date.
+    pub.publish([(p, "szso", "REAL_RUNTIME")], root, today=date(2026, 11, 20),
                 delivery_id="d1")
 
     res = rd.read_current(root)
