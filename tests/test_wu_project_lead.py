@@ -62,15 +62,16 @@ def test_project_leads_are_not_events():
 
 
 def test_slider_separates_announced_from_confirmed():
-    """Gerstein (news_1436) has confirmed 广州+深圳 but NOT 上海; the project
-    still exists (announced) with the other two cities at ANNOUNCED stage."""
+    """Gerstein (news_1436) names SH on the 22nd / GZ on the 24th / SZ on the 26th;
+    each city's stop is confirmed (上海 via the 凯迪拉克•上海音乐厅 alias), so all
+    three are STOP_CONFIRMED on the project."""
     leads = P.discover_project_feed(HOME, {"1436": _NEWS["1436"]})
     ger = _by_group(leads, "Kirill Gerstein")
     assert len(ger) == 1, "one project per tour even when article carries multiple cities"
     mat = ger[0].city_maturity
     assert mat["广州"] == P.STAGE_STOP_CONFIRMED
     assert mat["深圳"] == P.STAGE_STOP_CONFIRMED
-    assert mat["上海"] == P.STAGE_ANNOUNCED
+    assert mat["上海"] == P.STAGE_STOP_CONFIRMED
 
 
 def test_per_city_maturity_is_independent():
@@ -127,12 +128,14 @@ def test_cross_month_window_end_is_not_invented():
 
 def test_confirmed_stops_for_article_no_events_built():
     """confirmed_stops_for_article returns only the positive stops and does NOT
-    construct Events (it has no way to — it never calls build_events)."""
+    construct Events (it has no way to — it never calls build_events). Gerstein
+    now confirms 上海 too (凯迪拉克•上海音乐厅 alias binds 上海音乐厅)."""
     art = W.parse_article(_NEWS["1436"], "1436")
     group = W._group_from_title(art.title) or ""
     _wt, window = W.match_tour_window(group, W.parse_homepage_windows(HOME))
     stops = P.confirmed_stops_for_article(_NEWS["1436"], "1436", window)
-    assert stops == {"广州": P.STAGE_STOP_CONFIRMED,
+    assert stops == {"上海": P.STAGE_STOP_CONFIRMED,
+                     "广州": P.STAGE_STOP_CONFIRMED,
                      "深圳": P.STAGE_STOP_CONFIRMED}
 
 

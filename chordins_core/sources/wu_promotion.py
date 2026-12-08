@@ -70,7 +70,14 @@ _SHANGHAI_VENUE_EN = {
     "oriental arts centre": "上海东方艺术中心",
     "oriental art center": "上海东方艺术中心",
     "shanghai concert hall": "上海音乐厅",
+    # Real Wu ticket-link anchor text observed on news_1436 (Gerstein): the
+    # official CLI hall's Chinese brand name "凯迪拉克•上海音乐厅" (Cadillac
+    # Shanghai Concert Hall), with the interpunct written either as U+2022 "•"
+    # or the standard Chinese interpunct U+00B7 "·". Maps to the SAME canonical
+    # "上海音乐厅" the "shanghai concert hall" alias pins.
     "shanghai symphony orchestra": "捷豹上海交响音乐厅",
+    "凯迪拉克•上海音乐厅": "上海音乐厅",
+    "凯迪拉克·上海音乐厅": "上海音乐厅",
 }
 
 # V1.5-B4-S1 广州/深圳 venue aliases — only strings actually observed in Wu
@@ -102,6 +109,8 @@ _YA_FORM_B_VENUE_CITY = [
     ("shanghai oriental", "上海东方艺术中心", "上海"),
     ("上海音乐厅", "上海音乐厅", "上海"),
     ("shanghai concert hall", "上海音乐厅", "上海"),
+    ("凯迪拉克•上海音乐厅", "上海音乐厅", "上海"),
+    ("凯迪拉克·上海音乐厅", "上海音乐厅", "上海"),
 ]
 
 # 形态 A (narrative) per-city venue map: {city -> {observed venue alias -> canonical}}.
@@ -595,8 +604,8 @@ def _city_for_venue(venue: Optional[str]) -> Optional[str]:
 #     venue (venue=None -> NEEDS_CHECK). The href itself is preserved in prose.
 
 _CITY_DAY_NARRATIVE_RE = re.compile(
-    r"\b(?P<city>Guangzhou|Shenzhen)\s+on\s+(?:the\s+)?(?P<day>\d{1,2})(?:st|nd|rd|th)?"
-    r"|on\s+(?:the\s+)?(?P<day2>\d{1,2})(?:st|nd|rd|th)?\s+in\s+(?P<city2>Guangzhou|Shenzhen)",
+    r"\b(?P<city>Guangzhou|Shenzhen|Shanghai)\s+on\s+(?:the\s+)?(?P<day>\d{1,2})(?:st|nd|rd|th)?"
+    r"|on\s+(?:the\s+)?(?P<day2>\d{1,2})(?:st|nd|rd|th)?\s+in\s+(?P<city2>Guangzhou|Shenzhen|Shanghai)",
     re.I,
 )
 
@@ -609,9 +618,11 @@ _TICKET_ANCHOR_VENUE = [
     ("shenzhen concert hall", "深圳音乐厅", "深圳"),
     ("上海东方艺术中心", "上海东方艺术中心", "上海"),
     ("上海音乐厅", "上海音乐厅", "上海"),
+    ("凯迪拉克•上海音乐厅", "上海音乐厅", "上海"),
+    ("凯迪拉克·上海音乐厅", "上海音乐厅", "上海"),
 ]
 
-_CITY_TOKEN = {"广州": "guangzhou", "深圳": "shenzhen"}
+_CITY_TOKEN = {"广州": "guangzhou", "深圳": "shenzhen", "上海": "shanghai"}
 
 
 def _extract_form_a_stops(article, window, cities):
@@ -694,12 +705,18 @@ def _match_city_tour_link(article: DiscoveryArticle, city: str) -> Optional[str]
 
 
 def _extract_narrative_permissive(article, window, cities):
-    """形态 A-permissive (V1.5-B4-S1, non-Shanghai only): a narrative sentence that
-    positively ties a city to a day ("Guangzhou on the 24th", "on the 26th in
-    Shenzhen") anchored to the window month. The venue is bound from the ticket
-    links when the anchor names it verbatim, else None -> validate() marks the
-    Event NEEDS_CHECK instead of the stop being silently dropped. The Shanghai
-    path never uses this (it keeps the strict venue-anchored path)."""
+    """形态 A-narrative: a sentence that positively ties a city to a day
+    ("Guangzhou on the 24th", "on the 26th in Shenzhen", "Shanghai on the 22nd"),
+    anchored to the window month. The venue is bound from the ticket links when
+    the anchor names it verbatim, else None -> validate() marks the Event
+    NEEDS_CHECK instead of the stop being silently dropped.
+
+    Per-city strictness is preserved: 广州/深圳 stay permissive (a venue-less
+    stop is kept, venue=None -> NEEDS_CHECK), while 上海 REQUIRES a venue — the
+    Shanghai confirm gate is not relaxed (a "Shanghai on the Nth" stop is kept
+    ONLY when the ticket-link anchor binds a known Shanghai venue; otherwise it
+    is dropped, exactly as the legacy strict Shanghai path). This avoids
+    manufacturing a Shanghai confirmation from a bare city+day mention."""
     wanted = {c for c in cities if c in _CITY_TOKEN}
     if not wanted:
         return []
@@ -715,6 +732,10 @@ def _extract_narrative_permissive(article, window, cities):
             if event_date is None:
                 continue
             venue = _match_city_tour_link(article, city_cn)
+            if city_cn == "上海" and venue is None:
+                # Shanghai stays strict: a narrative stop without a confirmed
+                # Shanghai venue is not confirmed (no permissive fallback).
+                continue
             found.append(_candidate(article, article.news_id, event_date, venue, city_cn, None))
     return found
 

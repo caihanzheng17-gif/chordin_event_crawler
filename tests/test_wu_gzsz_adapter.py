@@ -152,23 +152,26 @@ def test_khatia_shenzhen_emits_venue_none_needcheck():
 
 
 def test_gerstein_gz_sz_emitted_venue_bound_or_none():
-    """Gerstein (news_1436) names GZ on the 24th / SZ on the 26th in narrative
-    prose. 广州 binds 星海音乐厅 from the ticket-links anchor text (explainable:
-    one GZ trip + one Xinghai link); 深圳 has no verbatim venue -> venue None. Both
-    confirmed stops are emitted (形态 A, no time -> NEEDS_CHECK)."""
+    """Gerstein (news_1436) names SH on the 22nd / GZ on the 24th / SZ on the 26th
+    in narrative prose. 上海 binds 上海音乐厅 (via the 凯迪拉克•上海音乐厅 ticket-link
+    anchor); 广州 binds 星海音乐厅; 深圳 has no verbatim venue -> venue None. All
+    three confirmed stops are emitted (形态 A, no time -> NEEDS_CHECK)."""
     events = _build("news_1436.html", 1436, GERSTEIN_WINDOW, cities=("上海", "广州", "深圳"))
     by_city = {e.city: e for e in events}
-    assert set(by_city) == {"广州", "深圳"}  # 上海 strict: no venue -> dropped
-    gz, sz = by_city["广州"], by_city["深圳"]
+    assert set(by_city) == {"上海", "广州", "深圳"}
+    sh, gz, sz = by_city["上海"], by_city["广州"], by_city["深圳"]
+    assert sh.venue == "上海音乐厅"
+    assert sh.event_date == "2026-09-22"
+    assert sh.data_status == DataStatus.NEEDS_CHECK
     assert gz.venue == "星海音乐厅"
     assert gz.event_date == "2026-09-24"
     assert gz.data_status == DataStatus.NEEDS_CHECK
     assert sz.venue is None
     assert sz.event_date == "2026-09-26"
     assert sz.data_status == DataStatus.NEEDS_CHECK
-    # The two stops are independent slots (different city+date) -> distinct ids.
-    assert gz.event_id != sz.event_id
-    assert not is_probable_duplicate(gz.to_dict(), sz.to_dict())
+    # The three stops are independent slots (different city+date) -> distinct ids.
+    ids = {by_city[c].event_id for c in ("上海", "广州", "深圳")}
+    assert len(ids) == 3
     # The szyyt Shenzhen official link survives as evidence in the prose.
     assert "www.szyyt.com/performance/show_100001012253485" in sz.program
 
