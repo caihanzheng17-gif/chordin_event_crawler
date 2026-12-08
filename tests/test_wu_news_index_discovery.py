@@ -18,7 +18,7 @@ import sys
 
 # run_wu_promotion lives in <project root>/scripts (also where the test fixtures
 # are reached from). Pytest runs from the package dir, so add it explicitly.
-_SCRIPTS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "scripts"))
+_SCRIPTS = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "scripts"))
 if _SCRIPTS not in sys.path:
     sys.path.insert(0, _SCRIPTS)
 
