@@ -68,6 +68,15 @@ dist/
 /.pytest_cache/
 # hidden scratch files at root
 /._*
+
+# hidden region / candidate runtime dirs (R1-R4 HK/Tianjin/Nanjing real-run
+# evidence): SQLite projections, M4 candidate CSVs, manifests, scrape HTML,
+# ad-hoc scratch scripts. NEVER source — exclude exactly like the M-series runs.
+/.hk_*/
+/.r1_*/
+/.r2_*/
+/.r3_*/
+/.r4_*/
 # underscore-prefixed evidence / recon dirs at root
 /_m7_*/
 /_mct_recon/

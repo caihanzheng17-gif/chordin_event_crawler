@@ -69,6 +69,60 @@ def test_unknown_city_needs_review():
     assert "城市" in r["review_reason"]
 
 
+# ---- R1: Nanjing city gate (2026-12-09, owner 决策) -------------------------
+
+def test_nanjing_city_included_in_window():
+    """南京 is now an owner-accepted CITY_TZ city: an in-window, classical,
+    VERIFIED row is INCLUDED (not NEEDS_REVIEW 未知城市)."""
+    r = rf.classify(_event(city="南京", event_date=str(IN)), TODAY)
+    assert r["recommendation_status"] == "INCLUDED", r
+
+
+def test_nanjing_city_outside_window_outside():
+    """Window logic still applies for 南京 (same Asia/Shanghai clock)."""
+    r = rf.classify(_event(city="南京", event_date=str(OUT_31)), TODAY)
+    assert r["recommendation_status"] == "OUTSIDE_WINDOW", r
+
+
+def test_local_today_nanjing_returns_date():
+    """local_today('南京') no longer raises; resolves via Asia/Shanghai."""
+    assert rf.local_today("南京") is not None
+
+
+# ---- R1-E: Tianjin city gate (2026-12-09, owner 决策) -----------------------
+
+def test_tianjin_city_included_in_window():
+    """天津 is now an owner-accepted CITY_TZ city: an in-window, classical,
+    VERIFIED row is INCLUDED (not NEEDS_REVIEW 未知城市)."""
+    r = rf.classify(_event(city="天津", event_date=str(IN)), TODAY)
+    assert r["recommendation_status"] == "INCLUDED", r
+
+
+def test_tianjin_city_outside_window_outside():
+    """Window logic still applies for 天津 (same Asia/Shanghai clock)."""
+    r = rf.classify(_event(city="天津", event_date=str(OUT_31)), TODAY)
+    assert r["recommendation_status"] == "OUTSIDE_WINDOW", r
+
+
+def test_tianjin_past_date_outside_window():
+    """Historical day (yesterday) must not enter the recommendation window for
+    天津 either — the flow never treats a past date as INCLUDED."""
+    r = rf.classify(_event(city="天津", event_date=str(OUT_0)), TODAY)
+    assert r["recommendation_status"] == "OUTSIDE_WINDOW", r
+
+
+def test_local_today_tianjin_returns_date():
+    """local_today('天津') no longer raises; resolves via Asia/Shanghai."""
+    assert rf.local_today("天津") is not None
+
+
+def test_other_cities_unchanged_by_tianjin():
+    """Adding 天津 does not perturb the existing accepted cities."""
+    for city in ("北京", "上海", "深圳", "广州", "南京"):
+        r = rf.classify(_event(city=city, event_date=str(IN)), TODAY)
+        assert r["recommendation_status"] == "INCLUDED", (city, r)
+
+
 # ---- 3. UNKNOWN ticket stays in main list -----------------------------------
 
 def test_unknown_ticket_stays_included_and_labeled():

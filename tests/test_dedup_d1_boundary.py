@@ -104,6 +104,10 @@ def test_8_city_canonicalization():
     assert normalize_city("北京市") == normalize_city("北京")
     assert normalize_city("广州市") == normalize_city("广州")
     assert normalize_city("深圳市") == normalize_city("深圳")
+    # R1 (2026-12-09, owner 决策): 南京 suffixed/ bare forms unify for dedup.
+    assert normalize_city("南京市") == normalize_city("南京")
+    # R1-E (2026-12-09, owner 决策): 天津 suffixed/ bare forms unify for dedup.
+    assert normalize_city("天津市") == normalize_city("天津")
     # Unknown cities pass through unchanged (never invent data)
     assert normalize_city("杭州市") == "杭州市"
     assert normalize_city(None) is None
@@ -111,6 +115,11 @@ def test_8_city_canonicalization():
     assert is_probable_duplicate(
         _ev("2026-12-31", None, "相同音乐会", city="上海市"),
         _ev("2026-12-31", None, "相同音乐会", city="上海"),
+    )
+    # R1: same for the 南京市/南京 pair.
+    assert is_probable_duplicate(
+        _ev("2026-12-31", None, "相同音乐会", city="南京市"),
+        _ev("2026-12-31", None, "相同音乐会", city="南京"),
     )
 
 

@@ -59,6 +59,11 @@ _CITY_CANONICAL = {
     "北京市": "北京",
     "广州市": "广州",
     "深圳市": "深圳",
+    "南京市": "南京",  # R1 (2026-12-09, owner 决策)
+    "天津市": "天津",  # R1-E (2026-12-09, owner 决策)
+    "香港": "香港",        # R2 (2026-12-10) — keep self-consistent for dedup/fingerprint
+    "Hong Kong": "香港",   # R2 (2026-12-10) — HK Phil source may surface the EN city token
+    "香港特别行政区": "香港",  # R2 (2026-12-10) — full official name variant
 }
 
 
