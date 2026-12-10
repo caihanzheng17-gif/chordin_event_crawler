@@ -47,6 +47,11 @@ Legend
 | BJ | CPO | `cpo` | programme (season) | NO | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | MEDIUM | programme page verified | weekly (season) |
 | BJ | CNSO | `cnso` | programme (news) | NO | ✗ | TBA | ✓ | ✗ | ✗ | ✓ | LOW | article URL verified | weekly (programme) |
 | 广东(穗/深/佛/珠/中) | 广东省文旅厅审批公告 | `gd_whly_approval` | **candidate (审批)** | YES (审批详情) | ✗ | ✓* | ✓ | ✗ | ✗ | ✗ | — | content URL verified | weekly (candidate) |
+| 南京(苏) | 江苏大剧院 | `njsjy` | YES (unauth newOperasDetail) | NO (SPA no per-project page; 麦座/签名 API not reversed) | price range only | ✗ | ✓ (venue+hall) | ✓ (min-max 分→元) | ✗ (UNKNOWN, not reversed) | ✗ | **— (恒 NEEDS_CHECK: no start_time)** | homepage only (SPA, no per-project URL) | offline/real (discovery) |
+| 天津(津) | 天津演艺网 | `tjyy8` | YES (server HTML list) | YES (per-session detail) | YES | ✓ (wall-clock) | ✓ (venue+hall) | ✓ (剧目票价) | ✓ (正在售票->ON_SALE) | ✓ | HIGH (start_time+venue+scope) | `show/detail/{id}` verified per-event | offline/real (R1-E) |
+| 香港 | 香港管弦乐团 HK Phil | `hkphil` | YES (SSR `/sc/concert`) | YES (per-session) | ✗ (no token → UNKNOWN) | ✓ (wall-clock) | ✓ (venue+hall) | ✓ | ✗ (UNKNOWN) | ✓ | HIGH (start_time+venue+scope) | `/sc/concert/{slug}` verified per-event | weekly (`run_hkphil.py`) |
+| 香港 | 香港艺术节 HKAF | `hkaf` | YES (Gatsby `page-data.json`) | YES (SSR detail) | ✗ | ✓ (UTC→Asia/Hong_Kong) | ✓ (venue+hall) | ✓ | ✗ (UNKNOWN) | ✓ | HIGH | documentary page verified | weekly (`run_hkaf.py`) |
+| 香港 | 康文署 LCSD | `lcsd` | YES (XML index) | YES (per-session detail) | ✗ | ✓ (wall-clock, 时区无偏移) | ✓ (venue+hall) | partial | ✗ (UNKNOWN) | ✓ | HIGH | detail page verified | weekly (`run_lcsd.py`) |
 
 \* real clock time present → dated session reaches VERIFIED on its own
 \* TBA — may carry `待公布`非具体时间 (disqualified from VERIFIED, kept as NEEDS_CHECK)
@@ -58,6 +63,65 @@ Legend
 **只作官方审批候选线索，绝不生成 Event / 绝不进推荐**（审批≠确认举办；页无 program/ticket/
 逐场时间）。VERIFIED likelihood 栏标 "—"=候选层不判 VERIFIED。与 SZYYT/SZSO/SZBO 第一方
 来源的候选关联为**后续只读设计**（未自动合并）。详见 `M7_GD_WHLY_APPROVAL_IMPLEMENTATION.md`。
+
+**2026-12-09 R1-B 登记：`njsjy`（江苏大剧院）= 南京第一方地区源【实现，未正式交付】**
+`POST crmprod.jsartcentre.org:86/damaiapi/guide/newOperasDetail`（form-urlencoded，PageHelper
+JSON，分页稳定）→ `sources/njsjy.py` + `scripts/run_njsjy.py` + `chordins_core/fixtures/njsjy/`
+（真实 37 项目离线 fixture）。官方身份 VERIFIED（title=江苏大剧院）、发现层真实可达（live 15 场）。
+**诚实边界**：发现层仅项目级——无逐场 wall-clock `start_time`（该场次时间在麦座白标/签名
+HostChannel API，任务明确**不逆向破解**）→ 每事件 `start_time=None`、`ticket_status=UNKNOWN`、
+`validate()` 判 `NEEDS_CHECK`、`is_recommendable()==False`（**0 推荐行**）。**仅作发现层/项目线索
+证据，未进入任何正式交付 input，不得标为 ACTIVE/正式交付。** 唯一推荐前置 = 出现非逆向可读的
+逐场时间源（需 owner 另立项）。R1 城市配置（CITY_TZ 含 南京、_CITY_CANONICAL 含 南京市）为
+owner 批准扩展。
+
+**2026-12-09 R1-E 登记：`tjyy8`（天津演艺网）= 天津第一方地区源【已实施，未正式交付】**
+`GET tjyy8.com/show/?type=7&page=N`（服务端 HTML 列表）+ `GET /show/detail/{id}`（服务端
+HTML，逐场含 wall-clock start_time/场馆/剧目票价/售票状态）→ `sources/tjyy8.py` +
+`scripts/run_tjyy8.py` + `chordins_core/fixtures/tjyy8/`（真实 HTML，2 列表页+2 详情页）+
+`tests/test_tjyy8_adapter.py`（18 测试）。官方身份 VERIFIED（title=天津演艺网）、真实采集
+**43 场逐场**（`--real`），其中 CLASSICAL+VERIFIED=7 可推荐；ticket_status 仅映射实测
+"正在售票"→ON_SALE，未知恒 UNKNOWN；music_scope 由 frozen 分类器权威（裸"…音乐会"→
+NEEDS_CHECK，不强行 CLASSICAL）。source_url=逐场 `/show/detail/{id}` 可诚实构造。
+Runner 层设 **past-date gate**（只放今天+未来）。city="天津"（R1-E owner 已扩
+`CITY_TZ` 含 天津、`_CITY_CANONICAL` 含 天津市）。**实现并测试通过、真实采集验证，
+未进入任何正式交付 input、未发布。**
+
+---
+
+## 1b. 香港来源建设阶段关闭（2026-12-10 正式登记）
+
+**香港本地来源建设阶段正式关闭**。三个正式来源全部 **ACTIVE**，均已进入正式 M4 投放与
+`current_run`，且作为 19 输入来源构成最新正式基线；阶段关闭**不等于停止日常运行与维护**
+（各源的 `run_*.py` 继续按周/日常节奏运行）。
+
+最新正式 M4（切断运行，`current_run` 已切换成功）：
+- **delivery_id：`20261210-145414-247553`**
+- 输入来源 **19**（含 HK Phil / HKAF / LCSD 三个正式香港来源）
+- `observations=915`、`recommendable_rows=218`、`INCLUDED=71`、`on_sale=30`
+- 六城（北京/上海/深圳/广州/天津/香港）INCLUDED **零回归**，`rebuild=PASS`、指针冒烟 OK
+
+**正式投放来源（ACTIVE）与本轮阶段关系：**
+
+| 来源 | slug | 阶段 | 接入/投放依据报告 |
+|---|---|---|---|
+| 香港管弦乐团 HK Phil | `hkphil` | **ACTIVE**（R2，2026-12-10） | `R2_HONGKONG_HKPHIL_IMPLEMENTATION_REPORT.md`、`R2_HKPHIL_LIGHT_ACCEPTANCE_REPORT.md`；正式 delivery `20261210-111400-007675` |
+| 香港艺术节 HKAF | `hkaf` | **ACTIVE**（R4，2026-12-10） | `R4_HKAF_IMPLEMENTATION_REPORT.md`、`R4_HKAF_FORMAL_PUBLISH_REPORT.md`；正式 delivery `20261210-133949-437623`；92 场全香港，11 CLASSICAL 均窗外（远期发现层） |
+| 康文署 LCSD | `lcsd` | **ACTIVE**（R4，2026-12-10） | `HK_LCSD_IMPLEMENTATION_REPORT.md`、`HK_LCSD_FORMAL_PUBLISH_REPORT.md`；正式 delivery `20261210-145414-247553`（最新正式） |
+
+**暂缓来源及既有理由（本轮不重启，除非出现实际数据缺口）：**
+
+| 来源 | 状态 | 理由 |
+|---|---|---|
+| 香港小交响 HKSL `hksl.org` | 暂不独立开发（间接覆盖） | 自有域本环境 https 000/403/301 持续波动不可直取；**经香港艺术节源可发现其场次**（`HKS-Jazz-Classical-...`），已有间接覆盖；后续如需增密再评估 hksl 连通（采集代理策略，非逆向） |
+| 香港中乐团 HKCO `hkco.org` | **DEFER** | 中乐为主，古典相关性低（仅边界）；艺术节源可顺带发现，不作独立目标 |
+| 西九文化区 `westkowloon.hk` | **DEFER** | 连通受限（301 封堵）+ 古典价值低，不作投入 |
+| URBTIX / HK Ticketing | 票务旁路（不作源） | JS 挑战墙；仅作购票旁路，**绝不逆向鉴权**，不作第一方逐场供给 |
+| 澳门 | 无真实数据 | 产品地域含港澳，但澳门无可采集数据，不虚构 |
+
+**后续原则**：阶段关闭后**只根据实际数据缺口**决定是否重启来源扩张，不预设新城市/新来源开发。
+香港阶段属 Chordins 全项目阶段性同步的一部分（连同天津 R1-T、广州 GSO/Xinghai、吴氏全国源、
+S0/S1/S2 工程重组等既验收工作一并纳入版本管理），非独立技术交付分支。
 
 ---
 

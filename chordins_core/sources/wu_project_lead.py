@@ -41,6 +41,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sqlite3
 from dataclasses import dataclass, field as dc_field
 from datetime import date, datetime
@@ -117,7 +118,7 @@ def _window_iso(win) -> Tuple[Optional[str], Optional[str]]:
 
 # Cities the adapter can confirm stops for (mirror the permissive/ strict sets
 # the runtime already hands ``build_events_from_article``).
-_DEFAULT_CITIES = ("上海", "广州", "深圳")
+_DEFAULT_CITIES = ("上海", "广州", "深圳", "北京")
 
 
 def confirmed_stops_for_article(
@@ -146,6 +147,171 @@ def confirmed_stops_for_article(
         if city is not None and city in cities:
             confirmed.setdefault(city, STAGE_STOP_CONFIRMED)
     return confirmed
+
+
+# ---------------------------------------------------------------------------
+# Non-重点城市 stop evidence (全国 line completeness, NOT maturity monitoring).
+#
+# A real national tour article names stops in cities BEYOND the four tracked for
+# maturity (e.g. Gerstein news_1436 "in Tianjin on the 18th ... Xi'an on the
+# 20th"; Khatia news_1437 "Xi'an | ... November 20nd / Nanjing | ... November
+# 22nd"). These are positive per-stop evidence (city + anchored day + an
+# associated named venue) that must be preserved as project-lead line evidence so
+# a multi-city tour is not silently truncated to the four tracked cities.
+#
+# We keep this strictly bounded: only venue anchors actually observed in the real
+# fixtures, and a stop is recorded ONLY when (a) the city is explicitly named in
+# a stop line/paragraph AND (b) a named venue for that city appears in the SAME
+# stop context (scoped between two stop declarations, never the whole prose).
+# These stops are NOT part of the four-city maturity set — they never enter
+# _DEFAULT_CITIES and never become Events (this module never builds Events).
+#
+# (anchor-substring, canonical venue, city-en, city-zh) — longest first.
+_EXTRA_STOP_VENUE = [
+    # 天津 — Gerstein news_1436 ticket link anchor "…音乐会-天津大剧院"
+    ("天津大剧院", "天津大剧院", "Tianjin", "天津"),
+    ("tjpolytheatre", "天津大剧院", "Tianjin", "天津"),
+    # 西安 — Form-B "Xi'an Concert Hall" / snpac.com/sxtheatre ticket link
+    ("xi'an concert hall", "西安音乐厅", "Xi'an", "西安"),
+    ("snpac.com/sxtheatre", "西安音乐厅", "Xi'an", "西安"),
+    ("陕西大剧院", "西安音乐厅", "Xi'an", "西安"),
+    # 南京 — Khatia news_1437 jsartcentre.org (江苏大剧院) ticket link
+    ("江苏大剧院", "江苏大剧院", "Nanjing", "南京"),
+    ("jsartcentre", "江苏大剧院", "Nanjing", "南京"),
+]
+
+# English city word -> Chinese canonical, for narrative/Form-B stop lines that
+# name a non-primary city (matched as a word token, not a venue).
+_EXTRA_CITY_ZH = {
+    "tianjin": "天津",
+    "xi’an": "西安",
+    "xi'an": "西安",
+    "xian": "西安",
+    "nanjing": "南京",
+}
+
+# Stop-line regexes (accepted orders, mirroring the adapter's 形态 A/B):
+#   形态 A narrative: "in Tianjin on the 18th"  /  "on the 20th in Xi'an"
+#   形态 B Tour block: already matched by _wu._FORM_B_RE ("Xi'an | ...").
+# A word-token city is bounded to the exact observed cities via _EXTRA_CITY_ZH.
+_EXTRA_STOP_IN_CITY = re.compile(
+    r"\bin\s+(?P<city>Tianjin|Xi\Wan|Nanjing|Shenzhen|Guangzhou|Shanghai|Beijing)"
+    r"\s+on\s+(?:the\s+)?(?P<day>\d{1,2})(?:st|nd|rd|th)?\b",
+    re.I,
+)
+_EXTRA_STOP_DAY_IN = re.compile(
+    r"\bon\s+(?:the\s+)?(?P<day>\d{1,2})(?:st|nd|rd|th)?\s+in\s+"
+    r"(?P<city>Tianjin|Xi\Wan|Nanjing|Shenzhen|Guangzhou|Shanghai|Beijing)\b",
+    re.I,
+)
+
+
+def _stop_scope(prose: str, pos: int) -> str:
+    """Scope the venue search for one stop to its OWN surrounding context instead
+    of the whole trailing article body.
+
+    A stop is anchored to the tour by its city + day; its venue must come from
+    the same itinerary context — the stop's own sentence/line plus the ticket
+    links that immediately follow the itinerary block. Searching all the way to
+    the end of the article would let an unrelated mention of a venue in a later,
+    unrelated paragraph be mis-bound to the stop (e.g. a stray 天津大剧院 in the
+    prose confirming a 天津 stop that its own paragraph never names).
+
+    Boundaries (conservative, keeps every real fixture):
+      * start at ``pos`` in the stop's line;
+      * keep traversing the immediately following lines while they are part of
+        the stop context — a ticket/ticket-link line, a line carrying one of the
+        venue anchors, or another stop declaration;
+      * STOP at a plain-text line with none of those (an unrelated paragraph) or
+        at the page footer — so a venue on the far side of unrelated prose is
+        never bound to this stop.
+    """
+    lines = prose.split("\n")
+    offset = 0
+    starts = []
+    for ln in lines:
+        starts.append(offset)
+        offset += len(ln) + 1  # +1 for the "\n" separator
+    # Line containing ``pos``.
+    idx = 0
+    for i, s in enumerate(starts):
+        if s <= pos:
+            idx = i
+        else:
+            break
+    seg = lines[idx][max(0, pos - starts[idx]):]
+    j = idx + 1
+    while j < len(lines):
+        low = lines[j].lower()
+        if "copyright" in low:            # page footer — stop.
+            break
+        is_flow = (
+            "http" in low or "www." in low or
+            any(anchor.lower() in low for anchor, _c, _en, _v in _EXTRA_STOP_VENUE) or
+            _EXTRA_STOP_IN_CITY.search(lines[j]) is not None or
+            _EXTRA_STOP_DAY_IN.search(lines[j]) is not None or
+            _wu._FORM_B_RE.search(lines[j]) is not None
+        )
+        if not is_flow:                   # unrelated plain-text paragraph — stop.
+            break
+        seg += "\n" + lines[j]
+        j += 1
+    return seg
+
+
+def _extra_city_stops_for_article(html: str, news_id: str, window) -> Dict[str, str]:
+    """Read-only discovery of non-重点城市 named stops from one article.
+
+    Returns ``{city_zh: STAGE_STOP_CONFIRMED}`` for cities that are BOTH named in
+    a stop line/paragraph anchored to the window month AND have an associated
+    named venue in that stop's own context. It does NOT call
+    ``extract_stop_events`` or ``build_events`` — so these stops can never become
+    Events; they only enrich the project-lead line evidence.
+    """
+    art = _wu.parse_article(html, news_id)
+    # Collect every named stop (city + anchored day) with its position, deriving
+    # the day from the window's month (narrative) or the explicit Form-B month.
+    stops: List[Tuple[int, str]] = []  # (pos, city_zh)
+
+    # Form-B block lines already name the city with a full Month Dth.
+    for m in _wu._FORM_B_RE.finditer(art.prose):
+        cn = (m.group("city") or "").lower()
+        city_zh = _EXTRA_CITY_ZH.get(cn)
+        if city_zh is None:
+            continue
+        month_no = _wu._MONTH_NO.get(m.group("month").lower())
+        if month_no != window.month:
+            continue
+        if _wu._resolve_stop_date(int(m.group("day")), window) is None:
+            continue
+        stops.append((m.start(), city_zh))
+
+    # 形态 A narrative lines, both orderings.
+    for m in list(_EXTRA_STOP_IN_CITY.finditer(art.prose)) \
+            + list(_EXTRA_STOP_DAY_IN.finditer(art.prose)):
+        cn = m.group("city").replace("’", "'").lower()
+        city_zh = _EXTRA_CITY_ZH.get(cn)
+        if city_zh is None:
+            continue
+        if _wu._resolve_stop_date(int(m.group("day")), window) is None:
+            continue
+        stops.append((m.start(), city_zh))
+
+    stops.sort(key=lambda t: t[0])
+    result: Dict[str, str] = {}
+    for pos, city_zh in stops:
+        # Venue must appear in the stop's OWN context (its sentence/line plus the
+        # ticket links right after the itinerary block), never just anywhere later
+        # in the article body — see _stop_scope. Each venue anchor is also
+        # city-specific (天津大剧院 only binds 天津, snpac only 西安, jsartcentre only
+        # 南京), so an unrelated mention in the prose can never be assigned to the
+        # wrong city.
+        scope = _stop_scope(art.prose, pos)
+        low = scope.lower()
+        if any(anchor.lower() in low for anchor, _c, _en, vzh in _EXTRA_STOP_VENUE
+               if vzh == city_zh):
+            result.setdefault(city_zh, STAGE_STOP_CONFIRMED)
+    return result
 
 
 def discover_project_feed(
@@ -213,6 +379,11 @@ def discover_project_feed(
                 ))
             lead.source_url = lead.source_url or art.source_url
             for city in confirmed_stops_for_article(html, str(news_id), window, airports):
+                lead.city_maturity[city] = STAGE_STOP_CONFIRMED
+            # Non-重点城市 named stops (national line completeness) — recorded as
+            # STOP_CONFIRMED evidence on the SAME project lead, but NOT part of the
+            # four-city maturity monitoring set. They never become Events.
+            for city in _extra_city_stops_for_article(html, str(news_id), window):
                 lead.city_maturity[city] = STAGE_STOP_CONFIRMED
         else:
             # Announcement with no bound window: record an announced project

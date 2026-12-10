@@ -94,6 +94,17 @@ _SHENZHEN_VENUE_EN = {
     "shenzhen concert hall": "深圳音乐厅",
     "深圳音乐厅": "深圳音乐厅",
 }
+# 北京 venue aliases — strings actually observed in real Wu prose (news_1424
+# Budapest narrative "visit National Centre for the Performing Arts in Beijing"
+# and news_1437 Khatia Form-B anchor "...音乐会-国家大剧院"; the official ticket
+# links are wticket.chncpa.org). Maps to the SAME canonical 国家大剧院 the NCPA
+# adapter pins, so the Wu path pre-canonicalizes it just like the other cities.
+_BEIJING_VENUE_EN = {
+    "national centre for the performing arts": "国家大剧院",
+    "national center for the performing arts": "国家大剧院",
+    "ncpa": "国家大剧院",
+    "国家大剧院": "国家大剧院",
+}
 
 # 形态 B (Tour Information) venue detection: trailing venue text -> (canonical
 # venue, canonical city). Wu's prose puts the venue as the anchor text AFTER the
@@ -111,6 +122,9 @@ _YA_FORM_B_VENUE_CITY = [
     ("shanghai concert hall", "上海音乐厅", "上海"),
     ("凯迪拉克•上海音乐厅", "上海音乐厅", "上海"),
     ("凯迪拉克·上海音乐厅", "上海音乐厅", "上海"),
+    ("国家大剧院", "国家大剧院", "北京"),
+    ("national centre for the performing arts", "国家大剧院", "北京"),
+    ("ncpa", "国家大剧院", "北京"),
 ]
 
 # 形态 A (narrative) per-city venue map: {city -> {observed venue alias -> canonical}}.
@@ -118,6 +132,7 @@ _CITY_VENUE_EN = {
     "上海": _SHANGHAI_VENUE_EN,
     "广州": _GUANGZHOU_VENUE_EN,
     "深圳": _SHENZHEN_VENUE_EN,
+    "北京": _BEIJING_VENUE_EN,
 }
 
 # Conservative prose cues.
@@ -604,8 +619,8 @@ def _city_for_venue(venue: Optional[str]) -> Optional[str]:
 #     venue (venue=None -> NEEDS_CHECK). The href itself is preserved in prose.
 
 _CITY_DAY_NARRATIVE_RE = re.compile(
-    r"\b(?P<city>Guangzhou|Shenzhen|Shanghai)\s+on\s+(?:the\s+)?(?P<day>\d{1,2})(?:st|nd|rd|th)?"
-    r"|on\s+(?:the\s+)?(?P<day2>\d{1,2})(?:st|nd|rd|th)?\s+in\s+(?P<city2>Guangzhou|Shenzhen|Shanghai)",
+    r"\b(?P<city>Guangzhou|Shenzhen|Shanghai|Beijing)\s+on\s+(?:the\s+)?(?P<day>\d{1,2})(?:st|nd|rd|th)?"
+    r"|on\s+(?:the\s+)?(?P<day2>\d{1,2})(?:st|nd|rd|th)?\s+in\s+(?P<city2>Guangzhou|Shenzhen|Shanghai|Beijing)",
     re.I,
 )
 
@@ -620,9 +635,12 @@ _TICKET_ANCHOR_VENUE = [
     ("上海音乐厅", "上海音乐厅", "上海"),
     ("凯迪拉克•上海音乐厅", "上海音乐厅", "上海"),
     ("凯迪拉克·上海音乐厅", "上海音乐厅", "上海"),
+    ("国家大剧院", "国家大剧院", "北京"),
+    ("national centre for the performing arts", "国家大剧院", "北京"),
+    ("ncpa", "国家大剧院", "北京"),
 ]
 
-_CITY_TOKEN = {"广州": "guangzhou", "深圳": "shenzhen", "上海": "shanghai"}
+_CITY_TOKEN = {"广州": "guangzhou", "深圳": "shenzhen", "上海": "shanghai", "北京": "beijing"}
 
 
 def _extract_form_a_stops(article, window, cities):
@@ -640,6 +658,21 @@ def _extract_form_a_stops(article, window, cities):
             if city is not None:
                 found.append(_candidate(article, article.news_id, event_date, venue, city, None))
     return found
+
+
+def _form_b_line_end(prose: str, match_start: int) -> int:
+    """End offset of the Form-B stop line that ``match_start`` opens, bounded by
+    the physical row terminator (<br /> or a newline) so the scope never bleeds
+    into the following row or an unrelated paragraph. ``_FORM_B_RE``'s rest group
+    can overrun a row (its ``\\s*`` spans <br />), so we do NOT trust the match
+    span for scoping — we cut at the first row terminator after the row's city."""
+    row_end = len(prose)
+    for sep in ("<br", "\n", "<br/>", "<br />"):
+        j = prose.find(sep, match_start + 1)
+        if j != -1 and j < row_end:
+            row_end = j
+    # include the closing </a> (venue anchor end) if it sits just before the sep
+    return row_end
 
 
 def _extract_form_b_stops(article, window, cities):
@@ -679,25 +712,46 @@ def _extract_form_b_stops(article, window, cities):
         if event_date is None:
             continue
         start_time = _parse_12h_time(m.group("time"))
-        if venue is None and venue_city == "上海":
-            continue  # Shanghai stays strict: venue required
+        if venue is None and venue_city == "北京":
+            # The 国家大剧院 anchor on a real Beijing stop line contains an inner
+            # "|" (e.g. "...订票|音乐厅 演出门票-音乐会-国家大剧院"), and _FORM_B_RE's
+            # rest group stops at any "|" — so the venue name sits past the
+            # truncation point and never surfaces in `rest`. Recover it from THIS
+            # stop line's own context (the venue-anchored link that follows it)
+            # via the ticket-anchor table, scoped to the current Form-B row so a
+            # 国家大剧院 mention in an UNRELATED row/paragraph can never bind here.
+            # If nothing binds, 北京 stays strict.
+            line_scope = article.prose[m.start(): _form_b_line_end(article.prose, m.start())]
+            venue = _match_city_tour_link(article, venue_city, scope=line_scope)
+        if venue is None and venue_city in ("上海", "北京"):
+            # Shanghai/Beijing stay strict: venue required. 北京 is never
+            # confirmed from a bare "Beijing | time on Month Dth" with no
+            # bound 国家大剧院 (or other Beijing venue) anchor.
+            continue
         found.append(_candidate(article, article.news_id, event_date, venue, venue_city, start_time))
     return found
 
 
-def _match_city_tour_link(article: DiscoveryArticle, city: str) -> Optional[str]:
+def _match_city_tour_link(article: DiscoveryArticle, city: str,
+                          scope: Optional[str] = None) -> Optional[str]:
     """Bind a venue for a non-Shanghai city from the prose's ticket-links, but
     ONLY when a link's anchor TEXT names that city's known venue verbatim (e.g.
     the anchor 星海音乐厅 on the Xinghai official link). A link whose anchor is a
     concert-series title (Shenzhen's 卡蒂雅•…音乐会) is NOT turned into a venue —
     its href is preserved in prose as evidence instead. Returns the canonical
-    venue string or None."""
+    venue string or None.
+
+    ``scope`` optionally restricts the search to a sub-string (a Form-B stop line
+    or a narrative paragraph). When omitted it scans the whole prose, keeping the
+    legacy 广州/深圳 behaviour byte-for-byte. For 北京 the callers pass the current
+    stop's own context so a venue mentioned in an UNRELATED paragraph can never
+    be mistaken for this stop's venue."""
     if city not in _CITY_TOKEN:
         return None
     # Only a venue named verbatim in anchor TEXT counts; we look at the prose
     # as a whole, but the only 星海音乐厅/深圳音乐厅 anchor strings observed are in
     # the ticket-links paragraph, so this cannot pick up a biography mention.
-    low = article.prose.lower()
+    low = (scope if scope is not None else article.prose).lower()
     for key, _canonical, vcity in _TICKET_ANCHOR_VENUE:
         if vcity == city and key.lower() in low:
             return _canonical
@@ -712,11 +766,12 @@ def _extract_narrative_permissive(article, window, cities):
     NEEDS_CHECK instead of the stop being silently dropped.
 
     Per-city strictness is preserved: 广州/深圳 stay permissive (a venue-less
-    stop is kept, venue=None -> NEEDS_CHECK), while 上海 REQUIRES a venue — the
-    Shanghai confirm gate is not relaxed (a "Shanghai on the Nth" stop is kept
-    ONLY when the ticket-link anchor binds a known Shanghai venue; otherwise it
-    is dropped, exactly as the legacy strict Shanghai path). This avoids
-    manufacturing a Shanghai confirmation from a bare city+day mention."""
+    stop is kept, venue=None -> NEEDS_CHECK), while 上海 AND 北京 REQUIRE a
+    venue — the Shanghai/Beijing confirm gates are not relaxed (a
+    "Shanghai/Beijing on the Nth" stop is kept ONLY when the ticket-link anchor
+    binds a known venue of that city; otherwise it is dropped, exactly as the
+    legacy strict Shanghai path). This avoids manufacturing a confirmation from
+    a bare city+day mention (e.g. a stray NCPA link never confirms Beijing)."""
     wanted = {c for c in cities if c in _CITY_TOKEN}
     if not wanted:
         return []
@@ -731,10 +786,15 @@ def _extract_narrative_permissive(article, window, cities):
             event_date = _resolve_stop_date(day, window)
             if event_date is None:
                 continue
-            venue = _match_city_tour_link(article, city_cn)
-            if city_cn == "上海" and venue is None:
-                # Shanghai stays strict: a narrative stop without a confirmed
-                # Shanghai venue is not confirmed (no permissive fallback).
+            # 北京's venue is looked up within THIS narrative paragraph (its own
+            # stop context), so a 国家大剧院 anchor in an unrelated paragraph can
+            # never be bound to a Beijing stop. 上海/广州/深圳 keep the legacy
+            # whole-prose lookup unchanged.
+            venue = _match_city_tour_link(article, city_cn, scope=para if city_cn == "北京" else None)
+            if city_cn in ("上海", "北京") and venue is None:
+                # Shanghai/Beijing stay strict: a narrative stop without a
+                # confirmed venue of that city is not confirmed (no permissive
+                # fallback). Beijing is never confirmed by a stray NCPA link.
                 continue
             found.append(_candidate(article, article.news_id, event_date, venue, city_cn, None))
     return found

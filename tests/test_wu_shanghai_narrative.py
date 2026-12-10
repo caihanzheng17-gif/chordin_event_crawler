@@ -26,9 +26,12 @@ import os
 from chordins_core.sources.wu_promotion import (
     DiscoveryArticle,
     TourWindow,
+    _group_from_title,
     build_events_from_article,
     extract_stop_events,
+    match_tour_window,
     parse_article,
+    parse_homepage_windows,
 )
 from chordins_core.models.event import DataStatus
 
@@ -128,3 +131,114 @@ def test_guangzhou_and_shenzhen_do_not_regress():
     assert sz.venue is None
     assert sz.event_date == "2026-09-26"
     assert sz.data_status == DataStatus.NEEDS_CHECK
+
+
+def _read_news(nid):
+    return open(os.path.join(FIX_DIR, f"news_{nid}.html"), encoding="utf-8").read()
+
+
+def _khatia_window():
+    home = open(os.path.join(FIX_DIR, "tour_slider.html"), encoding="utf-8").read()
+    windows = parse_homepage_windows(home)
+    art = parse_article(_read_news(1437), "1437")
+    group = _group_from_title(art.title) or ""
+    _, window = match_tour_window(group, windows)
+    return window
+
+
+def test_khatia_beijing_form_b_event_with_national_theatre():
+    """news_1437 Form-B "Beijing | 7:30pm on November 18th" whose 国家大剧院
+    anchor contains an inner pipe ("...订票|音乐厅...国家大剧院") is confirmed:
+    北京 Event at 国家大剧院 2026-11-18, time-bound -> VERIFIED."""
+    events = build_events_from_article(
+        _read_news(1437), 1437, _khatia_window(),
+        today=TODAY, cities=("上海", "广州", "深圳", "北京"))
+    bj = [e for e in events if e.city == "北京"]
+    assert len(bj) == 1
+    assert bj[0].venue == "国家大剧院"
+    assert bj[0].event_date == "2026-11-18"
+    assert bj[0].data_status == DataStatus.VERIFIED  # form-B carries the time
+
+
+def test_khatia_beijing_does_not_emit_xian_nanjing():
+    """The same article names Xi'an and Nanjing stops with official links; neither
+    is folded into 北京 (no cross-city mis-mapping)."""
+    events = build_events_from_article(
+        _read_news(1437), 1437, _khatia_window(),
+        today=TODAY, cities=("上海", "广州", "深圳", "北京"))
+    cities = {e.city for e in events}
+    assert cities == {"上海", "广州", "深圳", "北京"}
+
+
+def test_budapest_beijing_event_narrative():
+    """news_1424 narrative "visit National Centre for the Performing Arts in
+    Beijing on the 28th" -> 北京 Event at 国家大剧院 2026-03-28 (形态 A, date-only
+    -> NEEDS_CHECK)."""
+    home = open(os.path.join(FIX_DIR, "tour_slider.html"), encoding="utf-8").read()
+    windows = parse_homepage_windows(home)
+    art = parse_article(_read_news(1424), "1424")
+    group = _group_from_title(art.title) or ""
+    _, window = match_tour_window(group, windows)
+    events = build_events_from_article(
+        _read_news(1424), 1424, window,
+        today=TODAY, cities=("上海", "广州", "深圳", "北京"))
+    bj = [e for e in events if e.city == "北京"]
+    assert len(bj) == 1
+    assert bj[0].venue == "国家大剧院"
+    assert bj[0].event_date == "2026-03-28"
+    assert bj[0].data_status == DataStatus.NEEDS_CHECK  # narrative, no time
+
+
+def test_ncpa_link_alone_does_not_confirm_beijing():
+    """12 Cellists (news_1432) carries only a stray NCPA ticket LINK and no
+    Beijing stop line; building with 北京 requested must NOT emit a Beijing
+    Event (a stray link is never confirmation)."""
+    home = open(os.path.join(FIX_DIR, "tour_slider.html"), encoding="utf-8").read()
+    windows = parse_homepage_windows(home)
+    art = parse_article(_read_news(1432), "1432")
+    group = _group_from_title(art.title) or ""
+    _, window = match_tour_window(group, windows)
+    events = build_events_from_article(
+        _read_news(1432), 1432, window,
+        today=TODAY, cities=("上海", "广州", "深圳", "北京"))
+    assert not any(e.city == "北京" for e in events)
+    # the NCPA href survives as evidence in the prose of an emitted event
+    assert any("wticket.chncpa.org" in (e.program or "") for e in events)
+
+
+def test_narrative_beijing_not_bound_by_unrelated_ncpa_paragraph():
+    """A Beijing narrative stop ("the tour in Beijing on the 5th") whose paragraph
+    has NO venue, while 国家大剧院 appears only in an UNRELATED paragraph, must
+    NOT be confirmed — the venue lookup is scoped to the stop's own paragraph so
+    an unrelated NCPA mention can never bind 北京."""
+    art = DiscoveryArticle(
+        news_id="x", title="Orchestra China Tour",
+        prose="The orchestra will perform in Beijing on the 5th.\n"
+              "The National Centre for the Performing Arts in Beijing is a "
+              "landmark venue operated by the Chinese Ministry of Culture.",
+        source_url="http://wupromotion.com/en/news/x",
+    )
+    win = TourWindow(2026, 5, 1, 10)
+    cands = extract_stop_events(art, win, cities=("上海", "广州", "深圳", "北京"))
+    cities = {getattr(c, "_wu_city", None) for c in cands}
+    assert "北京" not in cities  # venue-less Beijing stop dropped (strict)
+
+
+def test_form_b_beijing_not_bound_by_unrelated_ncpa_paragraph():
+    """A Beijing Form-B stop line with no venue in its own row, while 国家大剧院
+    appears only in a LATER unrelated row, must NOT be confirmed. The venue
+    lookup is scoped to the stop row itself, so the unrelated NCPA mention can
+    never bind 北京. (Rows are separated by <br /> as on the live block.)"""
+    art = DiscoveryArticle(
+        news_id="x", title="Recital China Tour",
+        prose="Beijing | 8pm on November 10th<br />"
+              "The National Centre for the Performing Arts in Beijing hosts many "
+              "annual festivals.",
+        source_url="http://wupromotion.com/en/news/x",
+    )
+    win = TourWindow(2026, 11, 1, 15)
+    cands = extract_stop_events(art, win, cities=("上海", "广州", "深圳", "北京"))
+    cities = {getattr(c, "_wu_city", None) for c in cands}
+    assert "北京" not in cities  # venue-less Beijing stop row dropped (strict)
+
+
