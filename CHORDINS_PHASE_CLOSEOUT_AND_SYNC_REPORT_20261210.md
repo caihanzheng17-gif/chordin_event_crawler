@@ -67,14 +67,17 @@ fast-forward 推送（非强制覆盖）。推送曾一度因 GitHub 443 连接�
 | `adc3494` | feat(pipeline): add 南京/天津/香港 to CITY_TZ & city canonical + ignore run dirs（city 门配置 + 测试 + .gitignore） |
 | `93bc449` | feat(wu): national project-lead stops + trust-matrix source registry（Wu 全国线索 + SOURCE_TRUST_MATRIX 登记） |
 | `232a5e0` | docs: sync all accepted phase reports & delivery records（正式报告/审计/索引 + DQ CSV + 本收尾报告） |
+| `b612355` | docs: finalize phase closeout report with push/remote-sync results（本报告收尾定稿） |
 | `b74c8a3` | （既有领先提交）fix: parse Shanghai narrative stops in Wu Promotion |
 
 ### 3.2 推送结果
 
-- 远端 `origin/master` 已更新至 `232a5e0`（与本地 HEAD 完全一致），`origin/master` 含全部 5 个提交
+- 全部提交均已推送：远端 `origin/master` 已更新至最终 `b612355`
+  （`6495ab5..232a5e0` → 再 `232a5e0..b612355`，两次均 fast-forward），含全部 **6 个提交**
 - `git status -sb`：`## master...origin/master`（无 ahead / 无 behind），**本地与远端完全同步**
 - 工作区 `nothing to commit, working tree clean`
-- 采用 fast-forward，未强制覆盖、未重写历史
+- 推送过程因 GitHub 443 连接重置/超时**间歇失败**，经**短暂/持续重试**最终成功
+  （`b612355` 最后一次重试第 4 次成功）；未强制覆盖、未重写历史、未丢失任何提交
 
 ## 4. 本次纳入同步的工作范围
 
