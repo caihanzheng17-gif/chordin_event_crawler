@@ -1,0 +1,415 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>演出详情</title>
+<link rel="stylesheet" type="text/css" href="/css/core/main_SVN907.css?t=2"/>
+<link rel="stylesheet" type="text/css" href="/css/core/DialogBySHF.css"/>
+<script type="text/javascript" src="/js/jquery/jquery-3.7.1.min.js"></script>
+<script type="text/javascript" src="/js/core/DialogBySHF.js"></script>
+<link rel="stylesheet" type="text/css" href="/css/biz/detail_SVN707.css"/><link rel="stylesheet" type="text/css" href="/css/ticketcss/common.css"/><script type="text/javascript" src="/js/core/jquery.mousewheel.js" defer></script><script type="text/javascript" src="/js/core/nicescroll.js" defer></script><script type="text/javascript" src="/js/biz/detail.js" defer></script><script type="text/javascript" src="/js/core/tab.js" defer></script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?17e48a466bbfd45a9d959da1f7d887ec";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+</head>
+<script type="text/javascript">
+    function eduTargetType() {
+        var xmlhttp;
+        if (window.XMLHttpRequest) {// code for IE7+, Firefox, Chrome, Opera, Safari
+            xmlhttp = new XMLHttpRequest();
+        }else {// code for IE6, IE5
+            xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+        }
+        xmlhttp.onreadystatechange = function(){
+            if (xmlhttp.readyState == 4 && xmlhttp.status == 200) {
+
+                var obj = eval('(' + xmlhttp.responseText + ')'); 
+                if (null != obj.url && obj.url != "") {
+                    window.open(obj.url);
+                }else {                    
+                    window.open('http://www.tjyy8.com/');
+                }
+            }
+        };
+
+        xmlhttp.open("POST", "/Ajaxpersonal/eduUrl", false);
+        xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xmlhttp.send("type=2");
+    }
+
+    //
+   $(function(){        
+        $("#weixin").on("mouseenter",function(){
+            $(".weixinCode").css("display","block");
+        });
+        $("#weixin").on("mouseleave",function(){
+            $(".weixinCode").css("display","none");
+        });
+		
+		$("#weibo").on("mouseenter",function(){
+		    $(".weiboCode").css("display","block");
+		});
+		$("#weibo").on("mouseleave",function(){
+		    $(".weiboCode").css("display","none");
+		});
+		
+		$("#douyin").on("mouseenter",function(){
+		    $(".douyinCode").css("display","block");
+		});
+		$("#douyin").on("mouseleave",function(){
+		    $(".douyinCode").css("display","none");
+		});
+
+		$("#Xhongshu").on("mouseenter",function(){
+		    $(".XhongshuCode").css("display","block");
+		});
+		$("#Xhongshu").on("mouseleave",function(){
+		    $(".XhongshuCode").css("display","none");
+		});
+    })
+  
+
+</script>
+<body>
+<div class="headerBg">
+	<!-- 头部--通知 -->
+	<div class="header_notify">
+	  <div class="header_notify_icon"></div>   
+	  <div class="header_notify_info"> 
+		<marquee width="100%" height="40px" direction="right" scrollamoubt="3" onmouseover="this.stop()" onmouseout="this.start()">以文化人、以文惠民、以文润城、以文兴业</marquee>
+	  </div>
+	</div>
+	
+	<!-- 头部--中心 -->
+	<div class="header_center">
+	  <!-- 头部--中心--LOGO -->
+	    <div class="header_center_logo">
+			<img src="/images/imgNew/logo.png" />
+	    </div>
+	  <!-- 头部--中心--搜索框 -->
+		<div class="header_center_search">
+			<form action="/show/">
+			  <input type="text" name="key" placeholder="搜索你想看的" class="inputBg" />
+			  <input type="submit" value="搜索" class="btnBg" />
+			</form>
+			 <div class="other-search">
+				热门搜索：<a href="/show/?key=刘晓庆主演传奇话剧《武则天》">刘晓庆主演传奇话剧《武则天》</a><a href="/show/?key=京话剧《网子》">京话剧《网子》</a><a href="/show/?key=《纸醉金迷》">《纸醉金迷》</a><a href="/show/?key=京剧《罗成》">京剧《罗成》</a>       </div>
+		</div>
+		<!-- 头部--中心--登录/注册 -->
+		<div class="header_center_setting">
+			<!-- 头部--中心--登录/注册--第三方 -->			
+			<div class="header_center_setting_link">
+			  <div class="header_center_setting_link_login"  id="login-nav">
+				<a href="/user/#login">登&nbsp;&nbsp;&nbsp;&nbsp;录</a>
+				<a href="/Personal/signheader">签&nbsp;&nbsp;&nbsp;&nbsp;到</a>
+				<a href="/user/#register">免费注册</a>
+			  </div>
+			  <div class="header_center_setting_link_detail">
+				<div class="header_center_setting_others">
+					<div class="icon">
+					<div id="weixin"><img src="/images/imgNew/iconWeixin.png" /></div>
+					<div id="weibo"><img src="/images/imgNew/iconWeibo.png" /></div>
+					<div id="douyin"><img src="/images/imgNew/iconDouyin.png" /></div>
+					<div id="Xhongshu"><img src="/images/imgNew/iconXhongshu.png" /></div>
+					</div>
+					<div class="weixinCode">
+					<img src="/images/imgNew/vscode1.jpg" />
+					</div>
+					<div class="weiboCode">
+					<img src="/images/imgNew/vscode4.jpg" />
+					</div>
+					<div class="douyinCode">
+					<img src="/images/imgNew/vscode3.jpg" />
+					</div>
+					<div class="XhongshuCode">
+					<img src="/images/imgNew/vscode5.jpg" />
+					</div>
+				</div>
+				<ul>
+				  <li><a href="/personal/">个人中心</a></li>
+				  <li><a href="/personal/?type=order">我的订单</a></li>
+				  <li><a href="/Personal/luckdraw">积分抽奖</a></li>
+				</ul>
+			  </div>
+			</div>
+		</div>
+	</div>
+	
+	
+	
+	
+	
+
+	<div class="navBar">
+		<ul class="nav">
+			<li class="m"><h3><a href="/">首页</a></h3></li>
+
+
+			<li class="s">|</li>
+			<li class="m">
+			 <h3><a href="#">集团简介</a></h3>
+			 <ul class="sub">
+				<li><a href="/enterprise/news/?type=0" title="集团动态">集团简介</a></li>
+				<li><a href="/enterprise/organization/" title="机构设置">机构设置</a></li>
+				<li><a href="/enterprise/news/?type=1" title="预决算公开">预决算公开专栏</a></li>
+				<li><a href="/enterprise/news/?type=100" title="招租公告">招租公告</a></li>
+				<li><a href="/enterprise/news/?type=101" title="房产结果出租公告">房产结果出租公告</a></li>
+			 </ul>
+			</li>
+
+			<!--<li class="s">|</li>
+			<li class="m"><h3><a href="/show/" title="演出">爱看演出</a></h3>
+			<ul class="sub">
+				<li><a href="/show/?type=1" title="话剧音乐剧">看话剧音乐剧</a></li><li><a href="/show/?type=12" title="亲子">看亲子</a></li><li><a href="/show/?type=8" title="国粹京昆">看国粹京昆</a></li><li><a href="/show/?type=7" title="音乐歌舞">看音乐歌舞</a></li><li><a href="/show/?type=6" title="鼓曲曲艺">看鼓曲曲艺</a></li><li><a href="/show/?type=14" title="地方戏曲">看地方戏曲</a></li><li><a href="/show/?type=5" title="相声杂技">看相声杂技</a></li>			</ul>
+			</li>-->
+
+			<li class="s">|</li>
+
+			<li class="m">
+				<h3><a href="#">院团近况</a></h3>
+				<ul class="sub">
+					<li><a href="/theatre/" title="院团简介">院团简介</a></li>
+					<li><a href="/place/" title="剧场简介">剧场简介</a></li>
+					<li><a href="/show/hot/" title="相关演出">相关演出</a></li>
+				</ul>
+			</li>
+			<li class="s">|</li>
+
+			<!--<li class="m">
+				<h3><a href="#">蕴读名家</a></h3>
+				<ul class="sub">
+					<li><a href="/actor/" title="舞台之星">舞台之星</a></li>
+					<li><a href="/actor/video/?type=2" title="名家名段">名家名段</a></li>
+					<li><a href="/actor/video/?type=1" title="幕后花絮">幕后花絮</a></li>
+				</ul>
+			</li>
+			<li class="s">|</li>-->
+
+			<li class="m">
+				<h3><a href="#">会员店铺</a></h3>
+				<ul class="sub">
+					<!-- <li><a href="/mall/tmall/?belong=1&page=1" title="剧艺书斋">剧艺书斋</a></li>
+					<li><a href="/mall/tmall/?belong=3&page=1" title="惠民书画">惠民书画</a></li>
+					<li><a href="/mall/tmall/?belong=2&page=1" title="文青社">文青社</a></li> -->
+					<li><a href="/mall/" title="积分商城">积分商城</a></li>
+					<li><a href="/mall/derivative/" title="戏剧衍生品">戏剧衍生品</a></li>
+					<!-- <li><a href="/mall/tmall/?belong=5&page=1" title="大戏点播">大戏点播</a></li> -->
+				</ul>
+			</li>
+			<li class="s">|</li>
+
+		<!--	<li class="m">
+			   <h3><a href="#" onclick="eduTargetType()">艺术培训</a></h3>
+			</li>
+			<li class="s">|</li> -->
+
+			<li class="m">
+			   <h3><a href="#">文惠细则</a></h3>
+			   <ul class="sub">
+				   <li><a href="/whcard/" title="文惠卡使用细则">文惠卡使用细则</a></li>
+				   <li><a href="/show/latest/" title="近期演出总览">近期演出总览</a></li>
+			   </ul>
+			</li>			
+			<!-- <li class="s">|</li>
+			<li class="m">
+				<h3><a href="https://mp.weixin.qq.com/s/F4jVCVoMiiS1SvH-hScGOg">文惠邮储联名卡</a></h3>
+				<ul class="sub">
+				   <li><a href="/Personal/bhnsBindCard" title="天津滨海农商银行绑定入口">天津滨海农商银行绑定入口</a></li>
+				   <li><a href="/whlmk/bnwhlmk/" title="天津滨海农商银行活动说明">天津滨海农商银行活动说明</a></li>
+				   <li><a href="/Personal/bindCardProcess" title="浙商银行绑定入口">浙商银行绑定入口</a></li>
+				   <li><a href="/whlmk/whlmk/" title="浙商银行活动说明">浙商银行活动说明</a></li> 
+				   <li><a href="/newnotice/newdetail/?id=835&type=3" title="联名卡活动说明">联名卡活动说明</a></li>
+				   <li><a href="https://mp.weixin.qq.com/s/F4jVCVoMiiS1SvH-hScGOg " title="联名卡活动说明">联名卡活动说明</a></li>
+				   
+			   </ul>
+			</li>
+			<li class="s">|</li>
+         	<li class="m">
+			   <h3><a href="/vip/index/">VIP</a></h3>
+			</li>-->
+			<li class="s">|</li>
+         	<li class="m">
+			   <h3><a id="appointment">预约领补贴</a></h3>
+			</li>
+			<li class="s">|</li>
+			<li class="m">
+				<h3><a href="/newnotice/newlist/?type=-1&SpecialType=1">党的建设</a></h3>
+				<!--<ul class="sub">
+				   <li><a href="/newnotice/newlist/?type=4" title="不忘初心、牢记使命">不忘初心、牢记使命</a></li>
+				   <li><a href="/newnotice/newlist/?type=5" title="“四力”教育实践">“四力”教育实践</a></li>
+			   </ul>-->
+			</li>
+			<li class="s">|</li>
+			<li class="m">
+				<h3><a href="/newnotice/newlist/?type=3">新闻公告</a></h3>
+			</li>
+		</ul>
+	</div>
+
+</div>
+<!-- er wei ma  -->
+<div id="wechatdiv" style="width:100%;height:100%;position:fixed;background:rgba(0,0,0,0.5);top:0px;left:0px;z-index:9999;display:none;">
+    <div style="width:450px;position:absolute;top:200px;left:50%;margin-left:-225px;z-index:10000;">
+        <img style="width:450px;height:180px;margin: 0px auto;" src="/images/ad_bg_c.png">
+    </div>
+</div><!--位置开始-->
+<div class="place">
+    <div class="place-detail">
+        <span>位置：</span>
+        <ul class="placeul">
+            <li><a href="/">首页</a></li>
+            <li><a href="/show/">剧目</a></li>
+            <li><a href="#">一笛一世界（班苏里笛）</a></li>
+        </ul>
+    </div>
+</div>
+<!--位置结束-->
+
+<!--剧目信息开始-->
+<div class="performanceDetail">
+	<!-- 剧目详情 -->
+	<div class="performanceDetailBg">
+		<div class="performanceDetail_img">
+			<img  data-src="https://image.tjyy8.com/upload/repertoire/c5b9813c-546e-4275-abd6-37a93e5b5aa7.jpg" alt="一笛一世界（班苏里笛）" title="一笛一世界（班苏里笛）" />
+			<div class="detail-share" style="display:none;">
+			    <div class="detail-font">分享到：</div>
+			    <div class="detail-logo">
+			        <!-- JiaThis Button BEGIN -->
+			        <div class="bshare-custom icon-medium">
+			            <div class="bsPromo bsPromo2"></div><a title="分享到QQ空间" class="bshare-qzone"></a><a
+			                title="分享到新浪微博" class="bshare-sinaminiblog"></a><a title="分享到人人网"
+			                class="bshare-renren"></a><a title="分享到腾讯微博" class="bshare-qqmb"></a><a title="分享到网易微博"
+			                class="bshare-neteasemb"></a><a title="更多平台"
+			                class="bshare-more bshare-more-icon more-style-addthis"></a><span
+			                class="BSHARE_COUNT bshare-share-count">0</span>
+			        </div>
+			        <!-- JiaThis Button END -->
+			    </div>
+			</div>
+		</div>
+		<div class="performanceDetail_info">
+			<div class="performanceDetail_title">一笛一世界（班苏里笛）</div>
+			<div class="performanceDetail_note">演出院团：RAMAN MAHARJAN</div>
+			<div class="performanceDetail_note">演出时长：75分钟</div>
+			<div class="performanceDetail_note">剧目票价：198起</div>
+			<div class="performanceDetail_note">售票状态：正在售票</div>
+			<div class="performanceDetail_note">演出地点：<font><span class="place-info">剧场</span><span>-</span><span class="address-info">地址</span></font><a target="_blank" class="address-map" href="#">查看地图</a></div>
+			<div class="performanceDetail_introduce box-effect">
+				<span>剧目简介：</span>本次邀请尼泊尔殿堂级国宝大师，为您现场带来，源自喜马拉雅的古老竹笛 Bansuri（班苏里），承载南亚古典音乐的深邃韵律。绵长空灵的笛声缓缓流淌，在沉静的气息里，开启一场跨越山海、治愈人心的世界音乐聆听之旅。			</div>
+		</div>
+	</div>
+	<!-- 场次 -->
+	<div class="performanceDetail_times">
+		<div class="performanceDetail_times_place" id="detail-tab">
+			<ul><li><a href="#tab1" class="selected" name="马场道老干部俱乐部" data-map="https://j.map.baidu.com/b0/Af6">声色音乐文化艺术空间</a></li></ul>		</div>
+		<div class="performanceDetail_times_detail">
+			<div class="choose box-effect">
+				<div class="choosebox" id="tab1"style="display:block;"><ul><li class="event" data-img="https://image.tjyy8.com/upload/showplace/48e8f480-4d96-44ce-925c-da3e3e499ff4.jpg" data-addr="马场道老干部俱乐部" data-place="声色音乐文化艺术空间" data-map="https://j.map.baidu.com/b0/Af6" data-href="/show/seatmap/?id=96493&isLogin=1" data-publishTime="" data-id="96493">
+												<input type="radio" name="name" value="96493" id="m1" />
+												<a class="size_radioToggle selled"><span class="value"><span name="place">声色音乐文化艺术空间</span><br name="place"><span style="font-size:18px" name="publishTime"></span></span><br name="publishTime">2026-12-11 19:30</a>
+											</li></ul></div>			</div>
+			<div class="performanceDetail_center">
+				<div class="performanceDetail_left">
+					<!-- 剧目介绍 -->
+					<div class="performanceDetail_msg">
+						<div class="performanceDetail_msg_title">剧目介绍</div>
+						<div class="performanceDetail_msg_detail"><p><img src="http://www.tjyy8.com:8080/resource/ueditor/jsp/upload/20261109/43141794217180967.jpg"/></p><p><img src="http://www.tjyy8.com:8080/resource/ueditor/jsp/upload/20261109/81961794217191403.jpg"/></p><p><img src="http://www.tjyy8.com:8080/resource/ueditor/jsp/upload/20261109/97631794217205233.jpg"/></p><p><img src="http://www.tjyy8.com:8080/resource/ueditor/jsp/upload/20261109/78021794217679307.png" style="width: 1020px; height: 789px;"/></p><p><img src="http://www.tjyy8.com:8080/resource/ueditor/jsp/upload/20261109/17161794217752102.png" style="width: 1018px; height: 974px;"/></p><p><img src="http://www.tjyy8.com:8080/resource/ueditor/jsp/upload/20261109/45021794217975637.png" style="width: 1020px; height: 922px;"/></p><p><img src="http://www.tjyy8.com:8080/resource/ueditor/jsp/upload/20261109/99631794218013479.png" style="width: 1018px; height: 1286px;"/></p><p><br/></p><p><img src="http://www.tjyy8.com:8080/resource/ueditor/jsp/upload/20261109/28721794218282465.png" style="width: 1016px; height: 1213px;"/></p><p><img src="http://www.tjyy8.com:8080/resource/ueditor/jsp/upload/20261109/82651794218335080.jpg" style="width: 1017px; height: 1360px;"/></p><p><img src="http://www.tjyy8.com:8080/resource/ueditor/jsp/upload/20261109/44201794218371278.jpg" style="width: 1011px; height: 1360px;"/></p><p><br/></p></div>
+					</div>
+				</div>
+				<div class="performanceDetail_right">
+					<!-- 微博动态 -->
+					<div class="performanceDetail_msg">
+						<div class="performanceDetail_msg_title">微博动态</div>
+						<div class="performanceDetail_msg_detail"><div class="detail-microblog other-box">
+    
+    <div class="detail-blogmes">
+        <iframe width="100%" height="550px" class="share_self"  frameborder="0" scrolling="no" src="http://widget.weibo.com/weiboshow/index.php?language=&width=275&height=800&fansRow=1&ptype=1&speed=0&skin=5&isTitle=0&noborder=0&isWeibo=1&isFans=0&uid=5404646506&verifier=81c0771a&dpc=1"></iframe>
+    </div>
+</div></div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+<div class="footer">
+    <div class="footerBg">
+      <div class="footer_link">
+        <!-- <div class="footer_link_title">友情链接</div>
+        <ul class="footer_link_name">
+          <li>
+            <div>文化和旅游部</div>
+            <div>天津演艺网</div>
+          </li>
+          <li>
+            <div>中国文联</div>
+            <div>北京演艺集团</div>
+          </li>
+          <li>
+            <div>天津文旅局</div>
+            <div>河北演艺集团</div>
+          </li>
+          <li>
+            <div>天津演艺界</div>
+            <div>上海演艺集团</div>
+          </li>
+          <li>
+            <div>津云（北方网）</div>
+            <div>重庆演艺集团</div>
+          </li>
+        </ul> -->
+        <ul class="footer_link_subname">
+          <li>关于天津演艺</li>
+		  <li>|</li>
+          <li>联系我们</li>
+		  <li>|</li>
+          <li>招商合作</li>
+		  <li>|</li>
+          <li>天津演艺网招聘</li>
+		  <li>|</li>
+          <li>帮助中心</li>
+		  <li>|</li>
+          <li>廉韵津沽</li>
+        </ul>
+        <div class="footer_link_info">全国统一咨询热线：400-160-1266&nbsp;&nbsp;&nbsp;&nbsp;工作时间：9:30-19:30</div>
+        <div class="footer_link_info">Copyright@ All rights reserved 天津演艺网版权所有&nbsp;&nbsp;<br/>
+		<a style="color:#fff" href="https://beian.miit.gov.cn">津ICP备15001182号-1</a>&nbsp;&nbsp;|<a style="color:#fff" href="https://beian.mps.gov.cn/#/query/webSearch">津公网安备12010302002469号</a>&nbsp;&nbsp;|
+		津文执网文（2019）5260-061号&nbsp;&nbsp;|
+		广播电视节目制作经营许可证(津)字1231号</div>
+      </div>
+      <div class="footer_vsCode">
+        <ul>
+          <li>
+            <div class="footer_vsCode_title"></div>
+            <div class="footer_vsCode_img"><img src="/images/imgNew/vscode1.jpg" /></div>
+			<div class="footer_vsCode_note">微信客服</div>
+          </li>
+          <li>
+            <div class="footer_vsCode_title"></div>
+            <div class="footer_vsCode_img"><img src="/images/imgNew/vscode2.jpg" /></div>
+			<div class="footer_vsCode_note">在线购票</div>
+          </li>
+            <li>
+            <div class="footer_vsCode_title"></div>
+            <div class="footer_vsCode_img"><img src="/images/imgNew/vscode12.jpg" /></div>
+      <div class="footer_vsCode_note">抖音号</div>
+          </li>
+        </ul>
+      </div>
+    </div>      
+  </div>
+<script type="text/javascript" src="/js/biz/main_SVN935.js" defer></script>
+<!-- <script type="text/javascript" src="https://js.users.51.la/18662288.js"></script> -->
+</body>
+</html>

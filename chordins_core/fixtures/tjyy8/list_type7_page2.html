@@ -1,0 +1,792 @@
+<!--
+ * @Author: your name
+ * @Date: 2020-05-06 11:23:03
+ * @LastEditTime: 2020-10-23 10:25:09
+ * @LastEditors: Please set LastEditors
+ * @Description: In User Settings Edit
+ * @FilePath: \PC端\app\views\show\index.html
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>演出列表</title>
+<link rel="stylesheet" type="text/css" href="/css/core/main_SVN907.css?t=2"/>
+<link rel="stylesheet" type="text/css" href="/css/core/DialogBySHF.css"/>
+<script type="text/javascript" src="/js/jquery/jquery-3.7.1.min.js"></script>
+<script type="text/javascript" src="/js/core/DialogBySHF.js"></script>
+<link rel="stylesheet" type="text/css" href="/css/biz/list.css"/><script type="text/javascript" src="/js/biz/pager.min.js" defer></script><script type="text/javascript" src="/js/biz/list.js" defer></script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?17e48a466bbfd45a9d959da1f7d887ec";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+</head>
+<script type="text/javascript">
+    function eduTargetType() {
+        var xmlhttp;
+        if (window.XMLHttpRequest) {// code for IE7+, Firefox, Chrome, Opera, Safari
+            xmlhttp = new XMLHttpRequest();
+        }else {// code for IE6, IE5
+            xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+        }
+        xmlhttp.onreadystatechange = function(){
+            if (xmlhttp.readyState == 4 && xmlhttp.status == 200) {
+
+                var obj = eval('(' + xmlhttp.responseText + ')'); 
+                if (null != obj.url && obj.url != "") {
+                    window.open(obj.url);
+                }else {                    
+                    window.open('http://www.tjyy8.com/');
+                }
+            }
+        };
+
+        xmlhttp.open("POST", "/Ajaxpersonal/eduUrl", false);
+        xmlhttp.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        xmlhttp.send("type=2");
+    }
+
+    //
+   $(function(){        
+        $("#weixin").on("mouseenter",function(){
+            $(".weixinCode").css("display","block");
+        });
+        $("#weixin").on("mouseleave",function(){
+            $(".weixinCode").css("display","none");
+        });
+		
+		$("#weibo").on("mouseenter",function(){
+		    $(".weiboCode").css("display","block");
+		});
+		$("#weibo").on("mouseleave",function(){
+		    $(".weiboCode").css("display","none");
+		});
+		
+		$("#douyin").on("mouseenter",function(){
+		    $(".douyinCode").css("display","block");
+		});
+		$("#douyin").on("mouseleave",function(){
+		    $(".douyinCode").css("display","none");
+		});
+
+		$("#Xhongshu").on("mouseenter",function(){
+		    $(".XhongshuCode").css("display","block");
+		});
+		$("#Xhongshu").on("mouseleave",function(){
+		    $(".XhongshuCode").css("display","none");
+		});
+    })
+  
+
+</script>
+<body>
+<div class="headerBg">
+	<!-- 头部--通知 -->
+	<div class="header_notify">
+	  <div class="header_notify_icon"></div>   
+	  <div class="header_notify_info"> 
+		<marquee width="100%" height="40px" direction="right" scrollamoubt="3" onmouseover="this.stop()" onmouseout="this.start()">以文化人、以文惠民、以文润城、以文兴业</marquee>
+	  </div>
+	</div>
+	
+	<!-- 头部--中心 -->
+	<div class="header_center">
+	  <!-- 头部--中心--LOGO -->
+	    <div class="header_center_logo">
+			<img src="/images/imgNew/logo.png" />
+	    </div>
+	  <!-- 头部--中心--搜索框 -->
+		<div class="header_center_search">
+			<form action="/show/">
+			  <input type="text" name="key" placeholder="搜索你想看的" class="inputBg" />
+			  <input type="submit" value="搜索" class="btnBg" />
+			</form>
+			 <div class="other-search">
+				热门搜索：<a href="/show/?key=刘晓庆主演传奇话剧《武则天》">刘晓庆主演传奇话剧《武则天》</a><a href="/show/?key=京话剧《网子》">京话剧《网子》</a><a href="/show/?key=《纸醉金迷》">《纸醉金迷》</a><a href="/show/?key=京剧《罗成》">京剧《罗成》</a>       </div>
+		</div>
+		<!-- 头部--中心--登录/注册 -->
+		<div class="header_center_setting">
+			<!-- 头部--中心--登录/注册--第三方 -->			
+			<div class="header_center_setting_link">
+			  <div class="header_center_setting_link_login"  id="login-nav">
+				<a href="/user/#login">登&nbsp;&nbsp;&nbsp;&nbsp;录</a>
+				<a href="/Personal/signheader">签&nbsp;&nbsp;&nbsp;&nbsp;到</a>
+				<a href="/user/#register">免费注册</a>
+			  </div>
+			  <div class="header_center_setting_link_detail">
+				<div class="header_center_setting_others">
+					<div class="icon">
+					<div id="weixin"><img src="/images/imgNew/iconWeixin.png" /></div>
+					<div id="weibo"><img src="/images/imgNew/iconWeibo.png" /></div>
+					<div id="douyin"><img src="/images/imgNew/iconDouyin.png" /></div>
+					<div id="Xhongshu"><img src="/images/imgNew/iconXhongshu.png" /></div>
+					</div>
+					<div class="weixinCode">
+					<img src="/images/imgNew/vscode1.jpg" />
+					</div>
+					<div class="weiboCode">
+					<img src="/images/imgNew/vscode4.jpg" />
+					</div>
+					<div class="douyinCode">
+					<img src="/images/imgNew/vscode3.jpg" />
+					</div>
+					<div class="XhongshuCode">
+					<img src="/images/imgNew/vscode5.jpg" />
+					</div>
+				</div>
+				<ul>
+				  <li><a href="/personal/">个人中心</a></li>
+				  <li><a href="/personal/?type=order">我的订单</a></li>
+				  <li><a href="/Personal/luckdraw">积分抽奖</a></li>
+				</ul>
+			  </div>
+			</div>
+		</div>
+	</div>
+	
+	
+	
+	
+	
+
+	<div class="navBar">
+		<ul class="nav">
+			<li class="m"><h3><a href="/">首页</a></h3></li>
+
+
+			<li class="s">|</li>
+			<li class="m">
+			 <h3><a href="#">集团简介</a></h3>
+			 <ul class="sub">
+				<li><a href="/enterprise/news/?type=0" title="集团动态">集团简介</a></li>
+				<li><a href="/enterprise/organization/" title="机构设置">机构设置</a></li>
+				<li><a href="/enterprise/news/?type=1" title="预决算公开">预决算公开专栏</a></li>
+				<li><a href="/enterprise/news/?type=100" title="招租公告">招租公告</a></li>
+				<li><a href="/enterprise/news/?type=101" title="房产结果出租公告">房产结果出租公告</a></li>
+			 </ul>
+			</li>
+
+			<!--<li class="s">|</li>
+			<li class="m"><h3><a href="/show/" title="演出">爱看演出</a></h3>
+			<ul class="sub">
+				<li><a href="/show/?type=1" title="话剧音乐剧">看话剧音乐剧</a></li><li><a href="/show/?type=12" title="亲子">看亲子</a></li><li><a href="/show/?type=8" title="国粹京昆">看国粹京昆</a></li><li><a href="/show/?type=7" title="音乐歌舞">看音乐歌舞</a></li><li><a href="/show/?type=6" title="鼓曲曲艺">看鼓曲曲艺</a></li><li><a href="/show/?type=14" title="地方戏曲">看地方戏曲</a></li><li><a href="/show/?type=5" title="相声杂技">看相声杂技</a></li>			</ul>
+			</li>-->
+
+			<li class="s">|</li>
+
+			<li class="m">
+				<h3><a href="#">院团近况</a></h3>
+				<ul class="sub">
+					<li><a href="/theatre/" title="院团简介">院团简介</a></li>
+					<li><a href="/place/" title="剧场简介">剧场简介</a></li>
+					<li><a href="/show/hot/" title="相关演出">相关演出</a></li>
+				</ul>
+			</li>
+			<li class="s">|</li>
+
+			<!--<li class="m">
+				<h3><a href="#">蕴读名家</a></h3>
+				<ul class="sub">
+					<li><a href="/actor/" title="舞台之星">舞台之星</a></li>
+					<li><a href="/actor/video/?type=2" title="名家名段">名家名段</a></li>
+					<li><a href="/actor/video/?type=1" title="幕后花絮">幕后花絮</a></li>
+				</ul>
+			</li>
+			<li class="s">|</li>-->
+
+			<li class="m">
+				<h3><a href="#">会员店铺</a></h3>
+				<ul class="sub">
+					<!-- <li><a href="/mall/tmall/?belong=1&page=1" title="剧艺书斋">剧艺书斋</a></li>
+					<li><a href="/mall/tmall/?belong=3&page=1" title="惠民书画">惠民书画</a></li>
+					<li><a href="/mall/tmall/?belong=2&page=1" title="文青社">文青社</a></li> -->
+					<li><a href="/mall/" title="积分商城">积分商城</a></li>
+					<li><a href="/mall/derivative/" title="戏剧衍生品">戏剧衍生品</a></li>
+					<!-- <li><a href="/mall/tmall/?belong=5&page=1" title="大戏点播">大戏点播</a></li> -->
+				</ul>
+			</li>
+			<li class="s">|</li>
+
+		<!--	<li class="m">
+			   <h3><a href="#" onclick="eduTargetType()">艺术培训</a></h3>
+			</li>
+			<li class="s">|</li> -->
+
+			<li class="m">
+			   <h3><a href="#">文惠细则</a></h3>
+			   <ul class="sub">
+				   <li><a href="/whcard/" title="文惠卡使用细则">文惠卡使用细则</a></li>
+				   <li><a href="/show/latest/" title="近期演出总览">近期演出总览</a></li>
+			   </ul>
+			</li>			
+			<!-- <li class="s">|</li>
+			<li class="m">
+				<h3><a href="https://mp.weixin.qq.com/s/F4jVCVoMiiS1SvH-hScGOg">文惠邮储联名卡</a></h3>
+				<ul class="sub">
+				   <li><a href="/Personal/bhnsBindCard" title="天津滨海农商银行绑定入口">天津滨海农商银行绑定入口</a></li>
+				   <li><a href="/whlmk/bnwhlmk/" title="天津滨海农商银行活动说明">天津滨海农商银行活动说明</a></li>
+				   <li><a href="/Personal/bindCardProcess" title="浙商银行绑定入口">浙商银行绑定入口</a></li>
+				   <li><a href="/whlmk/whlmk/" title="浙商银行活动说明">浙商银行活动说明</a></li> 
+				   <li><a href="/newnotice/newdetail/?id=835&type=3" title="联名卡活动说明">联名卡活动说明</a></li>
+				   <li><a href="https://mp.weixin.qq.com/s/F4jVCVoMiiS1SvH-hScGOg " title="联名卡活动说明">联名卡活动说明</a></li>
+				   
+			   </ul>
+			</li>
+			<li class="s">|</li>
+         	<li class="m">
+			   <h3><a href="/vip/index/">VIP</a></h3>
+			</li>-->
+			<li class="s">|</li>
+         	<li class="m">
+			   <h3><a id="appointment">预约领补贴</a></h3>
+			</li>
+			<li class="s">|</li>
+			<li class="m">
+				<h3><a href="/newnotice/newlist/?type=-1&SpecialType=1">党的建设</a></h3>
+				<!--<ul class="sub">
+				   <li><a href="/newnotice/newlist/?type=4" title="不忘初心、牢记使命">不忘初心、牢记使命</a></li>
+				   <li><a href="/newnotice/newlist/?type=5" title="“四力”教育实践">“四力”教育实践</a></li>
+			   </ul>-->
+			</li>
+			<li class="s">|</li>
+			<li class="m">
+				<h3><a href="/newnotice/newlist/?type=3">新闻公告</a></h3>
+			</li>
+		</ul>
+	</div>
+
+</div>
+<!-- er wei ma  -->
+<div id="wechatdiv" style="width:100%;height:100%;position:fixed;background:rgba(0,0,0,0.5);top:0px;left:0px;z-index:9999;display:none;">
+    <div style="width:450px;position:absolute;top:200px;left:50%;margin-left:-225px;z-index:10000;">
+        <img style="width:450px;height:180px;margin: 0px auto;" src="/images/ad_bg_c.png">
+    </div>
+</div><div class="place">
+    <div class="place-detail">
+        <span>位置：</span>
+        <ul class="placeul">
+            <li><a href="/">首页</a></li>
+            <li><a href="#">剧目</a></li>
+        </ul>
+    </div>
+</div>
+<div class="selectlist operas-select">
+    <div class="selectNumberScreen">
+        <div id="selectList" class="screenBox screenBackground">
+
+ <dl class="listIndex"><dt><img src="/images/imgNew/label1.png" /><span>剧&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;种：</span></dt><dd class="operas"><a data-type="1" class="select-type"><span>话剧音乐剧</span></a><a data-type="12" class="select-type"><span>亲子</span></a><a data-type="8" class="select-type"><span>国粹京昆</span></a><a data-type="7" class="select-type"><span>音乐歌舞</span></a><a data-type="6" class="select-type"><span>鼓曲曲艺</span></a><a data-type="14" class="select-type"><span>地方戏曲</span></a><a data-type="5" class="select-type"><span>相声杂技</span></a><a data-type="11" class="select-type"><span>脱口秀</span></a><a data-type="15" class="select-type"><span>文旅沉浸式</span></a></dd></dl><dl class="listIndex"><dt><img src="/images/imgNew/label2.png" /><span>剧&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;场：</span></dt><dd><a data-place="4" class="select-place">光华剧院小剧场</a> <a data-place="10" class="select-place">天津海河剧院</a> <a data-place="12" class="select-place">天津大剧院歌剧厅</a> <a data-place="15" class="select-place">天津礼堂大剧场</a> <a data-place="18" class="select-place">天津西岸艺术馆</a> <a data-place="27" class="select-place">天津红旗剧院</a> <span class="more"><em class="open"></em>更多</span></dd><dd id="other"><a data-place="38" class="select-place">武清影剧院</a> <a data-place="53" class="select-place">智慧山艺术中心飞鸟剧场</a> <a data-place="60" class="select-place">津湾大剧院四层小剧场</a> <a data-place="61" class="select-place">天津大剧院音乐厅</a> <a data-place="67" class="select-place">群星剧院</a> <a data-place="72" class="select-place">荣程小百花剧场</a> <a data-place="130" class="select-place">范竹斋旧居</a> <a data-place="133" class="select-place">民园剧场</a> <a data-place="134" class="select-place">谦祥益文苑（陆家嘴店）</a> <a data-place="139" class="select-place">谦祥益文苑（保利广场店）</a> <a data-place="140" class="select-place">声色音乐文化艺术空间</a> <a data-place="142" class="select-place">利顺德博物馆（烛光）</a> <a data-place="162" class="select-place">天实景天河城店</a> <a data-place="166" class="select-place">中华剧院-新</a> <a data-place="197" class="select-place">棉3小剧场</a> <a data-place="199" class="select-place">元升茶楼</a> <a data-place="201" class="select-place">人艺实验剧场（玩偶之家）</a> <a data-place="202" class="select-place">张园沉浸式剧场</a> <a data-place="233" class="select-place">名流茶馆恒隆店</a> <a data-place="246" class="select-place">声远茶社</a> <a data-place="261" class="select-place">相遇相声社</a> <a data-place="262" class="select-place">戏梦时空艺术空间</a> <a data-place="267" class="select-place">名流茶馆 水游城店</a> <a data-place="268" class="select-place">中华曲苑</a> <a data-place="273" class="select-place">南开大悦城· 牛奶剧场</a> <a data-place="278" class="select-place">大悦城·牛奶剧场</a> <a data-place="286" class="select-place">天津友谊宾馆</a> <a data-place="287" class="select-place">77号新空间原东方汇理银行</a> <a data-place="288" class="select-place">广东会馆-新</a> <a data-place="296" class="select-place">津湾大剧院大剧场2.0</a> <a data-place="306" class="select-place">牛奶剧场（沉浸式）</a> <a data-place="310" class="select-place">中华剧院</a> <a data-place="314" class="select-place">名流茶馆水游城（无座）</a> </dd></dl> <dl class="listIndex"><dt><img src="/images/imgNew/label3.png" /><span>福利补贴：</span></dt><dd class="operas"><a data-kind="1" class="select-kind"><span>可使用文惠卡余额</span></a><a data-kind="2" class="select-kind"><span>可使用代金券</span></a><a data-kind="3" class="select-kind"><span>特惠剧目</span></a><a data-kind="4" class="select-kind"><span>文艺演出票</span></a><a data-kind="5" class="select-kind"><span>免费观剧券</span></a><a data-kind="6" class="select-kind"><span>积分当钱花</span></a></dd></dl>        </div>
+        <div style="display: none" class="hasBeenSelected">
+            <dl>
+                <dt>您已选择：</dt>
+                <dd class="clearDd">
+                <div class="clearList"></div>
+                <a class="eliminateCriteria" href="?">清除所有筛选</a>
+                </dd>
+            </dl>
+        </div>
+    </div>
+</div><div class="ad" > 
+ <!-- <ul class="ad-img" > -->
+
+   <!--<li><a target="_blank" href="/activity/"><img data-src="/images/ad/laba.gif"/></a></li>-->
+   <!--<li><img data-src="/images/ad/YuYue_2017.jpg" id="imgAd" style="cursor:pointer;"/></li>-->
+<!--   <li><a href="/whlmk/whlmk/"><img data-src="/images/ad/CZBank.jpg"/></a></li>-->
+   <!-- <li><a href="/recharge/rechargeRenew/"><img data-src="/images/ad/2020Rechange_20200109.jpg"/></a></li> -->
+   
+<!--   <li><img data-src="/images/ad/2019pig.jpg"/></li>-->
+ <!--  <li><a href="/ad/ad1/"><img data-src="/images/ad/newyear.gif"/></a></li>
+   <li><a href="/ad/ad2/"><img data-src="/images/ad/cake.jpg"/></a></li>
+   <li><a href="/ad/ad3/"><img data-src="/images/ad/bank.jpg"/></a></li>-->
+ <!-- </ul> -->
+ 
+  
+   <div class="img-1" > 
+   <a href="/recharge/card/"><img data-src="/images/imgNew/enter1.png"/></a>
+  </div>
+  <div class="img-2" >
+   <a href="/recharge/rechargeRenew/"><img data-src="/images/imgNew/enter2.png"/></a>
+   </div>
+</div>
+
+<div class="list">
+    <div class="hotProgramme_list">
+        <ul>
+            <a href="/show/detail/10832" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/cfa2728d-ae61-4397-9ea3-6d4069913ca2.png" alt="坂本龙一久石让经典作品音乐会" title="坂本龙一久石让经典作品音乐会;剧场：津湾大剧院大剧场2.0"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">坂本龙一久石让经典作品音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2026-12-27 19:30:00</div> -->
+							<div class="hotProgramme_list_place">津湾大剧院大剧场2.0</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">50</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">100元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10823" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/a6219975-35fa-433d-b307-7aa57538f05b.jpg" alt="保加利亚瓦尔纳乐团新年音乐会" title="保加利亚瓦尔纳乐团新年音乐会;剧场：中华剧院"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">保加利亚瓦尔纳乐团新年音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2026-12-28 19:30:00</div> -->
+							<div class="hotProgramme_list_place">中华剧院</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">162</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">180元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10789" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/bc74d503-1c4b-4c12-b465-06aa2450d122.jpg" alt="2027天津新年音乐会" title="2027天津新年音乐会;剧场：天津礼堂大剧场"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">2027天津新年音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2026-12-30 19:30:00</div> -->
+							<div class="hotProgramme_list_place">天津礼堂大剧场</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">70</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">180元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10772" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/1f7dda13-a51e-45a5-b783-4ad3a059d215.jpg" alt="李波与神骏乐团马头琴音乐会" title="李波与神骏乐团马头琴音乐会;剧场：中华剧院"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">李波与神骏乐团马头琴音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2026-12-30 19:30:00</div> -->
+							<div class="hotProgramme_list_place">中华剧院</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">60</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">80元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/5162" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/5797874f-b269-4d8f-b3b5-0fb6f5ea210a.jpg" alt="博物馆里的音乐会" title="博物馆里的音乐会;剧场：利顺德博物馆（烛光）"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">博物馆里的音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2026-12-31 15:30:00至2026-12-31 22:30:00</div> -->
+							<div class="hotProgramme_list_place">利顺德博物馆（烛光）</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">366</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">480元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10741" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/c5b1593a-9b2b-423f-9aba-bd74ae060ae7.jpg" alt="维也纳皇家乐团大型交响音乐会" title="维也纳皇家乐团大型交响音乐会;剧场：天津大剧院音乐厅"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">维也纳皇家乐团大型交响音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2026-12-31 19:30:00</div> -->
+							<div class="hotProgramme_list_place">天津大剧院音乐厅</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">126</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">180元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10700" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/a84746dd-7a4a-44eb-a40a-5bfb11074411.png" alt="喜洋洋国风跨年音乐会" title="喜洋洋国风跨年音乐会;剧场：天津红旗剧院"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">喜洋洋国风跨年音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2026-12-31 20:00:00</div> -->
+							<div class="hotProgramme_list_place">天津红旗剧院</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">50</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">80元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10833" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/1d7a4310-11f1-4630-9a4e-cd747a413722.jpg" alt="2027跨年之夜交响音乐会" title="2027跨年之夜交响音乐会;剧场：中华剧院"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">2027跨年之夜交响音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2026-12-31 22:30:00</div> -->
+							<div class="hotProgramme_list_place">中华剧院</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">69</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">89元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10821" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/40cb45a7-dcef-4990-808e-2de8015e402d.jpg" alt=" 一生所爱·新国风跨年音乐会" title=" 一生所爱·新国风跨年音乐会;剧场：天津友谊宾馆"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name"> 一生所爱·新国风跨年音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2026-12-31 22:30:00</div> -->
+							<div class="hotProgramme_list_place">天津友谊宾馆</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">150</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">280元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/3007" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/bff63660-3ca5-462e-beae-1512528b3093.jpg" alt="维也纳皇家2027新年音乐会" title="维也纳皇家2027新年音乐会;剧场：津湾大剧院大剧场2.0"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">维也纳皇家2027新年音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2027-01-01 19:30:00</div> -->
+							<div class="hotProgramme_list_place">津湾大剧院大剧场2.0</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">108</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">180元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10575" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/6b6edd6b-a911-4c97-84f3-d868fe40d487.jpg" alt="·维也纳春之声新年音乐会" title="·维也纳春之声新年音乐会;剧场：天津大剧院音乐厅"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">·维也纳春之声新年音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2027-01-02 19:30:00</div> -->
+							<div class="hotProgramme_list_place">天津大剧院音乐厅</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">126</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">180元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10837" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/797f9c13-608e-4f7f-8083-e64870971649.jpg" alt="吕思清 美杰新青年乐团音乐会" title="吕思清 美杰新青年乐团音乐会;剧场：天津大剧院音乐厅"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">吕思清 美杰新青年乐团音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2027-01-03 19:30:00</div> -->
+							<div class="hotProgramme_list_place">天津大剧院音乐厅</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">180</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">280元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10801" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/3864ca70-98db-442b-b943-63ad892acb03.png" alt=" 星际远征BOSS之夜音乐会" title=" 星际远征BOSS之夜音乐会;剧场：天津大剧院音乐厅"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name"> 星际远征BOSS之夜音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2027-01-08 19:30:00</div> -->
+							<div class="hotProgramme_list_place">天津大剧院音乐厅</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">180</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">280元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10156" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/55396637-7ec1-4970-b165-ccbcb812e46a.jpg" alt="超燃作品交响音乐会" title="超燃作品交响音乐会;剧场：天津礼堂大剧场"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">超燃作品交响音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2027-01-16 19:30:00</div> -->
+							<div class="hotProgramme_list_place">天津礼堂大剧场</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">52</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">80元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10781" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/ee89b2cd-c90c-40cc-a012-6c81e14394a7.jpg" alt="“荷花奖”获奖舞剧《破冰》" title="“荷花奖”获奖舞剧《破冰》;剧场：天津大剧院歌剧厅"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">“荷花奖”获奖舞剧《破冰》</div>
+							<!-- <div class="hotProgramme_list_time">2027-01-23 19:30:00至2027-01-24 14:30:00</div> -->
+							<div class="hotProgramme_list_place">天津大剧院歌剧厅</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">100</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">180元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10064" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/38e15113-76de-4579-8ff1-7c58ddca921d.jpg" alt="中外经典名曲新春交响音乐会" title="中外经典名曲新春交响音乐会;剧场：天津礼堂大剧场"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">中外经典名曲新春交响音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2027-02-10 19:30:00</div> -->
+							<div class="hotProgramme_list_place">天津礼堂大剧场</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">0</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">0元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10756" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/97182105-aa8d-48a8-92be-0b218b222e7a.jpg" alt="维也纳施特劳斯家族名作音乐会" title="维也纳施特劳斯家族名作音乐会;剧场：天津礼堂大剧场"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">维也纳施特劳斯家族名作音乐会</div>
+							<!-- <div class="hotProgramme_list_time">2027-02-11 19:30:00</div> -->
+							<div class="hotProgramme_list_place">天津礼堂大剧场</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">52</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">80元</div>
+							</div>
+						</div>
+					</li></a><a href="/show/detail/10800" target="_blank"><li>
+						<div class="hotProgramme_list_imgBg">
+							<div class="hotProgramme_list_nomal">
+								
+							</div>
+							<div class="hotProgramme_list_img">
+								<img data-src="https://image.tjyy8.com/upload/repertoire/fe3756b6-64c6-420e-9a43-631f33d9451b.jpg" alt="2027新春经典金曲演唱会" title="2027新春经典金曲演唱会;剧场：天津红旗剧院"/>
+							</div>
+							<div class="hotProgramme_list_btn">详情&nbsp;&gt;</div>
+						</div>
+						<div class="hotProgramme_list_infoBg">
+							<div class="hotProgramme_list_name">2027新春经典金曲演唱会</div>
+							<!-- <div class="hotProgramme_list_time">2027-02-11 19:30:00</div> -->
+							<div class="hotProgramme_list_place">天津红旗剧院</div>
+							<div class="hotProgramme_list_money">
+								<div class="hui">惠</div>
+								<div class="hui_money">48</div>
+								<div class="msg">元起</div>
+								<div class="yuan">原</div>
+								<div class="msg">96元</div>
+							</div>
+						</div>
+					</li></a>        </ul>
+    </div>
+</div>
+<div class="pager">
+    <div class="pager-detail" id="kkpager" data-total="2"></div>
+</div>
+<div class="footer">
+    <div class="footerBg">
+      <div class="footer_link">
+        <!-- <div class="footer_link_title">友情链接</div>
+        <ul class="footer_link_name">
+          <li>
+            <div>文化和旅游部</div>
+            <div>天津演艺网</div>
+          </li>
+          <li>
+            <div>中国文联</div>
+            <div>北京演艺集团</div>
+          </li>
+          <li>
+            <div>天津文旅局</div>
+            <div>河北演艺集团</div>
+          </li>
+          <li>
+            <div>天津演艺界</div>
+            <div>上海演艺集团</div>
+          </li>
+          <li>
+            <div>津云（北方网）</div>
+            <div>重庆演艺集团</div>
+          </li>
+        </ul> -->
+        <ul class="footer_link_subname">
+          <li>关于天津演艺</li>
+		  <li>|</li>
+          <li>联系我们</li>
+		  <li>|</li>
+          <li>招商合作</li>
+		  <li>|</li>
+          <li>天津演艺网招聘</li>
+		  <li>|</li>
+          <li>帮助中心</li>
+		  <li>|</li>
+          <li>廉韵津沽</li>
+        </ul>
+        <div class="footer_link_info">全国统一咨询热线：400-160-1266&nbsp;&nbsp;&nbsp;&nbsp;工作时间：9:30-19:30</div>
+        <div class="footer_link_info">Copyright@ All rights reserved 天津演艺网版权所有&nbsp;&nbsp;<br/>
+		<a style="color:#fff" href="https://beian.miit.gov.cn">津ICP备15001182号-1</a>&nbsp;&nbsp;|<a style="color:#fff" href="https://beian.mps.gov.cn/#/query/webSearch">津公网安备12010302002469号</a>&nbsp;&nbsp;|
+		津文执网文（2019）5260-061号&nbsp;&nbsp;|
+		广播电视节目制作经营许可证(津)字1231号</div>
+      </div>
+      <div class="footer_vsCode">
+        <ul>
+          <li>
+            <div class="footer_vsCode_title"></div>
+            <div class="footer_vsCode_img"><img src="/images/imgNew/vscode1.jpg" /></div>
+			<div class="footer_vsCode_note">微信客服</div>
+          </li>
+          <li>
+            <div class="footer_vsCode_title"></div>
+            <div class="footer_vsCode_img"><img src="/images/imgNew/vscode2.jpg" /></div>
+			<div class="footer_vsCode_note">在线购票</div>
+          </li>
+            <li>
+            <div class="footer_vsCode_title"></div>
+            <div class="footer_vsCode_img"><img src="/images/imgNew/vscode12.jpg" /></div>
+      <div class="footer_vsCode_note">抖音号</div>
+          </li>
+        </ul>
+      </div>
+    </div>      
+  </div>
+<script type="text/javascript" src="/js/biz/main_SVN935.js" defer></script>
+<!-- <script type="text/javascript" src="https://js.users.51.la/18662288.js"></script> -->
+</body>
+</html>
