@@ -54,9 +54,27 @@
 - 本地领先远端 **1 commit**（`b74c8a3` 未推送）
 - 工作区存在：9 个 modified 跟踪文件 + 约 266 个 untracked 路径（源码/测试/fixtures/正式报告 + 运行候选目录）
 
-**本次提交计划（按逻辑分组，少量清晰 commit）：**
-完成与推送结果见 §7 与本报告提交说明。提交均在 `master` 上，基于既有 HEAD；远端已落后本地 1 个
-提交，推送将把本地领先提交一并推送（fast-forward，非强制覆盖）。
+**本次提交计划（按逻辑分组，少量清晰 commit，实际已全部完成）：**
+提交均在 `master` 上，基于既有 HEAD；远端原落后本地 1 个提交，本次将连同领先提交一并
+fast-forward 推送（非强制覆盖）。推送曾一度因 GitHub 443 连接重置超时而失败，短暂重试后
+**推送成功**（`6495ab5..232a5e0 master -> master`），远端已含全部 5 个提交。
+
+### 3.1 Git 提交记录（本次，按逻辑分组）
+
+| commit | 说明 |
+|---|---|
+| `2bc79fc` | feat: add HK Phil / HKAF / LCSD / NJ SJY / TJYY8 regional sources（5 adapter + 5 runner + 5 测试 + 5 fixtures） |
+| `adc3494` | feat(pipeline): add 南京/天津/香港 to CITY_TZ & city canonical + ignore run dirs（city 门配置 + 测试 + .gitignore） |
+| `93bc449` | feat(wu): national project-lead stops + trust-matrix source registry（Wu 全国线索 + SOURCE_TRUST_MATRIX 登记） |
+| `232a5e0` | docs: sync all accepted phase reports & delivery records（正式报告/审计/索引 + DQ CSV + 本收尾报告） |
+| `b74c8a3` | （既有领先提交）fix: parse Shanghai narrative stops in Wu Promotion |
+
+### 3.2 推送结果
+
+- 远端 `origin/master` 已更新至 `232a5e0`（与本地 HEAD 完全一致），`origin/master` 含全部 5 个提交
+- `git status -sb`：`## master...origin/master`（无 ahead / 无 behind），**本地与远端完全同步**
+- 工作区 `nothing to commit, working tree clean`
+- 采用 fast-forward，未强制覆盖、未重写历史
 
 ## 4. 本次纳入同步的工作范围
 
@@ -102,8 +120,11 @@ Runtime Data Layer（S0/S1/S2 工程重组）、V1.4–V1.8 及 DQ 基线等全�
 - 新增/修改来源测试集（hkaf/hkphil/lcsd/njsjy/tjyy8/wu_project_lead/wu_shanghai_narrative/
   m4_s3_recommendation_filter/dedup_d1_boundary）：**150 passed**
 
-**最终工作区状态：** 见本报告提交后 `git status`（§3 提交记录 + 推送结果，push 后工作区应为纯净；
-根目录仍在 `.gitignore` 保护下的运行证据/归档目录按预期不被跟踪）。
+**最终工作区状态：**
+- `git status`：**nothing to commit, working tree clean**
+- `master...origin/master`：**无 ahead / 无 behind**，本地与远端完全同步
+- 根目录在 `.gitignore` 保护下的运行证据/候选目录（`M4_S3_RUNS/`、`M4_S3_CURRENT/`、`.hk_*`、
+  `.r1_*`/`.r2_*`/`.r3_*`/`.r4_*` 等）按预期不被跟踪，未作任何移动/删除/重组。
 
 ## 8. 仍待后续推进的工作
 
