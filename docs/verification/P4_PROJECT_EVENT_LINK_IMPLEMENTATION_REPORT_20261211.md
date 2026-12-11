@@ -56,16 +56,25 @@
 1. Claim 存在；
 2. Claim 未撤回（无 `claim_withdrawals`）；
 3. Claim 未被 `CORRECTS`/`SUPERSEDES` 替代（不再为有效证据）；
-4. **谓词确为归属语义**：仅 `project_ownership` 谓词（默认白名单）通过；`venue/artist/event_date/program/start_time/ticket_status/cancelled` 等普通事实谓词**一律拒绝**；
+4. **谓词确为归属语义**：`project_ownership` 为**正式归属谓词**（Owner 已批准，见 §十 D-OWN-1）；`venue/artist/event_date/program/start_time/ticket_status/cancelled` 等普通事实谓词**一律拒绝**；
 5. 主体一致性：`claim.subject_uri == event_ref` 且 `json.loads(claim.object_json) == project_key`。
+
+**归属 Claim 的字段语义（Owner 已确认）**：
+- `predicate` = `project_ownership`（正式归属谓词）；
+- `subject_uri` 指向**权威 Event ID**（与 `project_event_links.event_ref` 一致）；
+- `object_json` 表示 **Project Lead 稳定 `project_key`**；
+- 该 Claim **必须有真实来源证据支持**（不得仅由相似度/日期/城市/艺术家推断归属）。
 
 任一不满足 → 拒绝建立正式关联并返回 reason。**绝不把普通场次事实 Claim 当归属 Claim**。
 
 ## 四、数据库归属与跨库处理
 
 - `candidate_links` = 项目自有库（任务 §四明确）。
-- `project_event_links` = Evidence 库（v3 §4.4 推荐，与 Claim 为存在前提、`evidence_claim_id` 本地强键天然契合，且复用 evidence 库连接基础设施）。v3 §4.4 将最终归属标为"待 Owner 决策"，任务 §四授权 DP 结合"与 Claim 证据关系紧密 + 复用 evidence 基础设施"确定最合适位置，故采用 evidence 库并如实记录该决策依据。
+- `project_event_links` = Evidence 库（**Owner 已批准**，见 §十 D-OWN-2；与 Claim 为存在前提、`evidence_claim_id` 本地强键天然契合，且复用 evidence 库连接基础设施）。
 - **无跨 SQLite 外键**；`project_key` / `event_ref` 仅应用层校验；不复制 Claim 数据。
+
+### Event 引用边界（D-OWN-4，Owner 已批准）
+P4 只校验**归属 Claim 与关联参数（`project_key` / `event_ref` / `evidence_claim_id`）之间的一致性**（谓词、subject==event_ref、object==project_key）。它**不负责** Event 身份确认——**不查询 Event 是否存在、不创建 Event**。权威 Event ID 由**调用方**保证为已确认的稳定 ID；P4 不增加 Event 存在性查询（见 §十 D-OWN-4）。
 
 ## 五、Migration 与幂等验证
 
@@ -80,7 +89,7 @@
 按任务 §八：真实来源证据与测试 fixture **明确区分**。
 
 - **真实来源证据**：`chordins_core/fixtures/wu_promotion/news_1436.html`（Gerstein 巡演，实证 STOP_CONFIRMED 城市：上海音乐厅 09-22 / 广州 星海音乐厅 09-24 / 深圳 venue=None）作为 discovery 来源；普通 `venue` 事实 Claim 来自此真实巡演内容。
-- **隔离 fixture（明确标注）**：`source="fixture.ownership"` 的归属 Claim 供验证 `project_event_links` 机制——因为 P2 谓词词汇集**尚无可靠归属谓词**，直接用真实巡演事实谓词当归属会违反保守原则，故归属 Claim 标注为 fixture（见 Owner Decision D-OWN-1）。
+- **隔离 fixture（明确标注）**：`source="fixture.ownership"` 的归属 Claim 供验证 `project_event_links` 机制——用真实巡演事实谓词当归属会违反保守原则，故归属 Claim 经 `project_ownership`（Owner 已批准 D-OWN-1 的正式归属谓词）构造并**明确标注为 fixture**，区别于真实来源证据。
 
 真实样本结果（v3 §4.7）：
 - STOP_CONFIRMED / venue 事实 → 全部只进 `candidate_links`，`project_event_links=0`（上海/广州/深圳 venue 均拒绝）。
@@ -107,25 +116,28 @@
 ## 九、Git commit hash 与 origin/master 同步状态
 
 - P4 主提交：`ea6f897` `feat: P4 project lead <-> event many-to-many links`
-- 报告哈希/同步回填提交：见提交后最终值。
+- 本 Owner Decision 文档回填提交（2026-12-11）：见提交后最终值。
 - 推送后本地 HEAD == `origin/master`，`git rev-list --left-right --count origin/master...HEAD` 应为 `0	0`。
 
-## 十、未决 Owner Decision 清单（不得隐瞒）
+## 十、Owner Decision 清单（四项均已批准）
 
-| # | 未决项 | 说明 |
-|---|---|---|
-| D-OWN-1 | **归属 Claim 谓词** | P2 v3 §2.3 谓词集（`event_date/venue/artist/ticket_status/cancelled/program/start_time`）**无可靠归属谓词**。P4 以 `project_ownership` 作为专属归属谓词（默认白名单唯一项），普通事实谓词一律拒绝。`project_ownership` 加入 P2 谓词词汇集的正式化、命名与语义，以及真实来源归属 Claim 的产出管道，需 Owner 决策确认后才能用真实来源证据建立正式归属关联。 |
-| D-OWN-2 | `project_event_links` 最终归属库（Evidence vs Project） | v3 §4.4 标为待决策；本任务授权 DP 确定，P4 采用 evidence 库（与 Claim 为存在前提、复用 evidence 基础设施）。若 Owner 倾向项目库，需调整建表位置与本地/应用层校验角色。 |
-| D-OWN-3 | 候选→正式转换后，原 `candidate_links` 保留 vs 置 `CONFIRMED` | v3 §4.5 标为待决策。P4 采取**保守方案：保留候选行作溯源，另行在 `project_event_links` 新增正式行**（不就地升级、不删候选）。 |
+> 决策日期：**2026-12-11**。以下 D-OWN-1 ~ D-OWN-4 已由 Owner 正式批准，不再视为未决项。
 
-以上未决项**不阻塞** P4 机制（类型/关系/幂等/校验/多对多/隔离）的正确实现与验证；在 Owner 决策前，正式归属关联仅能由明确标注的 fixture 归属 Claim / 未来真实归属 Claim 建立，普通场次事实永远不会被误当作归属。
+| # | 决策项 | 状态 | 决策内容 |
+|---|---|---|---|
+| D-OWN-1 | 归属 Claim 谓词 | ✅ Owner 已批准 | `project_ownership` 为**正式归属谓词**；普通事实谓词（venue/artist/event_date/ticket_status/cancelled/program/start_time）不用于证明归属。`subject_uri`=权威 Event ID，`object_json`=Project Lead 稳定 `project_key`，且须有真实来源证据支持。 |
+| D-OWN-2 | `project_event_links` 存放库 | ✅ Owner 已批准 | 存放于 **Evidence 库**（与 Claim 为存在前提，`evidence_claim_id` 本地强键）。 |
+| D-OWN-3 | 正式关联建立后原候选行处理 | ✅ Owner 已批准 | **保留**原 `candidate_links` 记录作溯源；正式关联在 `project_event_links` **新增**，不就地升级候选行。 |
+| D-OWN-4 | 权威 Event ID 的责任方 | ✅ Owner 已批准 | **调用方**保证传入已确认的权威 Event ID；P4 **不负责** Event 存在性查询或 Event 创建，只校验 Claim 与关联参数一致性。 |
+
+以上四项决策均已落实于本报告对应章节：§三（Claim 校验与归属谓词语义）、§四（Event 引用边界）、§二（候选保留，D-OWN-3）、§一（两表归属，D-OWN-2）。普通场次事实永远不会被误当作归属。
 
 ## 十一、未完成项与真实限制
 
-1. **真实来源归属 Claim 还没有生产/采集管道**：P2 无归属谓词 → P4 正式关联暂不能由真实巡演事实 Claim 自动产生（须待 D-OWN-1 后由归属 Claim 支撑）。这是本阶段最显著的真实限制，如实记录。
-2. **未接入 Event/M4**：P4 只建关联，不新增 Event、不改推荐（按任务红线）。
+1. **真实来源归属 Claim 的生产管道尚未建立（后续工作，非 P4 实现缺陷）**：`project_ownership` 归属谓词已获批准（D-OWN-1），但"由真实来源证据产出归属 Claim"的采集/解析管道属于**后续工作**，不在 P4 范围。P4 已完整实现并使用该谓词的建立/校验/多对多/幂等/隔离机制；真实管道一旦接入，即可用真实归属 Claim 建立正式关联。这一点**不是 P4 缺陷**。
+2. **未接入 Event/M4**：P4 只建关联，不新增 Event、不改推荐（按任务红线；D-OWN-4 确认执行方负责权威 Event ID）。
 3. **跨库无外键**：`project_key`/`event_ref` 仅应用层校验（符合 v3 §4.4）。
-4. **候选不自动升级**：候选→正式必须"新证据重新建立"，原候选不就地升级（保守方案，D-OWN-3）。
+4. **候选不自动升级**：候选→正式必须"新证据重新建立"，原候选**保留**作溯源（Owner 已批准 D-OWN-3）。
 
 ---
 
