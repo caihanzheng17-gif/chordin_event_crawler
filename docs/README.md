@@ -52,6 +52,7 @@
 
 ## 四、维护约定
 
+- **多 Agent 通用工程与仓库规范总则**：[`architecture/CHORDINS_ENGINEERING_AND_REPO_CHARTER.md`](architecture/CHORDINS_ENGINEERING_AND_REPO_CHARTER.md)（GPT / DP / Antigravity 协作必读）。
 - 新增**历史交付 / 验证 / 来源报告**请放入 `docs/` 对应子目录，勿再堆放根目录。
 - 根目录仅保留仓库入口级文档（`README.md` 及极少数明确要求作为入口的核心文档）。
 - 文档间相对链接请在移动后校验目标路径。
