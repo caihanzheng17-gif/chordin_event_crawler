@@ -5,6 +5,10 @@
 - 前置：P1/P2/P3/P4 已验收并推送；开工基线 `822a4a5`（与 origin/master 同步，0/0）
 - 范围：仅 P5 Discovery 统一；**不**重新审计全国来源、**不**重做香港盘点、**不**新增爬虫、**不**扩展 Event/M4
 - 工程规范：遵循 `docs/architecture/CHORDINS_ENGINEERING_AND_REPO_CHARTER.md`
+- **修订记录**：本修订（已提交 `7d95828` 后，DP 实施 P5 Coverage 观察窗口语义修正）——
+  去除全局 `round_count` 作为覆盖证据的做法，改为由真实 `observation_window_id` 证据
+  分别按 source / city / kind 独立派生；`negate()` 改为保留撤销状态与窗口历史；
+  真实样本据实按**单一观察窗口**报告，不再宣称未经两轮真实证据支撑的 `coverage_evidenced`。
 
 ---
 
@@ -29,17 +33,23 @@ P5 建立轻量、统一的 Discovery Capability Registry / Discovery Result 归
 
 - **`SourceCapability`**（frozen）：`source` / `name` / `category` / `cities` / `can_discover_hong_kong` / `discovery_kinds` / `run_frequency` / `basis`。只读常量，**不复制**信任评级、不自证覆盖。
 - **`DiscoveryRecord`**（frozen）：统一发现结果 `source / kind(project|concrete_stop) / city / date_range / source_url / discovery_identity / version`。稳定累积键 = `(source, discovery_identity, kind, city)`（v3 §5.4）；显示识别非法 kind。
-- **`DiscoveryResultCollector`**：以稳定键跨轮累积，首见记 `first_seen`、再次观察刷新 `last_seen`；同一稳定对象 + 版本不重复；版本变化更新 `date_range`；`negate()` 用反证撤销一条证据（衔接 P2 撤回语义）。
-- **`CoverageStatus`**（只读派生，构造时传入 registry + collector + `round_count`）：提供 `city()` / `source()` / `for_kind()` / `hong_kong()` / `summarize()`。
+- **`DiscoveryResultCollector`**：以稳定键 `(source, discovery_identity, kind, city)` 累积，**为每个稳定键记录其实际出现过的不同 `observation_window_id` 集合**（同窗重复添加不重复计数、不同窗可区分）；`first_seen`/`last_seen` 仅作元数据，**不作为窗口数量**。另以 `mark_source_run(source, window_id, ok)` 记录来源运行结果（ok/failed），用于区分**未运行 / 成功空运行 / 失败运行**。仍为内存结构，不落盘。
+- **`CoverageStatus`**（只读派生，构造传入 registry + collector，**无全局轮数**）：`city()` / `source()` / `for_kind()` / `hong_kong()` / `summarize()`。窗口数由各维度**有效（未撤销）记录**的真实窗口并集派生，分别独立统计，不互借。
 - **`default_registry()`**：5 个真实来源的能力登记（见 §四）。
 
-### Coverage 等级（`_COV_*` 常量）
+### 观察窗口与运行结果语义（修正后）
+
+- **`observation_window_id`**：每次真实来源观察运行必须携带显式窗口身份；同一次运行内的重复调用 / 重试 / 多 Adapter 输入复用同一 ID；不同独立运行用不同 ID。**不用**调用次数、时间戳变化或任何全局轮数代替。
+- 来源**未运行**：无该来源观察记录；**成功运行但无发现**：保留 `ok` 运行记录但**不**构成发现窗口证据；**运行失败**：记 `failed`，**不**当作成功的空观察。
+- **同窗口重复调用**：不增加窗口数量。
+
+### Coverage 等级（`_COV_*` 常量，按维度独立派生）
 
 | 等级 | 触发条件 | 说明 |
 |---|---|---|
-| `no_evidence` | 仅有能力登记 / 无真实发现 | 即使来源能力表里有该城市，也**不**显示已覆盖 |
-| `discovery_observed` | ≥1 真实发现，但仅 1 个观察窗 | 标注"基于单轮观察窗"，不宣称稳定覆盖 |
-| `coverage_evidenced` | ≥2 观察窗累积仍有真实记录 | 可持续覆盖；单轮缺失**不**取消（跨轮累积） |
+| `no_evidence` | 该维度无有效发现记录 | 即使来源能力表里有该城市，也**不**显示已覆盖 |
+| `discovery_observed` | ≥1 有效记录，但真实有效发现窗口 < 2 | 单窗观察，不宣称稳定覆盖 |
+| `coverage_evidenced` | 该维度在 ≥2 个**不同真实观察窗口**均有有效发现 | 由真实窗口证据支撑才能达到 |
 
 ### 归一化映射（v3 §5.2）
 
@@ -67,45 +77,53 @@ P5 **不**自动产生 `project_ownership` 归属 Claim、**不**把 Discovery R
 | `njsjy` | 江苏大剧院 | 城市 | 南京 | ❌ | project（仅项目级） | offline/real；njsjy.py |
 | `hkphil` | 香港管弦乐团 | 城市 | 香港 | ✅ | concrete_stop | weekly；hkphil.py |
 
-## 五、真实样本验证（5 来源 × 两轮，香港全国覆盖）
+## 五、真实样本验证（5 来源，真实单一观察窗口）
 
-用**真实 fixture + 真实 Adapter** 输出验证（`kajimoto`/`wu`/`njsjy`/`hkphil`/`tjyy8`）：
+用**真实 fixture + 真实 Adapter** 输出验证（`kajimoto`/`wu`/`njsjy`/`hkphil`/`tjyy8`），统一记入单一真实观察窗口 `2026-12-11-real-snapshot`。
 
-| 来源 | 真实输入 | 归一化产出 | 城市覆盖（2 轮） |
+| 来源 | 真实输入 | 归一化产出 | 覆盖（单一真实窗口） |
 |---|---|---|---|
-| `njsjy` | `newOperasDetail.json` → `njsjy.discover()` | 37 条真实 project | 南京 `coverage_evidenced` |
-| `hkphil` | `concert_list_sc.html` → `parse_concert_list()` | 83 条真实 HK 场次 | 香港 `coverage_evidenced` |
-| `kajimoto` | `schedule.html` → `parse_schedule()` | 3 条中国场次（上海/北京；本 fixture 无香港场次） | 上海/北京（项目/场次）；本 fixture 未形成香港证据 |
-| `tjyy8` | `detail_10767.html` → `parse_detail()` | `concrete_stop` 天津（全套勃拉姆斯交响曲） | 天津（映射正确性验证） |
-| `wu` | P1 `ProjectLead` 隔离字段 | project 多城展开 | 北京/广州 多城 project 证据 |
+| `njsjy` | `newOperasDetail.json` → `njsjy.discover()` | 37 条真实 project | 南京 `discovery_observed`（窗=1） |
+| `hkphil` | `concert_list_sc.html` → `parse_concert_list()` | 83 条真实 HK 场次 | 香港 `discovery_observed`（窗=1） |
+| `kajimoto` | `schedule.html` → `parse_schedule()` | 3 条中国场次（上海/北京；本 fixture 无香港场次） | 上海/北京 `discovery_observed`（窗=1） |
+| `tjyy8` | `detail_10767.html` → `parse_detail()` | `concrete_stop` 天津（全套勃拉姆斯交响曲） | 天津 `discovery_observed`（窗=1） |
+| `wu` | 无真实 fixture 快照（真实 project feed 属 P1 运行时） | — | 仅能力登记 `no_evidence`（如实） |
 
 **关键结论（香港全国覆盖，真实证据优先 v3 §5.5）：**
 
 - `reg.sources_for_city("香港")` 列出 `kajimoto`（能力）与 `hkphil`（真实源）——但**只有真实发现**才产生覆盖证据。
-- 本样本中香港覆盖 `coverage_evidenced` 的**唯一贡献来源是 `hkphil`**（83 条真实场次，2 轮累积）；`kajimoto` 虽有香港能力登记，但因本 fixture 无真实香港场次，**未**产生香港覆盖证据。
-- 单轮真实发现 → `discovery_observed`（不宣称稳定）；两轮累积 → `coverage_evidenced`；单轮缺失不取消覆盖。
+- 本样本香港覆盖的唯一贡献来源是 `hkphil`（83 条真实场次）；`kajimoto` 虽有香港能力登记，但因本 fixture 无真实香港场次，**未**产生香港覆盖证据。这正是 P5 要证明的分离：kajimoto 能"登记香港能力"却不"伪造香港覆盖"。
 
-这正是 P5 要证明的分离：kajimoto 能"登记香港能力"却不"伪造香港覆盖"。
+### 证据限制声明（如实降低等级）
+
+本仓库 fixture 为**单一历史快照**，未提供同一发现内容的**两个独立观察窗口**快照。按任务要求
+"不得将同一批历史样本复制到两个窗口 ID 后宣称完成两轮真实观察"，本报告**刻意不**把上面任一来源
+标注为 `coverage_evidenced`：凡有真实发现的来源均**如实**报告为 `discovery_observed`（真实窗口数=1）。
+`coverage_evidenced`（两窗）仅在单测中以**真实不同窗口 ID** 触发展示（见 §六），不作为真实运行的
+覆盖结论。待未来有两次独立真实发现运行后，方可据实升级对应等级。
 
 ## 六、测试
 
-- 新增 `tests/test_discovery_registry_p5.py`，**11 项验收行为全过**：①Capability≠Coverage ②kind 区分 ③多城市发现 ④香港发现 ⑤全国/城市统一映射 ⑥identity+version ⑦Coverage 派生规则（单轮 observed/多轮 evidenced/缺轮不取消）⑧无结果→无覆盖 ⑨Project Lead 不当场次 ⑩P4 归属不被绕过 ⑪Event/M4/Frozen Core 隔离。
-- 全量回归：**1926 passed, 3 skipped**（基线 1915；+11 全为 P5；3 skip 为预存在 Windows 符号链接权限 skip）。
-- Frozen Core 7 文件 + `sqlite_store` / `recommend` / `recommendation_filter` / M4 / 正式 DB / P4 关联：**零变更**。
+- 新增/修订 `tests/test_discovery_registry_p5.py`，**17 项验收行为全过**：
+  - 原行为：①Capability≠Coverage ②kind 区分 ③多城市发现 ④香港发现（单窗 observed/两窗 evidenced）⑤全国/城市统一映射 ⑥identity+version（窗口不作为轮数）⑧无结果→无覆盖 ⑨Project Lead 不当场次 ⑩P4 归属不被绕过 ⑪Event/M4/Frozen Core 隔离。
+  - **新增观察窗口语义专项**：`test_same_window_repeat_not_two_rounds`（同窗重复不达 evidenced）、`test_coverage_requires_two_distinct_windows`（两窗才 evidenced）、`test_source_missing_round_not_promoted`（来源缺轮不因他源提升）、`test_source_empty_run_distinguished_from_not_run`（区分未运行/成功空运行）、`test_failed_run_not_counted_as_empty_observation`（失败不冒充空观察）、`test_negate_drops_window_tally`（撤销后按剩余有效证据重派生）。
+- 全量回归：**1932 passed, 3 skipped**（基线 1915 → P5 首次 1926 → 本次 +17 修订后 1932；3 skip 为预存在 Windows 符号链接权限 skip）。
+- Frozen Core 7 文件 + P1–P4 + `sqlite_store` / `recommend` / `recommendation_filter` / M4 / 正式 DB / 正式指针：**零变更**。
 
 ## 七、责任边界与未做之事
 
 - 未重新审计全国来源、未重做香港盘点、未新增爬虫、未扩展 Event/M4。
 - 未新增持久化历史（§5.4 跨轮累积用内存 collector，未证明需要落盘）。
 - 未接管 P4 归属判定；只做发现统一语义。
+- 未修改 P1–P4 / Frozen Core；Git 提交仅含 `chordins_core/sources/registry.py`、`tests/test_discovery_registry_p5.py`、本报告、（及若必要的 `docs/README.md`）。
 
 ## 八、交付物清单
 
-- 新模块：`chordins_core/sources/registry.py`
-- 新测试：`tests/test_discovery_registry_p5.py`（11 passed）
+- 新模块：`chordins_core/sources/registry.py`（观察窗口语义修正）
+- 新测试：`tests/test_discovery_registry_p5.py`（17 passed）
 - 本报告：`docs/verification/P5_DISCOVERY_UNIFICATION_IMPLEMENTATION_REPORT_20261211.md`
 - 索引更新：`docs/README.md`
 
 ---
 
-*停止，等待 Owner Review。*
+*停止，等待 Owner Final Review。*

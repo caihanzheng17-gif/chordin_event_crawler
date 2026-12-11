@@ -14,23 +14,28 @@
 Event、不产生推荐。Discovery Result 为内存/轻量累积结构；Coverage 为只读派生视图；
 **除非证明必要，不新增持久化数据库**。
 
+观察窗口语义：每次真实来源观察运行必须携带显式 ``observation_window_id``；Collector
+为每个稳定键记录其实际出现过的不同窗口集合（同窗重复不计数、不同窗可区分）。Coverage
+的窗口数由**真实发现记录**派生，不依赖调用次数、时间戳或全局轮数。来源运行成功但空 /
+失败 / 未运行均不构成发现窗口证据。
+
 衔接 P4：P5 不自动产生 ``project_ownership`` 归属 Claim、不把 Discovery Result 当归属
 证据、不自动创建 Event；本项目归属仍须遵守 P4 规则。
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from dataclasses import dataclass
+from typing import Dict, Iterable, List, Optional, Tuple
 
 KIND_PROJECT = "project"
 KIND_CONCRETE_STOP = "concrete_stop"
 DISCOVERY_KINDS = (KIND_PROJECT, KIND_CONCRETE_STOP)
 
 # 覆盖证据等级（CoverageStatus 只读派生；能力登记不是覆盖证据）
-COV_NONE = "no_evidence"              # 仅有能力登记 / 无真实发现
-COV_OBSERVED = "discovery_observed"   # 来源实际发现（单轮或多轮观察窗）
-COV_EVIDENCED = "coverage_evidenced"  # 某城市/项目已有真实发现证据（≥1 真实记录）
+COV_NONE = "no_evidence"              # 该维度无有效发现记录（仅能力登记）
+COV_OBSERVED = "discovery_observed"   # ≥1 有效记录，但真实有效发现窗口 < 2（单窗）
+COV_EVIDENCED = "coverage_evidenced"  # ≥2 个不同真实观察窗口均有有效发现
 
 # 香港规范城市名（覆盖判断用统一城市键）
 HK_CITY = "香港"
@@ -105,18 +110,42 @@ class Registry:
                 if self.has_capability_for_city(src, city)]
 
 
+# 来源运行结果状态（区分：未运行 / 成功运行(可空) / 运行失败）
+RUN_OK = "ok"                # 成功运行（可有或没有发现；空结果不构成发现窗口证据）
+RUN_FAILED = "failed"        # 运行失败：绝不当作成功的空观察
+
+
 class DiscoveryResultCollector:
     """Discovery Result 的轻量累积（跨轮保留，不覆盖式丢弃）。
 
-    以 ``(source, discovery_identity, kind, city)`` 稳定键累积；首见记 ``first_seen``，
-    再次观察刷新 ``last_seen`` 并合并 version（新版本记一条新 version，与 P2 版本语义
-    一致——内容变化才新 version）。重复相同的稳定键 + 版本不产生重复记录。
+    每次真实观察运行必须携带**显式的 ``observation_window_id``**：同一运行内的重复
+    调用 / 重试 / 多个 Adapter 输入必须复用同一 ID；不同独立运行用不同 ID。轮次身份
+    来自调用方提供的真实窗口 ID，**不**用调用次数、时间戳变化或任何全局轮数代替。
+
+    稳定键 ``(source, discovery_identity, kind, city)`` 累积；为该键保存其**实际出现
+    过的不同观察窗口**（集合去重：同键同窗口重复添加不重复计数、不同窗口可区分）。
+    首见记 ``first_seen``、最近观察记 ``last_seen``（仅元数据，**不作为窗口数量**）。
+
+    来源运行结果单独记录（``source, window_id`` → ok/failed；未记录 = 未运行），
+    用于区分"未运行 / 运行成功但空 / 运行失败"。仍是内存结构，不落盘。
     """
 
     def __init__(self):
         self._records: Dict[Tuple, dict] = {}
+        # (source, window_id) -> "ok" | "failed"；缺省 = 该来源在该窗口未运行
+        self._source_runs: Dict[Tuple, str] = {}
 
-    def add(self, record: DiscoveryRecord, observed_at: str) -> dict:
+    def add(self, record: DiscoveryRecord, window_id: str,
+            observed_at: Optional[str] = None) -> dict:
+        """登记一条真实发现的窗口证据。
+
+        * ``window_id``：本次观察窗口的**显式身份**（必填）。
+        * ``observed_at``：可选观察时刻，仅用于维护 first_seen/last_seen 元数据。
+        * 同一稳定键在同一窗口重复添加：窗口集合去重，**不**增加窗口数量。
+        * 同一稳定键在不同窗口出现：窗口集合累计，窗口数量增加。
+        """
+        if window_id is None or window_id == "":
+            raise ValueError("observation_window_id is required")
         key = record.stable_key()
         prev = self._records.get(key)
         if prev is None:
@@ -125,34 +154,76 @@ class DiscoveryResultCollector:
                      "source_url": record.source_url,
                      "discovery_identity": record.discovery_identity,
                      "version": record.version,
-                     "first_seen": observed_at, "last_seen": observed_at}
+                     "first_seen": observed_at, "last_seen": observed_at,
+                     "windows": set(), "withdrawn": False}
             self._records[key] = entry
         else:
-            # 同一稳定对象刷新 last_seen；版本变化更新 version（保留原 first_seen）
-            prev["last_seen"] = observed_at
+            if observed_at:
+                prev["last_seen"] = observed_at
             prev["date_range"] = record.date_range or prev["date_range"]
+        # 窗口证据（集合，跨轮）；同一窗口重复添加不重复计数
+        self._records[key]["windows"].add(window_id)
         return self._records[key]
 
-    def records(self) -> List[dict]:
-        return list(self._records.values())
+    # -- 来源运行结果（区分 未运行/成功空运行/失败运行） ---------------------------
+
+    def mark_source_run(self, source: str, window_id: str, ok: bool) -> None:
+        """记录某来源在某窗口的运行结果。
+
+        * ``ok=True``：该来源在该窗口成功运行（可有或没有发现；空结果不构成发现证据）。
+        * ``ok=False``：运行失败，**不得**当作成功的空观察。
+        * 不调用 = 该来源在该窗口**未运行**（区别于"成功但空"）。
+        """
+        self._source_runs[(source, window_id)] = RUN_OK if ok else RUN_FAILED
+
+    def run_outcome(self, source: str, window_id: str) -> Optional[str]:
+        """返回 ``"ok"`` / ``"failed"``；未记录 = ``None``（未运行）。"""
+        return self._source_runs.get((source, window_id))
+
+    def source_runs(self) -> List[dict]:
+        return [{"source": s, "window_id": w, "outcome": st}
+                for (s, w), st in self._source_runs.items()]
+
+    # -- 读取 --------------------------------------------------------------------
+
+    def records(self, effective_only: bool = False) -> List[dict]:
+        out = [r for r in self._records.values()
+               if not (effective_only and r["withdrawn"])]
+        for r in out:
+            r = dict(r)
+            r["windows"] = tuple(sorted(r["windows"]))
+        return out
 
     def observations_for(self, city: Optional[str] = None,
-                         source: Optional[str] = None) -> List[dict]:
+                         source: Optional[str] = None,
+                         effective_only: bool = False) -> List[dict]:
         out = []
         for r in self._records.values():
+            if effective_only and r["withdrawn"]:
+                continue
             if city is not None and r["city"] != city:
                 continue
             if source is not None and r["source"] != source:
                 continue
-            out.append(r)
+            out.append(dict(r, windows=tuple(sorted(r["windows"]))))
         return out
 
+    def windows_for(self, key: Tuple[str, str, str, str]) -> Tuple[str, ...]:
+        """某稳定键实际出现过的观察窗口（已撤销也保留供溯源，但调用方须过滤）。"""
+        r = self._records.get(key)
+        return tuple(sorted(r["windows"])) if r else ()
+
     def negate(self, key: Tuple[str, str, str, str]) -> bool:
-        """以反证撤销一条发现证据（衔接 P2 撤回语义）：移除该稳定键的记录。"""
-        if key in self._records:
-            del self._records[key]
-            return True
-        return False
+        """反证撤销一条发现证据（衔接 P2 撤回语义，**不删除历史**）。
+
+        * 标记 ``withdrawn=True``，保留原记录、观察窗口与 first/last_seen 溯源。
+        * 撤销只作用于该稳定键，不传播到其他记录。
+        * 已撤销记录不再支持 Coverage；Coverage 由撤销后的**有效**记录重新派生。
+        """
+        if key not in self._records or self._records[key]["withdrawn"]:
+            return False
+        self._records[key]["withdrawn"] = True
+        return True
 
 
 @dataclass(frozen=True)
@@ -167,67 +238,73 @@ class CoverageEntry:
 
 
 class CoverageStatus:
-    """从真实 DiscoveryResult 集合**只读派生**的 Coverage 视图。
+    """从真实 DiscoveryResult 集合**只读派生**的 Coverage 视图（按维度独立统计）。
 
-    规则（v3 §5.4 / §5.5）：
+    规则（v3 §5.4 / §5.5，观察窗口语义由真实数据支撑）：
     * 仅真实 DiscoveryRecord 产生覆盖证据；只有 Capability 登记 -> ``no_evidence``。
-    * 单轮观察有真实记录 -> ``discovery_observed``（注明"基于单轮观察窗"，
-      不宣称稳定覆盖）。
-    * 多轮累积仍有记录 -> ``coverage_evidenced``（可持续覆盖）。
-    * 某轮缺失不取消覆盖（跨轮累积，不因单轮空而撤销）。
-    * 反证撤销（negate）后才移除证据。
-    * 不反向修改 Registry 或任何记录（纯只读派生）。
+    * 窗口数 = 该维度下**有效（未撤销）**记录里实际出现过的**不同 observation_window_id**
+      的并集大小 —— 由 Collector 记录的真实窗口证据派生，**不**用任何全局轮数。
+    * ``discovery_observed``：≥1 条有效记录，但真实有效发现窗口 < 2（单窗，不宣称稳定）。
+    * ``coverage_evidenced``：该维度在 ≥2 个不同真实观察窗口均有有效发现。
+    * 未运行的来源：无观察记录，不产生该来源覆盖；空运行 / 失败运行**不**增加发现窗口。
+    * 同一窗口重复调用：不增加窗口数量。
+    * 反证撤销（negate）后才移除证据；撤销后由**剩余有效记录**重新派生。
+    * 纯只读：不反向修改 Registry 或任何 Collector 记录。
     """
 
-    def __init__(self, registry: Registry, collector: DiscoveryResultCollector,
-                 round_count: int = 1):
+    def __init__(self, registry: Registry, collector: DiscoveryResultCollector):
         self._registry = registry
         self._collector = collector
-        self._round_count = max(1, round_count)  # 有真实发现持续观察的轮数
+
+    @staticmethod
+    def _distinct_windows(recs: List[dict]) -> int:
+        """有效记录里不同 observation_window_id 的并集大小（真实窗口证据）。"""
+        all_windows = set()
+        for r in recs:
+            all_windows.update(r["windows"])
+        return len(all_windows)
+
+    @staticmethod
+    def _level_for(windows: int) -> Tuple[str, str]:
+        if windows >= 2:
+            return COV_EVIDENCED, "sustained coverage across >=2 real observation windows"
+        return COV_OBSERVED, "discovered but based on a single real observation window"
 
     # -- 城市级覆盖 ------------------------------------------------------------
     def city(self, city: str) -> CoverageEntry:
-        recs = self._collector.observations_for(city=city)
+        recs = self._collector.observations_for(city=city, effective_only=True)
         if not recs:
-            # 可能只有来源能力登记 -> 无真实发现
             capable_sources = tuple(self._registry.sources_for_city(city))
             return CoverageEntry(city, None, COV_NONE, 0, capable_sources,
                                  "capability only, no real discovery result")
+        windows = self._distinct_windows(recs)
         sources = tuple(sorted({r["source"] for r in recs}))
-        windows = 1 if self._round_count == 1 else self._round_count
-        if windows >= 2:
-            return CoverageEntry(city, None, COV_EVIDENCED, windows, sources,
-                                 "sustained coverage across >=2 observation rounds")
-        return CoverageEntry(city, None, COV_OBSERVED, 1, sources,
-                             "discovered but based on a single observation window")
+        level, note = self._level_for(windows)
+        return CoverageEntry(city, None, level, windows, sources, note)
 
     # -- 来源级覆盖 ------------------------------------------------------------
     def source(self, source: str) -> CoverageEntry:
-        recs = self._collector.observations_for(source=source)
-        cap = self._registry.capability(source)
+        recs = self._collector.observations_for(source=source, effective_only=True)
         if not recs:
             return CoverageEntry(source, None, COV_NONE, 0, (),
                                  "registered capability only, nothing discovered")
+        windows = self._distinct_windows(recs)
         kinds = tuple(sorted({r["kind"] for r in recs}))
-        windows = 1 if self._round_count == 1 else self._round_count
-        level = COV_EVIDENCED if windows >= 2 else COV_OBSERVED
+        level, note = self._level_for(windows)
         return CoverageEntry(source, None, level, windows, (source,),
-                             f"discovered kinds={kinds}")
+                             f"discovered kinds={kinds}; {note}")
 
     # -- (kind) 级：某类发现是否已有证据 ----------------------------------------
     def for_kind(self, kind: str, city: Optional[str] = None) -> CoverageEntry:
-        recs = self._collector.records()
-        if city is not None:
-            recs = [r for r in recs if r["city"] == city]
+        recs = self._collector.observations_for(city=city, effective_only=True)
         recs = [r for r in recs if r["kind"] == kind]
         if not recs:
             return CoverageEntry(city or "*", kind, COV_NONE, 0, (),
                                  "no real discovery result for this kind")
+        windows = self._distinct_windows(recs)
         sources = tuple(sorted({r["source"] for r in recs}))
-        windows = 1 if self._round_count == 1 else self._round_count
-        level = COV_EVIDENCED if windows >= 2 else COV_OBSERVED
-        return CoverageEntry(city or "*", kind, level, windows, sources,
-                             f"{kind} observed across {windows} window(s)")
+        level, note = self._level_for(windows)
+        return CoverageEntry(city or "*", kind, level, windows, sources, note)
 
     # -- 香港覆盖判定（真实证据优先） -------------------------------------------
     def hong_kong(self) -> CoverageEntry:
@@ -235,7 +312,7 @@ class CoverageStatus:
 
     def summarize(self) -> List[CoverageEntry]:
         out = []
-        cities = sorted({r["city"] for r in self._collector.records()})
+        cities = sorted({r["city"] for r in self._collector.records(effective_only=True)})
         for c in cities:
             out.append(self.city(c))
         return out
