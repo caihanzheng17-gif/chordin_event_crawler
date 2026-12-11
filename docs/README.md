@@ -46,6 +46,7 @@
 - [`verification/V1_ARCHITECTURE_CONSISTENCY_VERIFICATION_20261211.md`](verification/V1_ARCHITECTURE_CONSISTENCY_VERIFICATION_20261211.md) —— V1 新五层架构（Discovery / Project Lead / Concrete Event / Evidence Claim / Fact Assessment / Event Pipeline）与现有实现的一致性验证。
 - [`verification/DOCUMENTATION_REORGANIZATION_REPORT_20261211.md`](verification/DOCUMENTATION_REORGANIZATION_REPORT_20261211.md) —— 历史交付文档归档整理报告。
 - [`verification/REPOSITORY_STRUCTURE_CLEANUP_REPORT_20261211.md`](verification/REPOSITORY_STRUCTURE_CLEANUP_REPORT_20261211.md) —— 仓库根目录结构全面整理与 GitHub 同步验收报告。
+- [`verification/P1_PROJECT_LEAD_LIFECYCLE_IMPLEMENTATION_REPORT_20261211.md`](verification/P1_PROJECT_LEAD_LIFECYCLE_IMPLEMENTATION_REPORT_20261211.md) —— P1 Project Lead 生命周期隔离实施与两轮真实样本验证报告。
 
 ---
 
