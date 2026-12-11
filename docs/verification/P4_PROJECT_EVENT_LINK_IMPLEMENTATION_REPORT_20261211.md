@@ -106,8 +106,9 @@
 
 ## 九、Git commit hash 与 origin/master 同步状态
 
-- P4 主提交：见提交后最终值。
-- 推送后本地 HEAD == `origin/master`，`git rev-list --left-right --count origin/master...HEAD` 应 `0	0`（提交后确认）。
+- P4 主提交：`ea6f897` `feat: P4 project lead <-> event many-to-many links`
+- 报告哈希/同步回填提交：见提交后最终值。
+- 推送后本地 HEAD == `origin/master`，`git rev-list --left-right --count origin/master...HEAD` 应为 `0	0`。
 
 ## 十、未决 Owner Decision 清单（不得隐瞒）
 
