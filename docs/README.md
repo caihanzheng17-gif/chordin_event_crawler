@@ -50,6 +50,7 @@
 - [`verification/P2_EVIDENCE_CLAIM_IMPLEMENTATION_REPORT_20261211.md`](verification/P2_EVIDENCE_CLAIM_IMPLEMENTATION_REPORT_20261211.md) —— P2 Evidence Claim 持久化层实施报告。
 - [`verification/P3_FACT_ASSESSMENT_IMPLEMENTATION_REPORT_20261211.md`](verification/P3_FACT_ASSESSMENT_IMPLEMENTATION_REPORT_20261211.md) —— P3 Fact Assessment（字段级门槛 + 谓词级时效 + 不可变评估历史）实施报告。
 - [`verification/P4_PROJECT_EVENT_LINK_IMPLEMENTATION_REPORT_20261211.md`](verification/P4_PROJECT_EVENT_LINK_IMPLEMENTATION_REPORT_20261211.md) —— P4 Project Lead ↔ Event Many-to-Many（候选/正式关联 + Claim 有效性校验）实施报告。
+- [`verification/P5_DISCOVERY_UNIFICATION_IMPLEMENTATION_REPORT_20261211.md`](verification/P5_DISCOVERY_UNIFICATION_IMPLEMENTATION_REPORT_20261211.md) —— P5 Discovery 统一（Source Capability Registry / Discovery Result 归一化 / Coverage Status 派生；含香港全国覆盖真实样本两轮验证）实施报告。
 
 ---
 
