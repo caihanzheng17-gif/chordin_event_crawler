@@ -41,10 +41,11 @@
 
 ---
 
-## 三、本任务新增报告（2026-12-11）
+## 三、近期验证与整理报告（2026-12-11）
 
-- `../V1_ARCHITECTURE_CONSISTENCY_VERIFICATION_20261211.md`（仓库根目录）——V1 新五层架构（Discovery / Project Lead / Concrete Event / Evidence Claim / Fact Assessment / Event Pipeline）与现有实现的一致性验证。
-- `../DOCUMENTATION_REORGANIZATION_REPORT_20261211.md`（仓库根目录）——本次文档归档整理报告。
+- [`verification/V1_ARCHITECTURE_CONSISTENCY_VERIFICATION_20261211.md`](verification/V1_ARCHITECTURE_CONSISTENCY_VERIFICATION_20261211.md) —— V1 新五层架构（Discovery / Project Lead / Concrete Event / Evidence Claim / Fact Assessment / Event Pipeline）与现有实现的一致性验证。
+- [`verification/DOCUMENTATION_REORGANIZATION_REPORT_20261211.md`](verification/DOCUMENTATION_REORGANIZATION_REPORT_20261211.md) —— 历史交付文档归档整理报告。
+- [`verification/REPOSITORY_STRUCTURE_CLEANUP_REPORT_20261211.md`](verification/REPOSITORY_STRUCTURE_CLEANUP_REPORT_20261211.md) —— 仓库根目录结构全面整理与 GitHub 同步验收报告。
 
 ---
 

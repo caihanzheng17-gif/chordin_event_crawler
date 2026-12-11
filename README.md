@@ -1,4 +1,37 @@
-# ChordinEngine Event Crawler — V1 (NCPA only)
+# ChordinEngine Event Crawler (`chordins-core`)
+
+Classical-music event discovery adapters, shared normalization/dedup/lifecycle pipeline, and offline verification suite.
+
+## Repository Structure
+
+- [`chordins_core/`](chordins_core/) — Canonical Python package:
+  - [`chordins_core/models/`](chordins_core/models/) — Frozen Event schema & candidate models
+  - [`chordins_core/pipeline/`](chordins_core/pipeline/) — Normalization, session split, classification, dedup, validation, lifecycle, SQLite projection & M4 recommendation
+  - [`chordins_core/sources/`](chordins_core/sources/) — Venue & promoter source adapters across Beijing, Shanghai, Guangzhou, Shenzhen, Tianjin, Hong Kong, and national project leads
+  - [`chordins_core/fixtures/`](chordins_core/fixtures/) — Offline HTML/JSON test fixtures (excluded from wheel build)
+- [`scripts/`](scripts/) — Operational runners, smoke checks, M4 publish/render utilities, and one-shot data repair/verification drivers
+- [`tests/`](tests/) — Automated `pytest` test suite
+- [`docs/`](docs/README.md) — Categorized documentation index:
+  - [`docs/README.md`](docs/README.md) — Documentation hub & formal delivery status overview
+  - [`docs/architecture/`](docs/architecture/) — System architecture, runtime data layer, and package structure baselines
+  - [`docs/delivery/`](docs/delivery/) — National & city-level delivery reports
+  - [`docs/sources/`](docs/sources/) — Cross-source matching, source trust matrix, and source lifecycle docs
+  - [`docs/verification/`](docs/verification/) — Architecture consistency verification, data quality audits, and repository cleanup reports
+  - [`docs/archive/`](docs/archive/) — Historical phase records (`V1.x`, `M1`–`M7`, `DQ`, `S1`, etc.)
+
+## Quick Start
+
+```bash
+# Install dependencies (using uv)
+uv sync --extra dev
+
+# Run the test suite
+uv run pytest
+```
+
+---
+
+## Historical V1 Notes (Preserved)
 
 > **V1.2 — Data Quality layer (derived, non-mutating).** Added
 > `pipeline/quality.py` + `tests/test_quality.py` + the offline

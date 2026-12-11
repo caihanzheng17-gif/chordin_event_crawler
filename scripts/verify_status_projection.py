@@ -9,7 +9,7 @@ never touches any formal data or the current pointer.
 import sys, sqlite3, json, tempfile, shutil
 from pathlib import Path
 from collections import Counter
-sys.path.insert(0, 'chordin_event_crawler')
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from chordins_core.pipeline import sqlite_store, recommend, recommendation_filter as rf
 from chordins_core.models.event import Event
 
