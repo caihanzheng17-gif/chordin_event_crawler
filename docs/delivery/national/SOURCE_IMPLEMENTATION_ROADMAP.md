@@ -10,7 +10,7 @@
 
 ## 上海来源调查阶段状态
 
-上海来源调查阶段性完成，转入运行维护与增量观察；不代表上海数据完整或 M6 整体完成。阶段总结：[M7_SHANGHAI_SOURCE_PHASE_CLOSEOUT.md](M7_SHANGHAI_SOURCE_PHASE_CLOSEOUT.md)。
+上海来源调查阶段性完成，转入运行维护与增量观察；不代表上海数据完整或 M6 整体完成。阶段总结：[M7_SHANGHAI_SOURCE_PHASE_CLOSEOUT.md](../cities/shanghai/M7_SHANGHAI_SOURCE_PHASE_CLOSEOUT.md)。
 
 ## 0. 状态基准与授权结论（任务书 §一）
 

@@ -46,18 +46,18 @@ CPO 的 2026-2027 乐季日程也有明确未来场次，但 12 月两场已由 
 
 | 样本 | 类型/节目线索 | 当前状态 | 证据与判断 |
 |---|---|---|---|
-| Jan Vogler 中国巡演，2026-12-03 至 12-14 | 官方新闻列上海、南京、武汉、广州、深圳、西安；未列北京，也无北京逐场日期/场馆 | **巡演信息，不是北京具体场次；不计候选场次** | Wu Case E 官方页面调查记录该城市列表及无逐场日期场馆锚点。[既有证据报告](M7_WU_CASE_E_OFFICIAL_STOP_SURFACE_INVESTIGATION.md) |
-| Wu Promotion 最近一次 Runtime，2026-11-27 | 运行 `ok_zero`，0 events，0 page errors | **无场次产出** | 只表明该次扫描没有解析出场次；不能据此推断来源失效，也没有证据证明某个北京演出因此漏采。运行证据位于 `_m7_onboard_check/wu.sqlite`，历史调查/说明见 [Case E 报告](M7_WU_CASE_E_OFFICIAL_STOP_SURFACE_INVESTIGATION.md)。 |
+| Jan Vogler 中国巡演，2026-12-03 至 12-14 | 官方新闻列上海、南京、武汉、广州、深圳、西安；未列北京，也无北京逐场日期/场馆 | **巡演信息，不是北京具体场次；不计候选场次** | Wu Case E 官方页面调查记录该城市列表及无逐场日期场馆锚点。[既有证据报告](../../sources/M7_WU_CASE_E_OFFICIAL_STOP_SURFACE_INVESTIGATION.md) |
+| Wu Promotion 最近一次 Runtime，2026-11-27 | 运行 `ok_zero`，0 events，0 page errors | **无场次产出** | 只表明该次扫描没有解析出场次；不能据此推断来源失效，也没有证据证明某个北京演出因此漏采。运行证据位于 `_m7_onboard_check/wu.sqlite`，历史调查/说明见 [Case E 报告](../../sources/M7_WU_CASE_E_OFFICIAL_STOP_SURFACE_INVESTIGATION.md)。 |
 | Khatia 2026 年 11 月巡演公告 | 有北京行程线索，但公告在 11 月 11 日已取消；演出日期已过/取消 | **不计未来可参加场次** | 不计为当前覆盖或缺口。 |
 
-Wu 适配器能处理文章正文明确给出城市、日期和场馆的逐场信息；Wu 公告也可能只提供巡演区间/城市，并把场次事实链接到第三方场馆或主办方页面。既有设计报告指出当前没有通用“公告外链→独立来源 Adapter”派发机制，因此不能简单把外站事实冒充 Wu 来源记录。[关联来源设计审查](M7_WU_RELATED_SOURCE_DESIGN_REVIEW.md)
+Wu 适配器能处理文章正文明确给出城市、日期和场馆的逐场信息；Wu 公告也可能只提供巡演区间/城市，并把场次事实链接到第三方场馆或主办方页面。既有设计报告指出当前没有通用“公告外链→独立来源 Adapter”派发机制，因此不能简单把外站事实冒充 Wu 来源记录。[关联来源设计审查](../../sources/M7_WU_RELATED_SOURCE_DESIGN_REVIEW.md)
 
 ### KAJIMOTO
 
 | 样本 | 类型/节目线索 | 当前状态 | 证据与判断 |
 |---|---|---|---|
 | Sir András Schiff 2027 日本巡演，2027-02-10/12/14 | 川崎、大阪、东京三场独奏会 | **官方已公布，但没有北京场次** | 近期官方公告明确为 3 城 3 场且城市均在日本；不能把国际艺术家巡演泛化成北京行程。[官方新闻](https://www.kajimotomusic.com/news/2026-11-17/) · [官方场次页](https://www.kajimotomusic.com/concerts/sir-andras-schiff-2027/) |
-| KAJIMOTO schedule fixture 中 2025 年中国条目 | 2025 年北京 Schiff 两场、香港两场、上海一场 | **历史记录，全部过期** | fixture 共 355 张卡片、5 条中国场次，均为 2025 年历史日期。KAJIMOTO 最近运行 `ok_zero` 与 past-date gate 一致，不是当前解析失败证据。见 [既有能力评估](M7_WU_CASED_TEST_COUNT_AND_KAJIMOTO_FUTURE_CAPABILITY_REPORT.md)。 |
+| KAJIMOTO schedule fixture 中 2025 年中国条目 | 2025 年北京 Schiff 两场、香港两场、上海一场 | **历史记录，全部过期** | fixture 共 355 张卡片、5 条中国场次，均为 2025 年历史日期。KAJIMOTO 最近运行 `ok_zero` 与 past-date gate 一致，不是当前解析失败证据。见 [既有能力评估](../../sources/M7_WU_CASED_TEST_COUNT_AND_KAJIMOTO_FUTURE_CAPABILITY_REPORT.md)。 |
 
 KAJIMOTO 适合作为国际艺术家中国巡演的补充发现/互证来源；但本轮未找到已公布的未来北京场次，近期不宜投入专门的北京采集扩建。
 

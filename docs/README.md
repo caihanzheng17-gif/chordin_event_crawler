@@ -1,0 +1,55 @@
+# Chordins 文档库索引 (docs/)
+
+本目录是 `chordin_event_crawler` 仓库的**文档归档体系**，承接仓库根目录从 2026-09 至 2026-12 的历史交付报告、城市扩展、来源建设、架构设计与验证记录。根目录仅保留 `README.md` 作为仓库入口；本文件提供文档的当前状态索引与分类导览。
+
+> 归档说明：全部历史 Markdown 经 `git mv` 移入本目录，Git 通过 rename detection 保留完整历史与内容，未删除、未合并、未修改任何报告结论。
+
+---
+
+## 一、当前正式交付状态
+
+- **当前正式 delivery 指针**：`M4_S3_CURRENT/current_run.json`（运行数据在仓库 `M4_S3_RUNS/20261210-145414-247553/`）。
+- **全国来源阶段关闭（最新汇总）**：`delivery/national/CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md`
+- **广州 + 全国来源最终关闭**：`delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md`
+
+### 各城市正式状态（代表正式交付 / 发布 / 收口文档）
+
+| 城市/层 | 正式状态文档 |
+|---|---|
+| 全国（Project Lead / 来源主链） | `delivery/national/M7_WU_NATIONAL_PROJECT_LEAD_DELIVERY_REPORT.md`、`delivery/national/M7_SOURCE_MAINLINE_INTEGRATION_SUMMARY_REPORT.md` |
+| 北京 | `delivery/cities/beijing/M7_BEIJING_PHASE1_FORMAL_DELIVERY.md`、`M7_BEIJING_M6_DELIVERY_ATTRIBUTION.md`、`M7_BMH_FORMAL_INCREMENTAL_REDELIVERY.md`、`M7_BEIJING_CLASSICAL_CANDIDATE_FORMAL_STATUS_TRANSITION.md` |
+| 上海 | `delivery/cities/shanghai/M6_LEYOU_ANTICKET_FORMAL_DELIVERY_REPORT.md`、`M6_LEYOU_DETAIL_BRIDGE_FORMAL_INTEGRATION_REPORT.md` |
+| 广州 | `delivery/cities/guangzhou/M7_GSO_XINGHAI_RUNTIME_ACTIVATION.md`（另见 `delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md`） |
+| 深圳 | `delivery/cities/shenzhen/M7_SZYYT_TASK_G_FORMAL_INCREMENTAL_DELIVERY.md`、`M7_SHENZHEN_SOURCES_RUNTIME_CLOSEOUT.md` |
+| 天津 | `delivery/cities/tianjin/R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md`、`R1_F_TJYY8_FORMAL_INGESTION_REPORT.md` |
+| 香港 | `delivery/cities/hongkong/HK_LCSD_FORMAL_PUBLISH_REPORT.md`、`R4_HKAF_FORMAL_PUBLISH_REPORT.md`、`R2_HONGKONG_HKPHIL_IMPLEMENTATION_REPORT.md` |
+
+---
+
+## 二、目录导览
+
+| 目录 | 内容 | 规模 |
+|---|---|---|
+| `architecture/` | 架构 / 设计 / 规则 / 工程基线（GLOBAL 审计、Runtime Data Layer 提案、SO/ROADMAP、S2 Core 方案） | 少量 |
+| `delivery/national/` | 全国来源交付、阶段关闭、城市储备地图、Wu 全国项目线索交付 | 少量 |
+| `delivery/cities/{beijing,shanghai,guangzhou,tianjin,hongkong,shenzhen,other}/` | 各城市来源接入、预检、实施、正式交付、真实运行、阶段收口 | 主量 |
+| `sources/` | 跨来源 / 通用来源报告（Wu、KAJIMOTO、Cross-Source Matching、Source Lifecycle Tracker、Source Trust Matrix、覆盖基线） | 少量 |
+| `verification/` | 跨城市质量 / 覆盖审计、数据质量评估、只读核对 | 少量 |
+| `archive/` | 历史阶段系列：`V1.x`、`BJ_SH_S?*`、`M1`–`M7` 早期阶段、`PHASE2`、`RUNTIME_DATA_LAYER_PHASE1`、`S1` 首次 Git 提交等已完成 / 收口系列 | 最多 |
+
+> `delivery/cities/other/`：暂未单列城市目录的地区（南京、武汉等）相关报告。
+
+---
+
+## 三、本任务新增报告（2026-12-11）
+
+- `../V1_ARCHITECTURE_CONSISTENCY_VERIFICATION_20261211.md`（仓库根目录）——V1 新五层架构（Discovery / Project Lead / Concrete Event / Evidence Claim / Fact Assessment / Event Pipeline）与现有实现的一致性验证。
+- `../DOCUMENTATION_REORGANIZATION_REPORT_20261211.md`（仓库根目录）——本次文档归档整理报告。
+
+---
+
+## 四、维护约定
+
+- 新增**历史交付 / 验证 / 来源报告**请放入 `docs/` 对应子目录，勿再堆放根目录。
+- 根目录仅保留仓库入口级文档（`README.md` 及极少数明确要求作为入口的核心文档）。
+- 文档间相对链接请在移动后校验目标路径。
