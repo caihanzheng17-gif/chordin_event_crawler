@@ -1,241 +1,117 @@
-# ChordinEngine Event Crawler (`chordins-core`)
+# Chordins (`chordins-core`)
 
-Classical-music event discovery adapters, shared normalization/dedup/lifecycle pipeline, and offline verification suite.
+A classical-music event discovery and near-term attendable concert recommendation system for the Chinese market (Mainland China and Hong Kong).
+
+Rather than attempting exhaustive scraping of every performance nationwide, Chordins focuses on curated, high-value official sources and strict data quality to surface trustworthy, near-term attendable classical concerts.
+
+---
+
+## Core Principles
+
+1. **Discover first, enrich later** — Capture valid leads and observations early without fabricating missing fields.
+2. **Confirm concrete sessions before recommendation** — Only verified, concrete event sessions enter the recommendation pipeline.
+3. **Project Leads are not Events** — A Project Lead tracks a tour, festival, or program clue; it is not a concrete `Event` and cannot be recommended directly.
+4. **Evidence-backed sessions only** — Concrete sessions must be backed by real source evidence before entering the event recommendation flow.
+5. **National scope (Mainland China + Hong Kong)** — Discovery covers both Mainland China and Hong Kong.
+6. **National + regional synergy** — National-level promoter/tour sources work alongside city- and venue-level official sources.
+7. **Quality over exhaustiveness** — Prioritize a focused set of high-value official sources rather than broad, low-trust scraping.
+8. **No blind cross-source merging** — Authoritative `Event` records are never auto-merged solely because two sources look similar.
+
+---
+
+## Architecture
+
+Chordins is organized as a **5-layer logical architecture** within a modular monolith (not microservices):
+
+1. **Discovery** — Discovers national tours, artists, festivals, and project leads across national and regional sources.
+2. **Project Lead Lifecycle** *(P1 — implemented in isolation, pending final verification & Owner acceptance)* — Tracks `ACTIVE` / `INACTIVE` / `CLOSED` project states alongside per-city observation status and maturity.
+3. **Concrete Event Confirmation** *(P2+ — planned, not yet implemented)* — Confirms real, concrete event sessions from project leads and other discovery sources.
+4. **Evidence Claim & Fact Assessment** *(P2+ — planned, not yet implemented)* — Manages field-level evidence, source independence, freshness, conflicts, retractions, and corrections.
+5. **Existing Event Pipeline & M4** — Processes confirmed events through normalization, session splitting, rule-based classification, deduplication, validation, lifecycle tracking, SQLite projection, and M4 recommendation filtering.
+
+### Key Architectural Boundaries
+
+- **Many-to-Many**: Project Leads and `Event` records have a many-to-many relationship.
+- **Candidates Stay Candidates**: Uncertain project-to-session links remain in candidate layers and are never promoted to confirmed associations automatically.
+- **Conservative Cross-Source Relations**: Low-confidence cross-source relations never directly create an `Event`, generate a recommendation, or trigger an authoritative merge.
+- **Recommendation Gate**: `is_recommendable = VERIFIED + CLASSICAL` remains the core recommendation gate and is not modified by auxiliary layers.
+- **Roadmap Status**: P1 lifecycle is currently in final targeted verification and is **not** yet formally accepted; P2–P5 are **not yet implemented**.
+
+---
+
+## Current Coverage & Status
+
+Coverage is tracked strictly by delivery status (sources or cities present in code without confirmed formal sessions are **not** treated as live):
+
+| Status | Scope | Notes & References |
+|---|---|---|
+| **Formally Delivered** | **Beijing, Shanghai, Shenzhen, Guangzhou, Tianjin** (+ HK `hkphil`, `hkaf`, `lcsd` in M4 baseline) | See [FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md](docs/delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md), [R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md](docs/delivery/cities/tianjin/R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md), and [CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md](docs/delivery/national/CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md). |
+| **Implemented, Pending Owner Acceptance** | **P1 Project Lead Lifecycle** | Isolated sidecar SQLite lifecycle tracking; currently under final targeted verification. |
+| **Candidate Implemented, Pending Formal Publish Authorization** | **Hong Kong HK Phil candidate M4** | See [R2_HONGKONG_HKPHIL_IMPLEMENTATION_REPORT.md](docs/delivery/cities/hongkong/R2_HONGKONG_HKPHIL_IMPLEMENTATION_REPORT.md). |
+| **Ongoing Development** | **Nanjing, Wuhan**, national project discovery | Regional source prechecks/expansion and national promoter lead discovery. |
+| **Observation / Deferred** | Other unconfirmed regional or deferred sources (e.g., Macau, `hksl`, `hkco`) | No confirmed formal sessions in production delivery; not marked as launched. |
+
+> Chordins does not claim exhaustive coverage of all classical music performances across China.
+
+---
 
 ## Repository Structure
 
-- [`chordins_core/`](chordins_core/) — Canonical Python package:
-  - [`chordins_core/models/`](chordins_core/models/) — Frozen Event schema & candidate models
-  - [`chordins_core/pipeline/`](chordins_core/pipeline/) — Normalization, session split, classification, dedup, validation, lifecycle, SQLite projection & M4 recommendation
-  - [`chordins_core/sources/`](chordins_core/sources/) — Venue & promoter source adapters across Beijing, Shanghai, Guangzhou, Shenzhen, Tianjin, Hong Kong, and national project leads
-  - [`chordins_core/fixtures/`](chordins_core/fixtures/) — Offline HTML/JSON test fixtures (excluded from wheel build)
-- [`scripts/`](scripts/) — Operational runners, smoke checks, M4 publish/render utilities, and one-shot data repair/verification drivers
-- [`tests/`](tests/) — Automated `pytest` test suite
-- [`docs/`](docs/README.md) — Categorized documentation index:
-  - [`docs/README.md`](docs/README.md) — Documentation hub & formal delivery status overview
-  - [`docs/architecture/`](docs/architecture/) — System architecture, runtime data layer, and package structure baselines
-  - [`docs/delivery/`](docs/delivery/) — National & city-level delivery reports
-  - [`docs/sources/`](docs/sources/) — Cross-source matching, source trust matrix, and source lifecycle docs
-  - [`docs/verification/`](docs/verification/) — Architecture consistency verification, data quality audits, and repository cleanup reports
-  - [`docs/archive/`](docs/archive/) — Historical phase records (`V1.x`, `M1`–`M7`, `DQ`, `S1`, etc.)
+```text
+chordin_event_crawler/
+├── README.md                  # Project overview, architecture, and entrypoints
+├── pyproject.toml             # Package metadata (`chordins-core`) & pytest config
+├── uv.lock                    # Locked dependency versions
+├── requirements.txt           # Minimal runtime/test dependencies (`requests`, `pytest`)
+├── .python-version            # Pinned Python version (3.12)
+├── .gitignore                 # Excludes runtime runs, SQLite DBs, caches, and .venv
+├── chordins_core/             # Canonical Python package
+│   ├── models/                # Frozen Event schema & candidate models
+│   ├── pipeline/              # Normalize, split, classify, dedup, validate, lifecycle, M4
+│   ├── sources/               # Venue, regional, and national project-lead adapters
+│   └── fixtures/              # Offline HTML/JSON test fixtures (excluded from wheel)
+├── tests/                     # Automated pytest suite
+├── scripts/                   # Operational runners, smoke scripts, and M4 publish utilities
+└── docs/                      # Categorized project documentation (primarily in Chinese)
+    ├── README.md              # Documentation hub & delivery index
+    ├── architecture/          # System architecture, data layer, and package plans
+    ├── delivery/              # National & city-level formal delivery reports
+    ├── sources/               # Source trust matrix, cross-source matching, lifecycle docs
+    ├── verification/          # Architecture consistency, quality audits, cleanup reports
+    └── archive/               # Historical phase records
+```
 
-## Quick Start
+---
+
+## Getting Started
+
+- **Python**: `>=3.10` (`.python-version` specifies `3.12`)
+- **Environment manager**: `uv`
 
 ```bash
-# Install dependencies (using uv)
+# 1. Sync environment and dev dependencies
 uv sync --extra dev
 
-# Run the test suite
+# 2. Verify package import
+uv run python -c "import chordins_core; print(chordins_core.__file__)"
+
+# 3. Run the test suite
 uv run pytest
 ```
 
 ---
 
-## Historical V1 Notes (Preserved)
+## Documentation
 
-> **V1.2 — Data Quality layer (derived, non-mutating).** Added
-> `pipeline/quality.py` + `tests/test_quality.py` + the offline
-> `scripts/quality_report.py`. This is a **derived audit layer**, not a schema
-> change: it reads events and returns a separate quality report. It **does not
-> add any field** to the frozen Event schema (no `quality_reason` etc.), and it
-> **never changes** `data_status` / `event_status` / `ticket_status`. See
-> "§9 Data Quality layer" below.
-
-> **Status note (2026-09-18 freeze audit) — this file is the V1-era README and is
-> now substantially out of date.** What follows describes the original
-> NCPA-only V1 build (13 tests). The project has since grown into **Shanghai V1.1
-> + Beijing V1 / V1.1**: 10 adapters (NCPA, 北京音乐厅, CNSO, CPO, 北京旅游网,
-> SSO, SHOAC, 上海音乐厅, 乐游上海/LeYou, Wu Promotion, Anticket), a shared
-> Discovery→normalize→session-split→classify→validate→lifecycle→dedup pipeline,
-> and **528 tests** across `tests/` as of 2026-09-19 (497 V1.1 + 24 V1.2 Data Quality
-> + 7 concurrent Source Trust/Provenance tests — see
-> `BEIJING_V11_REPORT.md`,
-> `BEIJING_V11_FINAL_QA.md`, `BEIJING_V1_REPORT.md` for the newer city-line
-> reports). The shared-pipeline model / frozen 20-field schema / no-LLM /
-> no-embedding constraints described below still hold. The fixes from the
-> 2026-09-18 Freeze audit are listed in the Freeze Checklist elsewhere in this
-> workspace.
-
-## 0. Before reading further: what I found first
-
-Two things worth flagging up front, because they change the shape of "V1
-done" from what the spec assumed:
-
-1. **There is no existing repository.** This is a fresh container — no prior
-   ChordinEngine code, no `test.csv`, nothing carried over from earlier
-   sessions (the sandbox filesystem resets between tasks). Step 1 of the
-   spec ("inspect existing repo") turned up nothing to inspect, so this is
-   a from-scratch build, not an integration into something already there.
-2. **This sandbox cannot make live HTTP requests to chncpa.org.** `bash_tool`'s
-   network egress is limited to package registries (pypi/npm/github/etc.),
-   not arbitrary websites. So a Python `requests.get("https://chncpa.org/...")`
-   run *inside this container* will simply fail — not a code bug, an
-   environment limit. What I *could* do is fetch pages with my own
-   (separate) web-fetch tool and use that real content as fixtures. That's
-   what I did — the fixtures below are genuine captured NCPA content, not
-   invented text, but the adapter's own fetch step is a stub until this
-   code runs somewhere with real internet access (e.g. your own machine/CI).
-
-I did not stop and ask before building, per your instruction not to make you
-re-explain — but wanted these two flagged clearly rather than glossed over,
-since they materially affect what "tested against the real site" can mean
-here.
-
-## 1. Real-site findings (NCPA)
-
-- `www.chncpa.org` — homepage and `/ycxm/...` project detail pages are
-  plain server-rendered HTML/markdown-extractable text. No JS needed, no
-  anti-bot wall hit. Fetched successfully twice (listing + one detail page).
-- Detail pages give: per-date program breakdown (session split confirmed:
-  a real 3-date project split cleanly into 3 sessions), performers embedded
-  in the program text, composer/work names.
-- Detail pages do **not** give: exact clock time, ticket price, or ticket
-  sale status. Those live on `wticket.chncpa.org`, whose `robots.txt`
-  disallows automated access — confirmed by an actual fetch attempt
-  (`ROBOTS_DISALLOWED`). We respect that; there is no workaround in V1.
-- **Consequence:** every NCPA-only event will have `start_time = null`
-  (spec forbids guessing it) and therefore lands in `NEEDS_CHECK`, never
-  `VERIFIED`, until a second, robots-permitting source supplies the time as
-  the fallback (same Primary+1-fallback pattern already agreed for Work DB
-  sourcing). This is the correct, honest V1 outcome, not a bug.
-- No dynamic-loading/API-JSON shortcut was found or assumed — I only
-  parsed what actually rendered in the fetch.
-
-## 2. What was built
-
-```
-chordin_event_crawler/
-  models/
-    event.py            # the 20 frozen fields, untouched from spec
-    raw_candidate.py
-  pipeline/
-    normalize.py         # date/time/venue cleanup, no over-cleaning
-    session_split.py      # project -> per-date sessions
-    classify.py           # rule-based CLASSICAL/MIXED/NON_CLASSICAL, no LLM
-    dedup.py               # fingerprint + string similarity, no embeddings
-    validate.py             # decides data_status only; never touches event_status
-    build_event.py           # glues the above into one Event
-  sources/
-    ncpa.py                  # discovery regex + detail parser; fetch is a stub seam
-  fixtures/
-    ncpa_detail_papano.txt    # REAL captured NCPA page (Pappano/LSO, 3 dates)
-    synthetic_cases.py         # clearly-labeled synthetic cases for paths the
-                                 # one real page doesn't happen to cover
-  tests/                        # 13 tests, all passing (see below)
-```
-
-Nothing outside this folder was touched. Work DB / `test.csv` were never
-opened.
-
-## 3. Deliberately NOT built (per spec §23, still true)
-
-No LLM classification, no embeddings/vector DB, no automatic Work matching,
-no nationwide crawler, no queues/k8s/microservices/proxy pool/captcha
-bypass. `conductor` and `soloists` are currently `None` for NCPA — the raw
-text doesn't clearly separate them from the general program text on the one
-page I saw, and I didn't want to guess a splitting rule off a sample of one.
-Flagging this as a likely near-term follow-up once more real pages are seen,
-not solving it speculatively now.
-
-## 4. How to run
-
-```bash
-cd chordin_event_crawler
-pip install pytest --break-system-packages
-python3 -m pytest tests/ -v
-```
-
-## 5. Test count & result
-
-**13 tests, 13 passing.** Covering all 8 required cases from spec §21:
-session split (3→3), missing-time→NEEDS_CHECK, cross-source dedup,
-CLASSICAL/MIXED/NON_CLASSICAL, sold-out ≠ closed, raw preservation — plus a
-couple of extra tests run directly against the real NCPA fixture (not just
-synthetic data) to make sure the real page actually produces the expected
-`NEEDS_CHECK` / `CLASSICAL` outcome, not just the synthetic ones.
-
-## 6. Did real NCPA scraping actually succeed?
-
-Partially, and I want to be precise about which part:
-
-- **My own fetch of the live site (this conversation):** yes — I pulled the
-  real homepage and one real project detail page and used that content
-  as the basis for the fixture and the discovery-regex test.
-- **The adapter code running as a standalone crawler:** not tested live,
-  because this sandbox has no outbound network access to chncpa.org. The
-  parsing logic runs correctly against the real captured content (that's
-  what the tests check), but the "hit the live URL" step is a stub
-  (`fetch_project_page`) that raises unless you inject real content — by
-  design, so it can never silently pretend to have fetched something it
-  didn't.
-
-## 7. Known limitations right now
-
-- `start_time`, `ticket_price`, `ticket_status` unavailable from NCPA's
-  public pages (robots-blocked ticket subdomain) — see §1.
-- `conductor`/`soloists` not split out yet from NCPA program text.
-- Classification keyword list is small and illustrative, not a taxonomy —
-  expected to need real-data-driven expansion once more pages are seen.
-- Adapter fetch layer is a stub pending an execution environment with real
-  internet access.
-- Only one real detail page was captured (time/cost tradeoff for this
-  pass) — the discovery regex has only been checked against one real
-  listing row shape; other categories (歌剧/舞蹈/戏剧/戏曲/音乐剧) may format
-  slightly differently and haven't been checked yet.
-
-## 8. Suggested next step (not started — your call)
-
-Given the ticket-subdomain block, the highest-leverage next move is
-probably: pick one robots-permitting ticketing/aggregator source to serve
-as the fallback that fills `start_time`/`ticket_price`/`ticket_status`, and
-validate that choice against a handful of real events the way IMSLP/MusicWeb
-were validated for Work DB — before wiring it in as a second adapter. I
-haven't started that; flagging it as the next decision point rather than
-just building it.
-
-## 9. Data Quality layer (V1.2)
-
-**What it is.** A *derived* audit over the frozen Event schema. `pipeline/quality.py`
-reads `Event` objects and produces:
-
-* `check_event(event) -> list[str]` — stable reason-keys for one event.
-* `status_risks(event) -> list[str]` — `event_status`/`ticket_status`
-  combination risks (derived findings only).
-* `summarize(events) -> dict` — aggregate statistics (totals by data_status,
-  music_scope, per-source counts / VERIFIED ratio / NEEDS_CHECK-reason
-  distribution, and whole-population issue frequencies).
-
-**Non-invasive by contract (and enforced by tests):**
-
-* **No new Event fields.** The frozen 20-field schema is untouched — there is
-  no `quality_reason`, no quality tag, nothing added to `Event`. Findings are
-  returned as derived output only.
-* **`data_status` semantics unchanged.** The quality layer never mutates and
-  never reads data_status to *decide* anything in `validate.py`. It only
-  *categorizes* by data_status in `summarize`. An event with
-  `ticket_status = UNKNOWN` stays exactly where `validate.py` put it (e.g.
-  `VERIFIED` if date/time/city/venue/title/music_scope are present) while the
-  quality layer *separately* flags `ticket_unknown` — the layer is independent
-  of the validation outcome by design.
-* **No network, no live smoke.** The report entry point
-  `scripts/quality_report.py` only reads a local JSON dump of events (or a
-  bundled synthetic sample); it never fetches anything.
-
-**Covered checks:** missing date / missing time / time being a non-concrete
-token ("待公布", "待核") / missing city / missing venue / missing title /
-music_scope undetermined / ticket_status UNKNOWN / missing source / missing
-source_url / and `event_status×ticket_status` combination risks
-(cancelled-or-postponed but tickets on sale; cancelled but data_status
-VERIFIED). SOLD_OUT / CLOSED are deliberately never a risk (consistent with the
-lifecycle rule that sale state is not a cancellation signal).
-
-**Offline run:**
-
-```bash
-python scripts/quality_report.py --sample      # built-in demo dataset
-python scripts/quality_report.py events.json   # your own Event[] dump
-python scripts/quality_report.py events.json --json   # machine-readable only
-```
-
-**Tests:** `tests/test_quality.py` (24 tests) covers every fixture above plus
-the non-mutation contract.
+- **Documentation Hub**: [docs/README.md](docs/README.md)
+- **Architecture & Engineering Baselines**:
+  - [GLOBAL_ENGINEERING_STATUS_AUDIT.md](docs/architecture/GLOBAL_ENGINEERING_STATUS_AUDIT.md)
+  - [RUNTIME_DATA_LAYER_ARCHITECTURE_PROPOSAL.md](docs/architecture/RUNTIME_DATA_LAYER_ARCHITECTURE_PROPOSAL.md)
+  - [S2_CORE_PACKAGE_IMPLEMENTATION_PLAN.md](docs/architecture/S2_CORE_PACKAGE_IMPLEMENTATION_PLAN.md)
+- **Formal Delivery Reports**:
+  - [CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md](docs/delivery/national/CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md)
+  - [FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md](docs/delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md)
+  - [R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md](docs/delivery/cities/tianjin/R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md)
+- **Verification & Audits**:
+  - [V1_ARCHITECTURE_CONSISTENCY_VERIFICATION_20261211.md](docs/verification/V1_ARCHITECTURE_CONSISTENCY_VERIFICATION_20261211.md)
+  - [REPOSITORY_STRUCTURE_CLEANUP_REPORT_20261211.md](docs/verification/REPOSITORY_STRUCTURE_CLEANUP_REPORT_20261211.md)
