@@ -49,6 +49,7 @@
 - [`verification/P1_PROJECT_LEAD_LIFECYCLE_IMPLEMENTATION_REPORT_20261211.md`](verification/P1_PROJECT_LEAD_LIFECYCLE_IMPLEMENTATION_REPORT_20261211.md) —— P1 Project Lead 生命周期隔离实施与两轮真实样本验证报告。
 - [`verification/P2_EVIDENCE_CLAIM_IMPLEMENTATION_REPORT_20261211.md`](verification/P2_EVIDENCE_CLAIM_IMPLEMENTATION_REPORT_20261211.md) —— P2 Evidence Claim 持久化层实施报告。
 - [`verification/P3_FACT_ASSESSMENT_IMPLEMENTATION_REPORT_20261211.md`](verification/P3_FACT_ASSESSMENT_IMPLEMENTATION_REPORT_20261211.md) —— P3 Fact Assessment（字段级门槛 + 谓词级时效 + 不可变评估历史）实施报告。
+- [`verification/P4_PROJECT_EVENT_LINK_IMPLEMENTATION_REPORT_20261211.md`](verification/P4_PROJECT_EVENT_LINK_IMPLEMENTATION_REPORT_20261211.md) —— P4 Project Lead ↔ Event Many-to-Many（候选/正式关联 + Claim 有效性校验）实施报告。
 
 ---
 
