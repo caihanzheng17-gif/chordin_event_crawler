@@ -116,7 +116,7 @@ P4 只校验**归属 Claim 与关联参数（`project_key` / `event_ref` / `evid
 ## 九、Git commit hash 与 origin/master 同步状态
 
 - P4 主提交：`ea6f897` `feat: P4 project lead <-> event many-to-many links`
-- 本 Owner Decision 文档回填提交（2026-12-11）：见提交后最终值。
+- 本 Owner Decision 文档回填提交（2026-12-11）：`4cb6ad7` `docs: record approved P4 Owner decisions (D-OWN-1..4)`。
 - 推送后本地 HEAD == `origin/master`，`git rev-list --left-right --count origin/master...HEAD` 应为 `0	0`。
 
 ## 十、Owner Decision 清单（四项均已批准）
