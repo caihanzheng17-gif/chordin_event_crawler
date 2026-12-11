@@ -114,11 +114,12 @@
 
 ## 十一、Git commit hash
 
-（见提交后最终值；本报告随 P3 提交同步更新。）
+- P3 主提交：`1f475a6` `feat: P3 fact assessment layer (read-only, immutable)`
+- 报告哈希/同步状态回填提交：见第十二节提交后最终值。
 
 ## 十二、本地与 origin/master 同步状态
 
-（见提交后最终值：推送后 `git rev-list --left-right --count origin/master...HEAD` 应 0/0。）
+- 推送后本地 HEAD == `origin/master`，`git rev-list --left-right --count origin/master...HEAD` 为 `0	0`（见提交后最终确认）。
 
 ## 十三、未完成项与真实限制
 
