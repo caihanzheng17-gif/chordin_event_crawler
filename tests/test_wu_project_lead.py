@@ -210,7 +210,8 @@ def test_store_upsert_keeps_first_seen_and_does_not_lose_leads():
 
 
 def test_own_schema_does_not_touch_core():
-    """The project store adds ONLY its own table; it never creates the core
+    """The project store adds ONLY its own tables (project_leads +
+    project_changes + project_observations); it never creates the core
     observation/run_meta tables (namespace separation from the Event path)."""
     with tempfile.TemporaryDirectory() as td:
         db = os.path.join(td, "leads.db")
@@ -218,7 +219,10 @@ def test_own_schema_does_not_touch_core():
         try:
             tables = {r[0] for r in store._conn.execute(
                 "SELECT name FROM sqlite_master WHERE type='table'")}
-            assert tables == {"project_leads"}
+            allowed = {"project_leads", "project_changes", "project_observations"}
+            # sqlite_sequence is SQLite's AUTOINCREMENT-internal table, not ours.
+            tables.discard("sqlite_sequence")
+            assert tables == allowed, tables
         finally:
             store.close()
 
@@ -239,7 +243,7 @@ _RECOMMEND_COLUMNS = (
 
 def test_project_lead_db_has_no_recommend_chain_tables():
     """A project-lead DB (with both STOP_CONFIRMED and ANNOUNCED city states)
-    contains ONLY the project_leads table — none of the crawl_runs /
+    contains ONLY the project-own tables — none of the crawl_runs /
     observations / events tables the M4 recommend pipeline depends on."""
     with tempfile.TemporaryDirectory() as td:
         db = os.path.join(td, "leads.db")
@@ -258,7 +262,6 @@ def test_project_lead_db_has_no_recommend_chain_tables():
 
             actual = {r[0] for r in store._conn.execute(
                 "SELECT name FROM sqlite_master WHERE type='table'")}
-            assert actual == {"project_leads"}
             for t in _CORE_CHAIN_TABLES:
                 assert t not in actual, t
         finally:
@@ -266,7 +269,7 @@ def test_project_lead_db_has_no_recommend_chain_tables():
 
 
 def test_project_lead_table_has_no_recommend_columns():
-    """The single project_leads table has no recommendation-relevant column, so
+    """The project_leads table has no recommendation-relevant column, so
     no row it carries could ever be projected into the M4 display layer."""
     with tempfile.TemporaryDirectory() as td:
         db = os.path.join(td, "leads.db")

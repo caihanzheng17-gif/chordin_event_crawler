@@ -59,6 +59,52 @@ STAGE_STOP_CONFIRMED = "STOP_CONFIRMED"  # a stop for this city is confirmed by 
 
 
 # ---------------------------------------------------------------------------
+# Project lifecycle states (P1, v3 plan)
+# ---------------------------------------------------------------------------
+LIFECYCLE_ACTIVE = "ACTIVE"          # verifiable recent actual activity evidence
+LIFECYCLE_INACTIVE = "INACTIVE"      # no recent activity, but no explicit end evidence
+LIFECYCLE_CLOSED = "CLOSED"          # explicit end / withdrawal / cancellation evidence only
+
+# lifecycle_origin: NEW (first-seen new project) / MIGRATED (legacy project) / REOPENED
+ORIGIN_NEW = "NEW"
+ORIGIN_MIGRATED = "MIGRATED"
+ORIGIN_REOPENED = "REOPENED"
+
+
+# ---------------------------------------------------------------------------
+# Per-city per-round observation kinds (P1, v3 plan) — "what we observed this
+# round" is SEPARATE from maturity (which only changes on compare-and-write).
+# ---------------------------------------------------------------------------
+OBSERVED_CONFIRMED = "OBSERVED_CONFIRMED"   # positive per-city stop evidence this round
+OBSERVED_ANNOUNCED = "OBSERVED_ANNOUNCED"   # project still announces this city (no per-stop confirm)
+NOT_OBSERVED = "NOT_OBSERVED"               # this city was not observed this round (keeps maturity)
+SOURCE_CORRECTED = "SOURCE_CORRECTED"       # the source explicitly corrected earlier info
+REGRESS = "REGRESS"                         # explicit counter-evidence that old stage no longer holds
+
+
+# change_kind values on project_changes (append-only history)
+CHANGE_FIRST_SEEN = "FIRST_SEEN"
+CHANGE_ACTIVE = "ACTIVE"
+CHANGE_INACTIVE = "INACTIVE"
+CHANGE_CLOSED = "CLOSED"
+CHANGE_REOPENED = "REOPENED"
+CHANGE_CITY_ANNOUNCED = "CITY_ANNOUNCED"
+CHANGE_CITY_CONFIRMED = "CITY_CONFIRMED"
+CHANGE_SOURCE_CORRECTED = "SOURCE_CORRECTED"
+CHANGE_REGRESS = "REGRESS"
+CHANGE_WINDOW_CHANGE = "WINDOW_CHANGE"
+
+
+# The ACTIVE→INACTIVE auto-transition is DISABLED until the Owner decides the
+# day threshold. This module must never perform it. Only three ways into
+# INACTIVE exist: (a) a new project's first observation finds no recent
+# activity, (b) legacy-migration classification by evidence, (c) explicit
+# lifecycle=INACTIVE writes. There is NO auto ACTIVE→INACTIVE.
+# Sentinel that makes the intent legible and grep-able at the use site.
+_ACTIVE_TO_INACTIVE_DISABLED = None  # do not set a day threshold; Owner pending.
+
+
+# ---------------------------------------------------------------------------
 # Project-lead data model
 # ---------------------------------------------------------------------------
 
@@ -68,6 +114,10 @@ class ProjectLead:
 
     ``key`` is the stable identity for the project (see ``project_key``);
     ``city_maturity`` maps a canonical city to its maturity stage.
+
+    P1 lifecycle fields: ``lifecycle`` (ACTIVE/INACTIVE/CLOSED/None), origin,
+    ``last_activity``. ``last_activity`` is the SOURCE-verified actual activity
+    time, never the crawl time (``last_seen``).
     """
     key: str
     group: str                       # artist/ensemble name (recovered from title/window)
@@ -77,6 +127,10 @@ class ProjectLead:
     city_maturity: Dict[str, str] = dc_field(default_factory=dict)
     first_seen: str = ""
     last_seen: str = ""
+    lifecycle: Optional[str] = None      # ACTIVE|INACTIVE|CLOSED|None(待分类)
+    lifecycle_reason: Optional[str] = None
+    lifecycle_origin: Optional[str] = None  # NEW|MIGRATED|REOPENED
+    last_activity: Optional[str] = None    # source-verified actual activity time
 
 
 def project_key(group: str, window_start: Optional[str]) -> str:
@@ -405,17 +459,166 @@ def discover_project_feed(
 
 _PROJECT_SCHEMA = """
 CREATE TABLE IF NOT EXISTS project_leads (
-    key          TEXT PRIMARY KEY,
-    group_name   TEXT NOT NULL,
-    window_start TEXT,
-    window_end   TEXT,
-    source_url   TEXT,
-    first_seen   TEXT NOT NULL,
-    last_seen    TEXT NOT NULL,
-    current      TEXT NOT NULL          -- JSON: {group, window_start, window_end,
-                                        --       source_url, city_maturity}
+    key             TEXT PRIMARY KEY,
+    group_name      TEXT NOT NULL,
+    window_start    TEXT,
+    window_end      TEXT,
+    source_url      TEXT,
+    first_seen      TEXT NOT NULL,
+    last_seen       TEXT NOT NULL,
+    current         TEXT NOT NULL,        -- JSON: {group, window_start, window_end,
+                                          --       source_url, city_maturity}
+    lifecycle       TEXT,                 -- ACTIVE|INACTIVE|CLOSED|NULL(待分类)
+    lifecycle_reason TEXT,
+    last_activity   TEXT,                 -- source-verified actual activity time
+    lifecycle_origin TEXT                 -- NEW|MIGRATED|REOPENED|NULL(待分类)
+);
+
+-- Append-only lifecycle / maturity transition history (P1).
+CREATE TABLE IF NOT EXISTS project_changes (
+    seq         INTEGER PRIMARY KEY AUTOINCREMENT,
+    key         TEXT NOT NULL,
+    observed_at TEXT NOT NULL,          -- this run's clock time
+    change_kind TEXT NOT NULL,          -- FIRST_SEEN|ACTIVE|INACTIVE|CLOSED|REOPENED
+                                        -- |CITY_ANNOUNCED|CITY_CONFIRMED|SOURCE_CORRECTED|REGRESS|WINDOW_CHANGE
+    field       TEXT NOT NULL,          -- 'lifecycle'|'city_maturity.<city>'|'window'|'source_url'...
+    before      TEXT,                   -- JSON old value (NULL for first/new)
+    after       TEXT,                   -- JSON new value
+    detail      TEXT                    -- JSON trace (classification reason, evidence type, etc.)
+);
+
+-- Per-round actual observation records (observation != state change).
+CREATE TABLE IF NOT EXISTS project_observations (
+    obs_id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    key         TEXT NOT NULL,
+    observed_at TEXT NOT NULL,
+    city        TEXT,                   -- associated city (or NULL = project-level)
+    obs_kind    TEXT NOT NULL,          -- OBSERVED_CONFIRMED|OBSERVED_ANNOUNCED|NOT_OBSERVED|SOURCE_CORRECTED|REGRESS
+    detail      TEXT                    -- extra note (e.g. source correction/counter-evidence)
 );
 """
+
+
+_LIFECYCLE_COLUMNS = (
+    ("lifecycle", "TEXT"),
+    ("lifecycle_reason", "TEXT"),
+    ("last_activity", "TEXT"),
+    ("lifecycle_origin", "TEXT"),
+)
+
+
+def _ensure_columns(conn: sqlite3.Connection) -> None:
+    """Idempotently add P1 lifecycle columns to project_leads (PRAGMA-guarded).
+
+    No column carries a DEFAULT business value, so legacy rows are never
+    auto-assigned NEW/ACTIVE by the ALTER itself. Idempotent: re-running on an
+    already-migrated DB is a no-op and never re-classifies.
+    """
+    existing = {row[1] for row in conn.execute("PRAGMA table_info(project_leads)")}
+    for name, decl in _LIFECYCLE_COLUMNS:
+        if name not in existing:
+            conn.execute(f"ALTER TABLE project_leads ADD COLUMN {name} {decl}")
+
+
+def _key_for_current(cur: Dict) -> str:
+    """Recover the project key stored inside a legacy ``current`` JSON (may be
+    absent on very old rows) or fall back to a stable default."""
+    return cur.get("key") or ""
+
+
+def _derive_last_activity(lead: ProjectLead) -> Optional[str]:
+    """Source-verified actual activity time for a project.
+
+    Only a source-given actual-activity anchor may set ``last_activity``: the
+    project's own activity window (``window_start``/``window_end``) is the tour's
+    real date window, so the latest bound is a genuine activity time. It is NEVER
+    the crawl time. A window-less project has no verifiable anchor -> None.
+    """
+    if lead.window_end:
+        return lead.window_end
+    if lead.window_start:
+        return lead.window_start
+    return None
+
+
+def _window_cover_today(lead: ProjectLead, today: date) -> bool:
+    """Conservative 'recent active' check: the project's real activity window
+    still covers ``today`` (the tour is happening now / not yet ended).
+
+    We deliberately do NOT invent a day threshold for "recent" (that is the
+    Owner-pending ACTIVE→INACTIVE threshold). Using "actual window covers today"
+    needs no threshold and never fabricates recent activity for an ended tour.
+
+    A window whose end bound is missing (honestly dropped for a cross-month
+    window) CANNOT prove the tour is still under way, so it never yields ACTIVE:
+    we only trust a complete start..end window that brackets today.
+    """
+    ws = lead.window_start
+    we = lead.window_end
+    if not ws or not we:
+        return False
+    try:
+        start = datetime.fromisoformat(ws).date()
+        end = datetime.fromisoformat(we).date()
+    except ValueError:
+        return False
+    return start <= today <= end
+
+
+def _has_confirmed_stop(lead: ProjectLead) -> bool:
+    """Whether the project carries at least one positively-confirmed city stop."""
+    return any(st == STAGE_STOP_CONFIRMED for st in lead.city_maturity.values())
+
+
+def _source_activity_recent(lead: ProjectLead, today: date) -> bool:
+    """v3 ACTIVE evidence rule: ACTIVE only when a real activity-time anchor is
+    BOTH verifiable AND falls in the recent window (conservatively: covers today).
+
+    ``last_seen`` is never consulted. A merely-announced project or one whose
+    confirmed-stops only anchor past dates does not satisfy ACTIVE.
+    """
+    if _window_cover_today(lead, today):
+        return True
+    # Confirmed stops anchored on an actual activity time within/near today are
+    # not determinable without a day threshold; keep strictly window-based.
+    return False
+
+
+def _window_clearly_past(lead: ProjectLead, today: date) -> bool:
+    """Whether the project's source window ended strictly before today — i.e. we
+    can CLEARLY say there is no recent actual activity (no Owner threshold
+    needed: the last activity date is already in the past)."""
+    if not lead.window_end:
+        return False
+    try:
+        return datetime.fromisoformat(lead.window_end).date() < today
+    except ValueError:
+        return False
+
+
+def _classify_new_lifecycle(lead: ProjectLead, today: date) -> Tuple[Optional[str], Optional[str]]:
+    """Classify a NEW (first-seen) project's lifecycle per v3 1.3, under the
+    governing principle "有证据才归类, 无证据则待分类" — not being able to confirm
+    activity is NOT the same as confirming inactivity.
+
+    Returns (lifecycle, reason).
+      * ACTIVE: real activity window still covers today (recent actual activity).
+      * INACTIVE: CLEARLY no recent activity — the source gave a real activity
+        window whose end is strictly before today (verifiable past activity).
+      * None(待分类): there is NO verifiable activity-time anchor (windowless pure
+        announcement), or the window is incomplete (end missing / parse failure),
+        or it is not verifiable as recent. A pure announcement is NOT inferred to
+        be inactive — we keep NULL rather than guess. Never CLOSED.
+    """
+    if _source_activity_recent(lead, today):
+        return LIFECYCLE_ACTIVE, "first_seen recent actual activity"
+    if _window_clearly_past(lead, today):
+        return LIFECYCLE_INACTIVE, "first_seen window ended before today (no recent activity)"
+    # No clearly-past window: either no anchor (windowless announcement), an
+    # incomplete window, or an anchor that cannot be verified recent -> 待分类.
+    # We must NOT classify a windowless announcement as INACTIVE: lacking an
+    # activity-time anchor does not prove inactivity.
+    return None, "cannot verify recent actual activity (待分类)"
 
 
 class ProjectTrackerStore:
@@ -424,6 +627,15 @@ class ProjectTrackerStore:
     Entries are upserted by stable ``key`` on repeated runs so early leads are
     NEVER lost (long-lived); city maturity is carried in the JSON ``current``
     column and re-derived on each run.
+
+    P1 additions (v3 plan):
+      * lifecycle columns on project_leads + append-only ``project_changes`` and
+        per-round ``project_observations`` tables.
+      * Per-round city observation is recorded separately; a city's maturity only
+        changes via compare-and-write (merge-update, never whole-dict overwrite),
+        so cities absent from a round keep their prior maturity.
+      * ``last_activity`` is derived from a source activity anchor and never
+        refreshed by re-crawling an unchanged window.
     """
 
     def __init__(self, path: str):
@@ -432,40 +644,327 @@ class ProjectTrackerStore:
             os.makedirs(os.path.dirname(self.path), exist_ok=True)
         self._conn = sqlite3.connect(self.path)
         self._conn.executescript(_PROJECT_SCHEMA)
+        # Lifecycle columns are PRAGMA-guarded and idempotent (no-op if present).
+        _ensure_columns(self._conn)
         self._conn.commit()
 
     def close(self) -> None:
         self._conn.close()
 
-    def upsert(self, lead: ProjectLead, observed_at: str) -> None:
-        cur = self._conn.execute(
-            "SELECT first_seen FROM project_leads WHERE key=?",
-            (lead.key,))
-        row = cur.fetchone()
-        first_seen = row[0] if row else observed_at
+    # -- history helpers ----------------------------------------------------
+
+    def _log_change(self, key, observed_at, change_kind, field, before, after,
+                    detail: Optional[dict] = None) -> None:
+        self._conn.execute(
+            "INSERT INTO project_changes(key,observed_at,change_kind,field,"
+            "before,after,detail) VALUES(?,?,?,?,?,?,?)",
+            (key, observed_at, change_kind, field,
+             json.dumps(before, ensure_ascii=False) if before is not None else None,
+             json.dumps(after, ensure_ascii=False) if after is not None else None,
+             json.dumps(detail, ensure_ascii=False) if detail else None))
+
+    def _log_observation(self, key, observed_at, city, obs_kind, detail=None) -> None:
+        self._conn.execute(
+            "INSERT INTO project_observations(key,observed_at,city,obs_kind,detail) "
+            "VALUES(?,?,?,?,?)",
+            (key, observed_at, city, obs_kind,
+             json.dumps(detail, ensure_ascii=False) if detail else None))
+
+    # -- lifecycle / classification trace ------------------------------------
+
+    def _write_classification_trace(self, key, observed_at, lifecycle,
+                                    reason, origin, evidence_type, evidence_time) -> None:
+        """Append a project_changes row that lets a NULL->ACTIVE/INACTIVE/CLOSED
+        classification (or an explicit PENDING 待分类) be traced back (v3 1.7):
+        classify time (observed_at), migration source, evidence type, evidence's
+        actual time, and result. ``lifecycle`` may be None (待分类) -> recorded as
+        PENDING so change_kind stays NOT NULL."""
+        result = lifecycle or "PENDING"
+        self._log_change(
+            key, observed_at, result, "lifecycle",
+            None, result,
+            detail={
+                "origin": origin,
+                "reason": reason,
+                "evidence_type": evidence_type,
+                "evidence_time": evidence_time,
+                "classified_at": observed_at,
+            })
+
+    def migrate_legacy(self, observed_at: str, today: Optional[date] = None) -> int:
+        """Classify legacy projects (P1 Task 2 + 1.7 migration).
+
+        Idempotent: only rows with ``lifecycle_origin IS NULL`` are touched, and
+        the row-level UPDATE is a no-op where already classified. Returns number
+        of rows backfilled with MIGRATED.
+        """
+        if today is None:
+            today = date.today()
+        rows = self._conn.execute(
+            "SELECT key,window_start,window_end,current FROM project_leads "
+            "WHERE lifecycle_origin IS NULL").fetchall()
+        classified = 0
+        for key, ws, we, cur_json in rows:
+            # Row-level MIGRATED backfill (explicit, not a column default).
+            try:
+                cur = json.loads(cur_json) if cur_json else {}
+            except (json.JSONDecodeError, TypeError):
+                cur = {}
+            cm = cur.get("city_maturity", {})
+            lead = ProjectLead(
+                key=key, group=cur.get("group", key),
+                window_start=cur.get("window_start", ws),
+                window_end=cur.get("window_end", we),
+                source_url=cur.get("source_url", ""),
+                city_maturity=cm,
+            )
+            lifecycle, reason = _classify_legacy(lead, today)
+            evidence_type = "window" if _window_cover_today(lead, today) else (
+                "confirmed_stop" if "confirmed_stop" in (reason or "") else (
+                    "no_recent_activity" if lifecycle == LIFECYCLE_INACTIVE
+                    else "insufficient"))
+            ev_time = lead.window_end or lead.window_start
+            self._conn.execute(
+                "UPDATE project_leads SET lifecycle=?, lifecycle_reason=?, "
+                "last_activity=?, lifecycle_origin=? WHERE key=? AND "
+                "lifecycle_origin IS NULL",
+                (lifecycle, reason,
+                 _derive_last_activity(lead),
+                 ORIGIN_MIGRATED, key))
+            self._write_classification_trace(
+                key, observed_at, lifecycle or "PENDING", reason,
+                ORIGIN_MIGRATED, evidence_type, ev_time)
+            classified += 1
+        self._conn.commit()
+        return classified
+
+    def _load_current_row(self, key: str):
+        row = self._conn.execute(
+            "SELECT key,group_name,window_start,window_end,source_url,"
+            "first_seen,last_seen,current,lifecycle,lifecycle_reason,"
+            "last_activity,lifecycle_origin FROM project_leads WHERE key=?",
+            (key,)).fetchone()
+        return row
+
+    def upsert(self, lead: ProjectLead, observed_at: str,
+               today: Optional[date] = None) -> None:
+        """Incrementally upsert one project lead (P1 Task 5).
+
+        * First-seen: writes a FIRST_SEEN change + initial city observations.
+        * Subsequent rounds: records per-city observations; ONLY fires a
+          project_changes row when a value actually changes (compare-and-write).
+        * city_maturity MERGE-updates per city: cities absent this round keep
+          their prior maturity (never dropped by a partial round).
+        * last_seen advances (crawl time) but last_activity only comes from a
+          source activity anchor and is not refreshed by an unchanged window.
+        * No auto ACTIVE->INACTIVE and no auto CLOSED.
+        """
+        if today is None:
+            today = date.today()
+        row = self._load_current_row(lead.key)
+        if row is None:
+            self._insert_new(lead, observed_at, today)
+            return
+        # Existing project: incremental update.
+        self._update_existing(lead, row, observed_at, today)
+
+    def _insert_new(self, lead: ProjectLead, observed_at: str, today: date) -> None:
+        lifecycle, reason = _classify_new_lifecycle(lead, today)
+        # last_activity comes from a SOURCE activity anchor whenever one exists
+        # (window end), regardless of lifecycle — it is never the crawl time.
+        last_activity = _derive_last_activity(lead)
         payload = json.dumps({
             "group": lead.group,
             "window_start": lead.window_start,
             "window_end": lead.window_end,
             "source_url": lead.source_url,
-            "city_maturity": lead.city_maturity,
+            "city_maturity": dict(lead.city_maturity),
         }, ensure_ascii=False)
         self._conn.execute(
             "INSERT INTO project_leads(key,group_name,window_start,window_end,"
-            "source_url,first_seen,last_seen,current) "
-            "VALUES(?,?,?,?,?,?,?,?) "
-            "ON CONFLICT(key) DO UPDATE SET "
-            "group_name=excluded.group_name, window_start=excluded.window_start, "
-            "window_end=excluded.window_end, source_url=excluded.source_url, "
-            "last_seen=excluded.last_seen, current=excluded.current",
+            "source_url,first_seen,last_seen,current,lifecycle,lifecycle_reason,"
+            "last_activity,lifecycle_origin) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
             (lead.key, lead.group, lead.window_start, lead.window_end,
-             lead.source_url, first_seen, observed_at, payload))
+             lead.source_url, observed_at, observed_at, payload,
+             lifecycle, reason, last_activity, ORIGIN_NEW))
+        # History: first-seen + initial city observations.
+        self._log_change(lead.key, observed_at, CHANGE_FIRST_SEEN, "lifecycle",
+                         None, lifecycle,
+                         detail={"origin": ORIGIN_NEW, "reason": reason})
+        self._write_classification_trace(
+            lead.key, observed_at, lifecycle, reason, ORIGIN_NEW,
+            "window" if _window_cover_today(lead, today)
+            else ("no_recent_activity" if lifecycle == LIFECYCLE_INACTIVE
+                  else "insufficient"),
+            lead.window_end or lead.window_start)
+        # Initial per-city observations for the cities this new project names.
+        self._merge_cities(lead, {}, observed_at)
         self._conn.commit()
+
+    def _update_existing(self, lead, row, observed_at: str, today: date) -> None:
+        (key, group_name, ws, we, src, first_seen, last_seen, cur_json,
+         lifecycle, lifecycle_reason, last_activity, origin) = row
+        try:
+            old_cur = json.loads(cur_json) if cur_json else {}
+        except (json.JSONDecodeError, TypeError):
+            old_cur = {}
+        old_city = old_cur.get("city_maturity", {}) or {}
+
+        # 1) Per-city observations + compare-and-write maturity (merge-update);
+        #    returns the merged maturity that persists this round.
+        merged_city = self._merge_cities(lead, old_city, observed_at)
+
+        # 3) window change detection (activity window update from the source).
+        window_changed = (lead.window_start != old_cur.get("window_start")
+                          or lead.window_end != old_cur.get("window_end"))
+        if window_changed:
+            self._log_change(lead.key, observed_at, CHANGE_WINDOW_CHANGE,
+                             "window",
+                             {"window_start": old_cur.get("window_start"),
+                              "window_end": old_cur.get("window_end")},
+                             {"window_start": lead.window_start,
+                              "window_end": lead.window_end})
+            last_activity = _derive_last_activity(lead)
+
+        # 4) lifecycle: never auto ACTIVE->INACTIVE, never auto CLOSED.
+        new_lifecycle, new_reason = lifecycle, lifecycle_reason
+        if lifecycle is None:
+            # 待分类 project: only classify on positive evidence (keeps NULL
+            # until a real activity anchor is observed).
+            if _source_activity_recent(lead, today):
+                new_lifecycle = LIFECYCLE_ACTIVE
+                new_reason = "classified on recent actual activity (incremental)"
+                last_activity = _derive_last_activity(lead)
+                origin = origin or ORIGIN_MIGRATED
+                self._write_classification_trace(
+                    lead.key, observed_at, LIFECYCLE_ACTIVE, new_reason,
+                    origin or ORIGIN_MIGRATED, "window",
+                    lead.window_end or lead.window_start)
+        # CLOSED/REOPENED only via explicit close()/reopen() — nothing here can
+        # change a set lifecycle to ACTIVE/INACTIVE/CLOSED automatically.
+
+        payload = json.dumps({
+            "group": lead.group,
+            "window_start": lead.window_start,
+            "window_end": lead.window_end,
+            "source_url": lead.source_url,
+            "city_maturity": merged_city,
+        }, ensure_ascii=False)
+        self._conn.execute(
+            "UPDATE project_leads SET window_start=?, window_end=?, source_url=?, "
+            "last_seen=?, current=?, lifecycle=?, lifecycle_reason=?, "
+            "last_activity=?, lifecycle_origin=? WHERE key=?",
+            (lead.window_start, lead.window_end, lead.source_url,
+             observed_at, payload, new_lifecycle, new_reason,
+             last_activity, origin, lead.key))
+        self._conn.commit()
+
+    def _merge_cities(self, lead, old_city, observed_at) -> Dict[str, str]:
+        """Merge-update city maturity per v3 1.4: per-city compare-and-write with
+        a monotonic stage (ANNOUNCED < STOP_CONFIRMED). This round's evidence may
+        RAISE a city (to STOP_CONFIRMED) or keep it, but a single round with only
+        announcement evidence must NOT lower an already-confirmed city — maturity
+        only decreases via explicit REGRESS (which P1 never auto-fires on absence).
+        A city absent this round keeps its old value (never dropped).
+        Returns the merged maturity dict.
+        """
+        lead_city = dict(lead.city_maturity)  # this round's evidence (may be subset)
+        # Record per-city observation for this round (observation != maturity).
+        for city in sorted(set(_DEFAULT_CITIES)):
+            if city in lead_city:
+                kind = (OBSERVED_CONFIRMED
+                        if lead_city[city] == STAGE_STOP_CONFIRMED
+                        else OBSERVED_ANNOUNCED)
+            else:
+                kind = NOT_OBSERVED
+            self._log_observation(lead.key, observed_at, city, kind,
+                                  {"maturity": lead_city.get(city)})
+
+        merged = dict(old_city)
+        all_cities = set(old_city) | set(lead_city)
+        for city in sorted(all_cities):
+            new_stage = lead_city.get(city)
+            old_stage = old_city.get(city)
+            if new_stage is None:
+                continue  # absent this round -> keep old maturity, no change
+            # Monotonic: only a promotion (to STOP_CONFIRMED) or a raise writes.
+            if new_stage == old_stage:
+                continue
+            ranked = {STAGE_UNKNOWN: 0, STAGE_ANNOUNCED: 1, STAGE_STOP_CONFIRMED: 2}
+            if ranked.get(new_stage, 0) <= ranked.get(old_stage or STAGE_UNKNOWN, 0):
+                merged[city] = old_stage or new_stage  # no downgrade on weak evidence
+                continue
+            merged[city] = new_stage
+            change_kind = (CHANGE_CITY_CONFIRMED
+                           if new_stage == STAGE_STOP_CONFIRMED
+                           else CHANGE_CITY_ANNOUNCED)
+            self._log_change(lead.key, observed_at, change_kind,
+                             f"city_maturity.{city}", old_stage, new_stage,
+                             detail={"evidence": "confirmed_stop" if new_stage
+                                     == STAGE_STOP_CONFIRMED else "announced"})
+        return merged
+
+    # -- explicit lifecycle operations ---------------------------------------
+
+    def close(self) -> None:
+        """Close the underlying SQLite connection (DB handle)."""
+        self._conn.close()
+
+    def mark_closed(self, key: str, observed_at: str, reason: str) -> None:
+        """Explicitly mark a project CLOSED: requires an explicit reason, and is
+        NEVER automatic. Records the transition on the history."""
+        if not reason or not reason.strip():
+            raise ValueError("CLOSED requires an explicit lifecycle_reason")
+        row = self._load_current_row(key)
+        if row is None:
+            raise KeyError(f"unknown project: {key}")
+        prev = row[8]
+        if prev == LIFECYCLE_CLOSED:
+            return  # already closed; idempotent
+        if prev is None:
+            self._write_classification_trace(key, observed_at, LIFECYCLE_CLOSED,
+                                             reason, row[11] or ORIGIN_MIGRATED,
+                                             "explicit", None)
+        else:
+            self._log_change(key, observed_at, CHANGE_CLOSED, "lifecycle",
+                             prev, LIFECYCLE_CLOSED,
+                             detail={"reason": reason, "origin": row[11]})
+        self._conn.execute(
+            "UPDATE project_leads SET lifecycle=?, lifecycle_reason=?, "
+            "lifecycle_origin=COALESCE(lifecycle_origin,?) WHERE key=?",
+            (LIFECYCLE_CLOSED, reason, ORIGIN_MIGRATED, key))
+        self._conn.commit()
+
+    def reopen(self, key: str, observed_at: str, reason: str) -> None:
+        """Explicitly reopen a CLOSED project to ACTIVE (REOPENED): requires an
+        explicit reactivation reason. Records the transition on history."""
+        if not reason or not reason.strip():
+            raise ValueError("REOPENED requires an explicit reason")
+        row = self._load_current_row(key)
+        if row is None:
+            raise KeyError(f"unknown project: {key}")
+        prev = row[8]
+        if prev != LIFECYCLE_CLOSED:
+            raise ValueError(f"only a CLOSED project can be reopened (was {prev})")
+        last_activity = _derive_last_activity(
+            ProjectLead(key=key, group=row[1], window_start=row[2],
+                        window_end=row[3], source_url=row[4] or ""))
+        self._log_change(key, observed_at, CHANGE_REOPENED, "lifecycle",
+                         prev, LIFECYCLE_ACTIVE,
+                         detail={"reason": reason, "origin": ORIGIN_REOPENED})
+        self._conn.execute(
+            "UPDATE project_leads SET lifecycle=?, lifecycle_reason=?, "
+            "last_activity=?, lifecycle_origin=? WHERE key=?",
+            (LIFECYCLE_ACTIVE, reason, last_activity, ORIGIN_REOPENED, key))
+        self._conn.commit()
+
+    # -- reads ---------------------------------------------------------------
 
     def list_projects(self, limit: int = 100) -> List[ProjectLead]:
         rows = self._conn.execute(
             "SELECT key,group_name,window_start,window_end,source_url,"
-            "first_seen,last_seen,current FROM project_leads "
+            "first_seen,last_seen,current,lifecycle,lifecycle_reason,"
+            "last_activity,lifecycle_origin FROM project_leads "
             "ORDER BY key LIMIT ?",
             (limit,)).fetchall()
         out: List[ProjectLead] = []
@@ -481,10 +980,47 @@ class ProjectTrackerStore:
                 source_url=cur.get("source_url", r[4]),
                 city_maturity=cur.get("city_maturity", {}),
                 first_seen=r[5], last_seen=r[6],
+                lifecycle=r[8], lifecycle_reason=r[9],
+                last_activity=r[10], lifecycle_origin=r[11],
             ))
         return out
+
+    def changes(self, key: str, limit: int = 100) -> List[dict]:
+        rows = self._conn.execute(
+            "SELECT seq,key,observed_at,change_kind,field,before,after,detail "
+            "FROM project_changes WHERE key=? ORDER BY seq LIMIT ?",
+            (key, limit)).fetchall()
+        return [{
+            "seq": r[0], "key": r[1], "observed_at": r[2], "change_kind": r[3],
+            "field": r[4], "before": r[5], "after": r[6], "detail": r[7],
+        } for r in rows]
+
+    def observations(self, key: str, limit: int = 100) -> List[dict]:
+        rows = self._conn.execute(
+            "SELECT obs_id,key,observed_at,city,obs_kind,detail "
+            "FROM project_observations WHERE key=? ORDER BY obs_id LIMIT ?",
+            (key, limit)).fetchall()
+        return [{
+            "obs_id": r[0], "key": r[1], "observed_at": r[2], "city": r[3],
+            "obs_kind": r[4], "detail": r[5],
+        } for r in rows]
 
     def count(self) -> int:
         row = self._conn.execute("SELECT COUNT(*) FROM project_leads").fetchone()
         return int(row[0]) if row else 0
+
+
+def _classify_legacy(lead: ProjectLead, today: date) -> Tuple[Optional[str], str]:
+    """Classify a legacy (MIGRATED) project's lifecycle per v3 1.7 ACTIVE-rule.
+
+    Only a verifiable real activity window still covering today yields ACTIVE.
+    A merely past window (cannot prove it is 'recent' without an Owner-decided
+    threshold) stays None (待分类). A project that is announced-only with no
+    window also stays None. We do NOT auto-assign INACTIVE here: without a
+    threshold, "no recent activity" cannot be ruled in or out for legacy rows,
+    so the honest result is 待分类 (NULL), never a fabricated ACTIVE.
+    """
+    if _window_cover_today(lead, today):
+        return LIFECYCLE_ACTIVE, "legacy window covers today (recent actual activity)"
+    return None, "legacy: actual-activity time not verifiably recent (待分类)"
 
