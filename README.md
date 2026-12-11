@@ -10,7 +10,7 @@ Rather than attempting exhaustive scraping of every performance nationwide, Chor
 
 1. **Discover first, enrich later** — Capture valid leads and observations early without fabricating missing fields.
 2. **Confirm concrete sessions before recommendation** — Only verified, concrete event sessions enter the recommendation pipeline.
-3. **Project Leads are not Events** — A Project Lead tracks a tour, festival, or program clue; it is not a concrete `Event` and cannot be recommended directly.
+3. **Project Leads are not Events** — A Project Lead represents a specific concert project, tour, or festival edition. It is distinct from a concrete `Event` session and cannot be recommended directly.
 4. **Evidence-backed sessions only** — Concrete sessions must be backed by real source evidence before entering the event recommendation flow.
 5. **National scope (Mainland China + Hong Kong)** — Discovery covers both Mainland China and Hong Kong.
 6. **National + regional synergy** — National-level promoter/tour sources work alongside city- and venue-level official sources.
@@ -32,6 +32,7 @@ Chordins is organized as a **5-layer logical architecture** within a modular mon
 ### Key Architectural Boundaries
 
 - **Many-to-Many**: Project Leads and `Event` records have a many-to-many relationship.
+- **Lifecycle Transitions**: Lack of new observations alone does not mean a project is inactive or closed; `INACTIVE` and `CLOSED` require their respective evidence and transition rules.
 - **Candidates Stay Candidates**: Uncertain project-to-session links remain in candidate layers and are never promoted to confirmed associations automatically.
 - **Conservative Cross-Source Relations**: Low-confidence cross-source relations never directly create an `Event`, generate a recommendation, or trigger an authoritative merge.
 - **Recommendation Gate**: `is_recommendable = VERIFIED + CLASSICAL` remains the core recommendation gate and is not modified by auxiliary layers.
@@ -45,9 +46,10 @@ Coverage is tracked strictly by delivery status (sources or cities present in co
 
 | Status | Scope | Notes & References |
 |---|---|---|
-| **Formally Delivered** | **Beijing, Shanghai, Shenzhen, Guangzhou, Tianjin** (+ HK `hkphil`, `hkaf`, `lcsd` in M4 baseline) | See [FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md](docs/delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md), [R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md](docs/delivery/cities/tianjin/R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md), and [CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md](docs/delivery/national/CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md). |
+| **Formally Delivered (Mainland Cities)** | **Beijing, Shanghai, Shenzhen, Guangzhou, Tianjin** | See [FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md](docs/delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md) and [R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md](docs/delivery/cities/tianjin/R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md). |
+| **Formally Published (Hong Kong)** | **HKAF R4 (`hkaf`), LCSD (`lcsd`)** | See [R4_HKAF_FORMAL_PUBLISH_REPORT.md](docs/delivery/cities/hongkong/R4_HKAF_FORMAL_PUBLISH_REPORT.md) and [HK_LCSD_FORMAL_PUBLISH_REPORT.md](docs/delivery/cities/hongkong/HK_LCSD_FORMAL_PUBLISH_REPORT.md). |
+| **Candidate Implemented, Pending Formal Publish Authorization** | **Hong Kong HK Phil candidate M4 (`hkphil`)** | See [R2_HONGKONG_HKPHIL_IMPLEMENTATION_REPORT.md](docs/delivery/cities/hongkong/R2_HONGKONG_HKPHIL_IMPLEMENTATION_REPORT.md). |
 | **Implemented, Pending Owner Acceptance** | **P1 Project Lead Lifecycle** | Isolated sidecar SQLite lifecycle tracking; currently under final targeted verification. |
-| **Candidate Implemented, Pending Formal Publish Authorization** | **Hong Kong HK Phil candidate M4** | See [R2_HONGKONG_HKPHIL_IMPLEMENTATION_REPORT.md](docs/delivery/cities/hongkong/R2_HONGKONG_HKPHIL_IMPLEMENTATION_REPORT.md). |
 | **Ongoing Development** | **Nanjing, Wuhan**, national project discovery | Regional source prechecks/expansion and national promoter lead discovery. |
 | **Observation / Deferred** | Other unconfirmed regional or deferred sources (e.g., Macau, `hksl`, `hkco`) | No confirmed formal sessions in production delivery; not marked as launched. |
 
