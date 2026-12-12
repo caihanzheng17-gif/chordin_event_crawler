@@ -60,6 +60,7 @@
 - [`verification/OWNERSHIP_CLAIM_OWNER_REVIEW_20261212.md`](verification/OWNERSHIP_CLAIM_OWNER_REVIEW_20261212.md) —— **Owner Review 补充核验**：确认 news_1436 → 星海 09-24 归属 Claim 的 venue 为跨句推导（非来源同句直接关联）→ 撤回该 Claim、P6-C 不维持 CONFIRMED、保留候选；新增 `venue_direct` 门 + 1b/10 测试；1982 passed；未推送。
 - [`verification/M7_GERSTEIN_PER_CITY_RECONCILIATION_20261212.md`](verification/M7_GERSTEIN_PER_CITY_RECONCILIATION_20261212.md) —— **M7 Gerstein 巡演逐城核验（天津/上海/西安，复用现有 Adapter）**：news_1436 直接点名 5 城；天津 tjyy8/上海音乐厅/LeYou 存档均无 Gerstein concrete event、西安无来源存档 → **无城获得 Formal Link（created=0/formal=0）**，维持 Discovery/candidate；不把"存档无结果"当"历史无演出"；32 项针对性测试通过；推送到 30b0d23 已完成，本报告未推送。
 - [`verification/M7_NEXT_BATCH_OWNERSHIP_RECOMMENDATION_20261212.md`](verification/M7_NEXT_BATCH_OWNERSHIP_RECOMMENDATION_20261212.md) —— **M7 下一批 Project–Event 真实归属与推荐增量验证（只读）**：12 Cellists(news_1432)/Budapest(news_1424) 同句直接 venue+date 达标（venue_direct=True 且 7 站全部诚实拒绝=无匹配真实 Event，过去窗口）；当前窗口 LiSiecki/Vogler/Eifman 来源无同句 venue+date 且真实 Event 已在 M4 链内 → **无本批获得 Formal Link、无新增可推荐 Event**；现有能力足够，不改代码；60cafff 已推送，本报告未推送。
+- [`verification/M7_EVENT_SUPPLY_INCREASE_20261212.md`](verification/M7_EVENT_SUPPLY_INCREASE_20261212.md) —— **M7 真实 Event 供给增量验证（Anticket 1125 fallback 受控真实运行）**：真实 Discovery 确证 Eifman Ballet @上海大歌剧院 2026-12-09（未覆盖新发现，纠正 fixture-only 盲区）；但其 ticket 接口返回**空日期（非 1125）** → 当前链静默丢弃、fallback 不触发 → **新增 concrete Event=0 / recommendable=0**（且日期已过去、music_scope=None 非 CLASSICAL）；Lisiecki/Vogler 不在上海后端 Discovery 且已在链；**不改代码**（fallback 扩空日期有防伪造风险，待 Owner 决策）；本报告未推送。
 
 ---
 
