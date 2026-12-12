@@ -196,6 +196,17 @@ CREATE TABLE IF NOT EXISTS routed_events (
     note           TEXT,
     PRIMARY KEY (discovery_key, event_ref)
 );
+
+-- P6-B：字段事实 -> P2 Claim -> P3 Assessment 的协调记账表（仅编排簿记，
+-- 非重复事实层）。用于 B2 部分失败恢复：P2 成功、P3 失败后重跑只补评估。
+CREATE TABLE IF NOT EXISTS claimed_facts (
+    discovery_key  TEXT NOT NULL,           -- 本发现稳定键 json
+    predicate      TEXT NOT NULL,           -- discovery 层谓词
+    subject_uri    TEXT NOT NULL,           -- disco:<source>:<identity>#<city>
+    claim_id       TEXT NOT NULL,           -- P2 确定性 claim_id
+    assess_id      TEXT,                    -- NULL = P2成功/P3未完成，可补评估
+    PRIMARY KEY (discovery_key, predicate, subject_uri)
+);
 """
 
 
@@ -393,6 +404,50 @@ class DiscoveryIntegrationStore:
         return int(self._conn.execute(
             "SELECT COUNT(*) FROM routed_events").fetchone()[0])
 
+    # -- P6-B：字段事实 Claim/Assessment 协调记账（仅编排簿记，非事实层） -------
+
+    def fact_state(self, discovery_key: str, predicate: str,
+                   subject_uri: str) -> Optional[dict]:
+        """返回该 (discovery_key, predicate, subject) 的事实记账；无则 None。
+
+        ``assess_id`` 为空表示 P2 Claim 已成功、P3 Assessment 未完成（可补）。
+        """
+        row = self._conn.execute(
+            "SELECT claim_id,assess_id FROM claimed_facts "
+            "WHERE discovery_key=? AND predicate=? AND subject_uri=?",
+            (discovery_key, predicate, subject_uri)).fetchone()
+        if not row:
+            return None
+        return {"claim_id": row[0], "assess_id": row[1]}
+
+    def record_claimed(self, discovery_key: str, predicate: str,
+                       subject_uri: str, claim_id: str) -> None:
+        self._conn.execute(
+            "INSERT INTO claimed_facts(discovery_key,predicate,subject_uri,"
+            "claim_id,assess_id) VALUES(?,?,?,?,NULL) "
+            "ON CONFLICT(discovery_key,predicate,subject_uri) DO UPDATE SET "
+            "claim_id=excluded.claim_id",
+            (discovery_key, predicate, subject_uri, claim_id))
+        self._conn.commit()
+
+    def mark_assessed(self, discovery_key: str, predicate: str,
+                      subject_uri: str, assess_id: str) -> None:
+        self._conn.execute(
+            "UPDATE claimed_facts SET assess_id=? "
+            "WHERE discovery_key=? AND predicate=? AND subject_uri=?",
+            (assess_id, discovery_key, predicate, subject_uri))
+        self._conn.commit()
+
+    def count_claimed_facts(self) -> int:
+        return int(self._conn.execute(
+            "SELECT COUNT(*) FROM claimed_facts").fetchone()[0])
+
+    def count_pending_assessments(self) -> int:
+        """P2 已成功但 P3 未完成的记账行数（B2 部分失败恢复的待办量）。"""
+        return int(self._conn.execute(
+            "SELECT COUNT(*) FROM claimed_facts WHERE assess_id IS NULL "
+            "OR assess_id=''").fetchone()[0])
+
 
 # ---------------------------------------------------------------------------
 # 分发 handler（注入式；协调器只做流程协调，具体副作用由 handler 负责）
@@ -509,9 +564,13 @@ class DiscoveryIntegrator:
     """
 
     def __init__(self, store: DiscoveryIntegrationStore,
-                 handlers: Optional[Dict[str, Callable]] = None):
+                 handlers: Optional[Dict[str, Callable]] = None,
+                 fact_processor: Optional[Callable] = None):
         self.store = store
         self.handlers = handlers or {}
+        # P6-B：可选字段事实处理器（DiscoveryInput, observed_at) -> dict）。
+        # 与业务分发并列的另一协调步骤；缺省为 None（B1/B2 不启用）。
+        self.fact_processor = fact_processor
         self.enabled = True
 
     def disable(self) -> None:
@@ -548,6 +607,11 @@ class DiscoveryIntegrator:
             summary["by_class"][biz] = summary["by_class"].get(biz, 0) + 1
             try:
                 routed = self._dispatch(inp, biz, now)
+                # P6-B：业务分发成功后执行字段事实 -> P2 Claim -> P3 Assessment。
+                # 失败抛异常 -> 标记 RETRYABLE；重跑时 claimed_facts 记账保证
+                # P2 已成功、P3 失败只补评估（B2 部分失败恢复）。
+                if self.fact_processor is not None:
+                    self.fact_processor(inp, now)
                 self.store.succeed(pk, routed=routed, dispatched_at=now)
                 summary["by_status"][ST_SUCCEEDED] = \
                     summary["by_status"].get(ST_SUCCEEDED, 0) + 1
@@ -613,6 +677,9 @@ class DiscoveryIntegrator:
             pk = self.store.begin(inp, run_id)  # attempts+1, -> PROCESSING
             try:
                 routed = self._dispatch(inp, row["business_class"], now)
+                # P6-B：重试同样补字段事实 -> Claim -> Assessment（幂等）。
+                if self.fact_processor is not None:
+                    self.fact_processor(inp, now)
                 self.store.succeed(pk, routed=routed, dispatched_at=now)
                 out["succeeded"] += 1
             except Exception as exc:

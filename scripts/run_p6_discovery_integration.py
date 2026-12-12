@@ -36,6 +36,7 @@ from chordins_core.sources import wu_promotion as _WuPromo  # noqa: E402
 from chordins_core.sources import hkphil as _HK  # noqa: E402
 from chordins_core.sources import tjyy8 as _TJ  # noqa: E402
 from chordins_core.pipeline import discovery_integration as D  # noqa: E402
+from chordins_core.pipeline import discovery_fact_claim as FC  # noqa: E402
 
 
 # ---------------------------------------------------------------------------
@@ -183,6 +184,10 @@ def _args(argv=None):
                    help="编排层自有 SQLite 路径（默认临时目录）")
     p.add_argument("--project-db", required=True,
                    help="P1 project_leads SQLite 路径（PROJECT_LEAD 分发写入）")
+    p.add_argument("--evidence-db", default=None,
+                   help="P2/P3 共用 evidence_claims.db 路径（P6-B 字段事实->Claim->Assessment）")
+    p.add_argument("--no-facts", action="store_true",
+                   help="禁用 P6-B 字段事实提取（不写 P2/P3）")
     p.add_argument("--run-id", default=None)
     p.add_argument("--window-id", default=None)
     p.add_argument("--fixtures-dir", default=None)
@@ -224,7 +229,24 @@ def main(argv=None) -> int:
         D.CLASS_PROJECT_LEAD: proj_disp.dispatch,
         D.CLASS_CONCRETE_EVENT: concrete.route,
     }
-    integrator = D.DiscoveryIntegrator(store, handlers)
+    # P6-B：可选字段事实处理器（写入 P2/P3，幂等；--no-facts 禁用）。
+    fact_proc = None
+    fact_stats = None
+    if not args.no_facts:
+        if args.evidence_db is None:
+            args.evidence_db = os.path.join(
+                tempfile.mkdtemp(prefix="p6b_"), "evidence_claims.db")
+        _fp = FC.DiscoveryFactClaimAssessor(args.evidence_db, store)
+        fact_stats = {"claims": 0, "created_claims": 0, "assessed": 0,
+                      "skipped_assessed": 0, "facts": 0}
+        def _fact_runner(inp, observed_at):          # noqa: E306
+            r = _fp.process(inp, observed_at)
+            for _k in ("claims", "created_claims", "assessed", "skipped_assessed",
+                       "facts"):
+                fact_stats[_k] += r.get(_k, 0)
+            return r
+        fact_proc = _fact_runner
+    integrator = D.DiscoveryIntegrator(store, handlers, fact_processor=fact_proc)
     try:
         summary = integrator.submit(inputs, run_id, window_id)
         print("\n-- 分类汇总 (by_class) --")
@@ -235,6 +257,15 @@ def main(argv=None) -> int:
             print(f"  {k}: {v}")
         print(f"  discovery_results rows : {store.count_results()}")
         print(f"  routed_events (握手)   : {store.count_routed()}")
+        if fact_proc is not None:
+            print("-- P6-B 字段事实 -> Claim -> Assessment --")
+            print(f"  提取字段事实         : {fact_stats['facts']}")
+            print(f"  Claim 总条数(幂等后) : {fact_stats['claims']} "
+                  f"(本次新增 {fact_stats['created_claims']})")
+            print(f"  Assessment 新增评估  : {fact_stats['assessed']} "
+                  f"(重复跳过 {fact_stats['skipped_assessed']})")
+            print(f"  claimed_facts 记账行 : {store.count_claimed_facts()}")
+            print(f"  待补评估(P2成功/P3未完成): {store.count_pending_assessments()}")
 
         retryable = [r for r in store.list_process(run_id, status=D.ST_RETRYABLE)]
         pending = [r for r in store.list_process(run_id, status=D.ST_NOT_PROCESSED)]
@@ -258,6 +289,8 @@ def main(argv=None) -> int:
               "run_*.py 不变地消费同一来源。本层不写 Event。")
     finally:
         proj_disp.close()
+        if fact_proc is not None:
+            _fp.close()
         store.close()
     return 0
 

@@ -53,6 +53,7 @@
 - [`verification/P5_DISCOVERY_UNIFICATION_IMPLEMENTATION_REPORT_20261211.md`](verification/P5_DISCOVERY_UNIFICATION_IMPLEMENTATION_REPORT_20261211.md) —— P5 Discovery 统一（Source Capability Registry / Discovery Result 归一化 / Coverage Status 派生；真实样本单一观察窗口验证 + Coverage 观察窗口语义修正）。
 - [`verification/P6A_DISCOVERY_INTEGRATION_IMPLEMENTATION_REPORT_20261212.md`](verification/P6A_DISCOVERY_INTEGRATION_IMPLEMENTATION_REPORT_20261212.md) —— **P6-A 发现结果接入与编排**（Discovery Integration Orchestrator：发现结果持久化进 P5 + 业务分流 PROJECT_LEAD→P1 / CONCRETE_EVENT→现有 Event Pipeline / GENERAL & NEEDS 仅记录；幂等 + 失败重试 + 状态追溯；真实样本验收 1952 测试通过）。
 - [`verification/P6A_OWNER_REVIEW_A1A2_ACCEPTANCE_20261212.md`](verification/P6A_OWNER_REVIEW_A1A2_ACCEPTANCE_20261212.md) —— **P6-A Owner Review 补充验收（A1 真实来源运行 + A2 CONCRETE_EVENT 接口交接）**：真实 Wu Promotion 网络发现 20 项目进 P1（幂等）+ hkphil 真实 83 场 CONCRETE_EVENT 路由、接口身份 1:1 对应与输入兼容验证。
+- [`verification/P6B_DISCOVERY_FACT_CLAIM_ASSESSMENT_20261212.md`](verification/P6B_DISCOVERY_FACT_CLAIM_ASSESSMENT_20261212.md) —— **P6-B 发现字段事实 -> P2 Claim -> P3 Assessment**：B1 字段事实提取与 Claim 自动生成 / B2 Assessment 自动生成 / B3 端到端；真实样本 197 输入 → 971 字段事实 → 946 Claim + 951 Assessment，重复运行幂等 + P2 成功 P3 失败恢复；1963 测试通过；未推送。
 
 ---
 
