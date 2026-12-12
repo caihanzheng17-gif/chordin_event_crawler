@@ -13,12 +13,18 @@ Evidence Claim，供 P6-C 校验并建立正式 Project–Event Link。
     生成 Claim。
 
 本模块只做两件事——
-  * **提取**：从巡演新闻（如 Wu news_1436 的 "杭州…将于 18 号天津、24 号广州…"
-    直接叙事）把每个"直接点名的巡演站"（city + 日期，可含实名场馆）转为一条
-    ``OwnershipStatement``（带原文精确片段 / canonical_url / project_key）。
-  * **落 Claim（严格）**：只有当该站能**精确解析**到某个真实 Event ID（venue 实名 +
-    日期完全一致 + 艺术家/标题对齐）时，才写 P2 归属 Claim；否则保留 Statement、
-    不生成 Claim、不猜 event_id。
+  * **提取**：从巡演新闻（如 Wu news_1436 的 "24 号广州…" 直接叙事）把每个"直接点名
+    的巡演站"（city + 日期，可含实名场馆）转为一条 ``OwnershipStatement``（带原文
+    精确片段 / canonical_url / project_key）。
+  * **落 Claim（严格）**：只有当该站能**精确解析**到某个真实 Event ID（**来源同句直接
+    关联的** venue 实名 + 日期完全一致 + 艺术家/标题对齐）时，才写 P2 归属 Claim；
+    否则保留 Statement、不生成 Claim、不猜 event_id。
+
+重要解析边界（Owner Review 口径）：venue 必须由来源**同句直接关联**该站。若 venue 是
+适配层**跨越不同语句推导/补全**的（例如把票链锚文本 星海音乐厅 经硬编码 venue->city
+映射回填到叙事句的 广州 站 —— 来源并不把 星海音乐厅 与 "广州 24th" 同句相关），该站
+**不得**据此落归属 Claim（既定语义：不以多字段组合推导作为归属依据）。调用方须把这种
+推导 venue 标注为 ``venue_direct=False``（或 venue=None）。
 
 边界：不新增数据库；不改 Frozen Core / Event / M4；不自动升级候选；不自动跨来源
 合并 Event；不把普通事实 DERIVED 重新分类为归属证据。撤回/纠错遵循 P2 既有规则。
@@ -47,10 +53,15 @@ class OwnershipStatement:
     project_key: str             # object_json 目标（P1 Project Lead key）
     city: str
     date_iso: str                # 该站锚定日期（YYYY-MM-DD）
-    venue: Optional[str]         # 原文实名的场馆（可为 None）
+    venue: Optional[str]         # 原文实名、且与该站同句直接关联的场馆（可为 None）
     excerpt: str                 # 精确原文片段（可精确定位）
     event_id: Optional[str] = None   # 解析到的 Event 身份；未解析前为 None
     version: str = "1"
+    venue_direct: bool = True    # venue 是否在来源**同句直接关联**该站（默认直接）；
+                                 # False 表示 venue 由调用方/适配层"跨越不同语句推导/补全"，
+                                 # 例如把票链里的 星海音乐厅 锚文本经硬编码 venue->city 映射
+                                 # 回填到叙事句的 广州 站 —— 这种 venue 不得用于落归属 Claim
+                                 # （既定语义：不得以"多字段组合推导"作为归属依据）。
 
     def as_claim_kwargs(self) -> dict:
         """转成 P2 add_claim 参数（除 event_id 必须已解析）。"""
@@ -88,9 +99,11 @@ def statements_from_tour_stops(*, source: str, discovery_id: str,
                                stops: List[dict], excerpt: str) -> List[OwnershipStatement]:
     """把来源已经"直接解析出的巡演站"（city+date+venue）转为归属声明语句。
 
-    ``stops``: 每个含 {city, date_iso, venue} 的明确巡演站（由来源适配层
-    ``extract_stop_events`` 等直接叙事产出，例如 news_1436 的 "18 号天津 /
-    24 号广州"）。这些都是**原文直接点名**的巡演站，不是普通字段组合推断。
+    ``stops``: 每个含 {city, date_iso, venue, venue_direct} 的明确巡演站。
+    ``city``/``date_iso`` 来自**原文直接点名**（如 news_1436 "24 号广州"）。
+    ``venue`` **必须**是该站来源**同句直接关联**的实名场馆；若 venue 是由适配层
+    **跨越不同语句**推导/补全（把票链锚文本经硬编码 venue->city 映射回填到站），
+    必须传 ``venue_direct=False``（或 venue=None），否则不得用于落归属 Claim。
     ``excerpt``: 直接陈述原文（精确定位片段）。
 
     对每个站生成一条 ``OwnershipStatement``（``event_id`` 为 None，待解析）。
@@ -106,12 +119,15 @@ def statements_from_tour_stops(*, source: str, discovery_id: str,
         if key in seen:
             continue
         seen.add(key)
+        v = (st.get("venue") or "").strip() or None
+        vd = bool(st.get("venue_direct", True))
+        if v is None:
+            vd = False
         out.append(OwnershipStatement(
             source=source, discovery_id=discovery_id,
             canonical_url=canonical_url, project_key=project_key,
-            city=city, date_iso=date_iso,
-            venue=(st.get("venue") or "").strip() or None,
-            excerpt=excerpt, event_id=None))
+            city=city, date_iso=date_iso, venue=v, excerpt=excerpt,
+            event_id=None, venue_direct=vd))
     return out
 
 
@@ -127,7 +143,15 @@ def resolve_event_id(statement: OwnershipStatement, venue_events: List[dict],
     精确解析 -> None。
     ``venue_events``: 真实官方 concrete event 列表，每项含 {event_id, venue,
     date_iso, artists:[...], title}。
+
+    归属证据标准（严格）：venue 必须是来源**同句直接关联**该站的实名场馆。
+    若 ``statement.venue_direct=False``（venue 由适配层跨越不同语句推导/补全）——
+    即使该站 city/date 直接点名、且恰好存在同名 venue event —— 也**拒绝**，不
+    用推导的 venue 去钉 event_id（既定语义：不以多字段组合推导作为归属依据）。
     """
+    if statement.venue and not statement.venue_direct:
+        # venue 是推导/补全的（非来源同句直接关联该站）-> 不得用于落 Claim。
+        return None
     if not statement.event_id and not statement.venue:
         return None  # 无实名场馆 -> 无法精确定位，拒绝
     for ev in venue_events:

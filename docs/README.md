@@ -56,7 +56,8 @@
 - [`verification/P6B_DISCOVERY_FACT_CLAIM_ASSESSMENT_20261212.md`](verification/P6B_DISCOVERY_FACT_CLAIM_ASSESSMENT_20261212.md) —— **P6-B 发现字段事实 -> P2 Claim -> P3 Assessment**：B1 字段事实提取与 Claim 自动生成 / B2 Assessment 自动生成 / B3 端到端；真实样本 197 输入 → 971 字段事实 → 946 Claim + 951 Assessment，重复运行幂等 + P2 成功 P3 失败恢复；1963 测试通过；未推送。
 - [`verification/P6C_PROJECT_EVENT_LINK_20261212.md`](verification/P6C_PROJECT_EVENT_LINK_20261212.md) —— **P6-C Project–Event 证据驱动关联**：C1 候选识别（真实 P1 × 真实 Event，候选=2 正式=0）/ C2 Ownership Claim 校验 + 正式 Link（真实归属证据→CONFIRMED，幂等）/ C3 接入 P4 编排；1971 测试通过；未推送。
 - [`verification/M7_WU_NATIONAL_PER_CITY_CONFIRMATION_20261212.md`](verification/M7_WU_NATIONAL_PER_CITY_CONFIRMATION_20261212.md) —— **M7 Wu 全国项目逐城场次确认与证据流转（只读真实样本）**：Gerstein/Khatia 巡演，广州/深圳 4 场真实官方场次确认（xinghai/szyyt）；P6-B 60 Claim+60 Assessment；P6-C 8 候选 0 正式（无归属 Claim，诚实）；当前指针无推荐增量，未改代码/指针。
-- [`verification/OWNERSHIP_CLAIM_PRODUCTION_IMPLEMENTATION_20261212.md`](verification/OWNERSHIP_CLAIM_PRODUCTION_IMPLEMENTATION_20261212.md) —— **project_ownership Evidence Claim 生产（来源适配层）**：为真实来源补充归属 Claim 主张生成能力；news_1436 × 星海 21920 真实验证 → 广州 09-24 归属 Claim + P6-C CONFIRMED 正式 Link；上海/深圳（venue-less / 日期漂移）诚实拒绝；9 验收场景测试 + 全量 1980 passed；未推送。
+- [`verification/OWNERSHIP_CLAIM_PRODUCTION_IMPLEMENTATION_20261212.md`](verification/OWNERSHIP_CLAIM_PRODUCTION_IMPLEMENTATION_20261212.md) —— **project_ownership Evidence Claim 生产（来源适配层）**：为真实来源补充归属 Claim 主张生成能力；**Owner Review 核验**：news_1436 直接支持"广州 09-24 是巡演站"但未同句直接关联 星海 venue（venue 为跨句推导）→ 广州**不落 Claim/不建正式 Link，保留候选**；机制在"来源同句直接关联 venue"下正确落 Claim；11 测试 + 全量 1982 passed；未推送。
+- [`verification/OWNERSHIP_CLAIM_OWNER_REVIEW_20261212.md`](verification/OWNERSHIP_CLAIM_OWNER_REVIEW_20261212.md) —— **Owner Review 补充核验**：确认 news_1436 → 星海 09-24 归属 Claim 的 venue 为跨句推导（非来源同句直接关联）→ 撤回该 Claim、P6-C 不维持 CONFIRMED、保留候选；新增 `venue_direct` 门 + 1b/10 测试；1982 passed；未推送。
 
 ---
 
