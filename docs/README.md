@@ -55,6 +55,7 @@
 - [`verification/P6A_OWNER_REVIEW_A1A2_ACCEPTANCE_20261212.md`](verification/P6A_OWNER_REVIEW_A1A2_ACCEPTANCE_20261212.md) —— **P6-A Owner Review 补充验收（A1 真实来源运行 + A2 CONCRETE_EVENT 接口交接）**：真实 Wu Promotion 网络发现 20 项目进 P1（幂等）+ hkphil 真实 83 场 CONCRETE_EVENT 路由、接口身份 1:1 对应与输入兼容验证。
 - [`verification/P6B_DISCOVERY_FACT_CLAIM_ASSESSMENT_20261212.md`](verification/P6B_DISCOVERY_FACT_CLAIM_ASSESSMENT_20261212.md) —— **P6-B 发现字段事实 -> P2 Claim -> P3 Assessment**：B1 字段事实提取与 Claim 自动生成 / B2 Assessment 自动生成 / B3 端到端；真实样本 197 输入 → 971 字段事实 → 946 Claim + 951 Assessment，重复运行幂等 + P2 成功 P3 失败恢复；1963 测试通过；未推送。
 - [`verification/P6C_PROJECT_EVENT_LINK_20261212.md`](verification/P6C_PROJECT_EVENT_LINK_20261212.md) —— **P6-C Project–Event 证据驱动关联**：C1 候选识别（真实 P1 × 真实 Event，候选=2 正式=0）/ C2 Ownership Claim 校验 + 正式 Link（真实归属证据→CONFIRMED，幂等）/ C3 接入 P4 编排；1971 测试通过；未推送。
+- [`verification/M7_WU_NATIONAL_PER_CITY_CONFIRMATION_20261212.md`](verification/M7_WU_NATIONAL_PER_CITY_CONFIRMATION_20261212.md) —— **M7 Wu 全国项目逐城场次确认与证据流转（只读真实样本）**：Gerstein/Khatia 巡演，广州/深圳 4 场真实官方场次确认（xinghai/szyyt）；P6-B 60 Claim+60 Assessment；P6-C 8 候选 0 正式（无归属 Claim，诚实）；当前指针无推荐增量，未改代码/指针。
 
 ---
 
