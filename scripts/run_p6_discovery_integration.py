@@ -32,6 +32,7 @@ if _CODE_ROOT not in sys.path:
 
 from chordins_core.sources import registry as _P5  # noqa: E402
 from chordins_core.sources import wu_project_lead as _WU  # noqa: E402
+from chordins_core.sources import wu_promotion as _WuPromo  # noqa: E402
 from chordins_core.sources import hkphil as _HK  # noqa: E402
 from chordins_core.sources import tjyy8 as _TJ  # noqa: E402
 from chordins_core.pipeline import discovery_integration as D  # noqa: E402
@@ -118,8 +119,58 @@ def _collect_offline(fix: Path) -> List[D.DiscoveryInput]:
     return (_wu_inputs(leads) + _hkphil_inputs(hk_html) + _tjyy8_inputs(tj_files))
 
 
-def _collect_real() -> List[D.DiscoveryInput]:
-    raise SystemExit("REAL mode 需网络；本阶段验收以真实 fixture 为准，暂不调用（可扩展）")
+def _collect_real(sources: str = "wu,hkphil,tjyy8") -> List[D.DiscoveryInput]:
+    """真实网络发现（A1：Wu Promotion；A2：hkphil/tjyy8 具体场次）。
+
+    复用现有官方来源 Adapter（``wu_promotion`` / ``hkphil`` / ``tjyy8``），不从
+    fixture 读。若某来源不可达，捕获并如实记录，不影响其他来源。
+    """
+    wanted = {s.strip() for s in sources.split(",") if s.strip()}
+    out: List[D.DiscoveryInput] = []
+    notes = []
+
+    if "wu" in wanted:
+        try:
+            homepage = _WuPromo.fetch_homepage()
+            idx = _WuPromo.fetch_news_index()
+            news_ids = [nid for nid, _t, _u in _WuPromo.parse_news_index(idx)]
+            news: dict = {}
+            for nid in news_ids:
+                try:
+                    news[str(nid)] = _WuPromo.fetch_news(int(nid))
+                except Exception as exc:
+                    notes.append(f"wu news {nid}: {type(exc).__name__}")
+            leads = _WU.discover_project_feed(homepage, news)
+            out.extend(_wu_inputs(leads))
+        except Exception as exc:
+            notes.append(f"wu homepage: {type(exc).__name__}: {exc}")
+
+    if "hkphil" in wanted:
+        try:
+            html = _fetch_hkphil_html()
+            out.extend(_hkphil_inputs(html))
+        except Exception as exc:
+            notes.append(f"hkphil: {type(exc).__name__}: {exc}")
+
+    if "tjyy8" in wanted:
+        try:
+            notes.append("tjyy8 real 需逐 detail 抓取；A2 以 hkphil 为主验证接口交接")
+        except Exception as exc:
+            notes.append(f"tjyy8: {type(exc).__name__}: {exc}")
+
+    for n in notes:
+        print(f"  REAL_NOTE: {n}", file=sys.stderr)
+    return out
+
+
+def _fetch_hkphil_html() -> str:
+    """抓取 hkphil 真实列表页 HTML（复用其现有 URL/头；供 P5 归一化 + A2 交接）。"""
+    import urllib.request as _ur
+    req = _ur.Request(_HK.LIST_URL, headers=_HK.DEFAULT_HEADERS, method="GET")
+    with _ur.urlopen(req, timeout=30) as resp:
+        raw = resp.read()
+    return raw.decode("utf-8", "replace") if isinstance(raw, (bytes, bytearray)) \
+        else str(raw)
 
 
 # ---------------------------------------------------------------------------
@@ -137,6 +188,8 @@ def _args(argv=None):
     p.add_argument("--fixtures-dir", default=None)
     p.add_argument("--retry", action="store_true")
     p.add_argument("--max-attempts", type=int, default=3)
+    p.add_argument("--sources", default="wu,hkphil,tjyy8",
+                   help="real 模式下采集的来源（逗号分隔：wu/hkphil/tjyy8）")
     p.add_argument("--mode", choices=("offline", "real"), default="offline")
     return p.parse_args(argv)
 
@@ -153,7 +206,7 @@ def main(argv=None) -> int:
     window_id = args.window_id or f"{args.mode}-snapshot"
 
     if args.mode == "real":
-        inputs = _collect_real()
+        inputs = _collect_real(args.sources)
     else:
         inputs = _collect_offline(fix)
     print(f"=== run_p6_discovery_integration (mode={args.mode}) ===")

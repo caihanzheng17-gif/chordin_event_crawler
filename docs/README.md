@@ -52,6 +52,7 @@
 - [`verification/P4_PROJECT_EVENT_LINK_IMPLEMENTATION_REPORT_20261211.md`](verification/P4_PROJECT_EVENT_LINK_IMPLEMENTATION_REPORT_20261211.md) —— P4 Project Lead ↔ Event Many-to-Many（候选/正式关联 + Claim 有效性校验）实施报告。
 - [`verification/P5_DISCOVERY_UNIFICATION_IMPLEMENTATION_REPORT_20261211.md`](verification/P5_DISCOVERY_UNIFICATION_IMPLEMENTATION_REPORT_20261211.md) —— P5 Discovery 统一（Source Capability Registry / Discovery Result 归一化 / Coverage Status 派生；真实样本单一观察窗口验证 + Coverage 观察窗口语义修正）。
 - [`verification/P6A_DISCOVERY_INTEGRATION_IMPLEMENTATION_REPORT_20261212.md`](verification/P6A_DISCOVERY_INTEGRATION_IMPLEMENTATION_REPORT_20261212.md) —— **P6-A 发现结果接入与编排**（Discovery Integration Orchestrator：发现结果持久化进 P5 + 业务分流 PROJECT_LEAD→P1 / CONCRETE_EVENT→现有 Event Pipeline / GENERAL & NEEDS 仅记录；幂等 + 失败重试 + 状态追溯；真实样本验收 1952 测试通过）。
+- [`verification/P6A_OWNER_REVIEW_A1A2_ACCEPTANCE_20261212.md`](verification/P6A_OWNER_REVIEW_A1A2_ACCEPTANCE_20261212.md) —— **P6-A Owner Review 补充验收（A1 真实来源运行 + A2 CONCRETE_EVENT 接口交接）**：真实 Wu Promotion 网络发现 20 项目进 P1（幂等）+ hkphil 真实 83 场 CONCRETE_EVENT 路由、接口身份 1:1 对应与输入兼容验证。
 
 ---
 
