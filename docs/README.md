@@ -59,6 +59,7 @@
 - [`verification/OWNERSHIP_CLAIM_PRODUCTION_IMPLEMENTATION_20261212.md`](verification/OWNERSHIP_CLAIM_PRODUCTION_IMPLEMENTATION_20261212.md) —— **project_ownership Evidence Claim 生产（来源适配层）**：为真实来源补充归属 Claim 主张生成能力；**Owner Review 核验**：news_1436 直接支持"广州 09-24 是巡演站"但未同句直接关联 星海 venue（venue 为跨句推导）→ 广州**不落 Claim/不建正式 Link，保留候选**；机制在"来源同句直接关联 venue"下正确落 Claim；11 测试 + 全量 1982 passed；未推送。
 - [`verification/OWNERSHIP_CLAIM_OWNER_REVIEW_20261212.md`](verification/OWNERSHIP_CLAIM_OWNER_REVIEW_20261212.md) —— **Owner Review 补充核验**：确认 news_1436 → 星海 09-24 归属 Claim 的 venue 为跨句推导（非来源同句直接关联）→ 撤回该 Claim、P6-C 不维持 CONFIRMED、保留候选；新增 `venue_direct` 门 + 1b/10 测试；1982 passed；未推送。
 - [`verification/M7_GERSTEIN_PER_CITY_RECONCILIATION_20261212.md`](verification/M7_GERSTEIN_PER_CITY_RECONCILIATION_20261212.md) —— **M7 Gerstein 巡演逐城核验（天津/上海/西安，复用现有 Adapter）**：news_1436 直接点名 5 城；天津 tjyy8/上海音乐厅/LeYou 存档均无 Gerstein concrete event、西安无来源存档 → **无城获得 Formal Link（created=0/formal=0）**，维持 Discovery/candidate；不把"存档无结果"当"历史无演出"；32 项针对性测试通过；推送到 30b0d23 已完成，本报告未推送。
+- [`verification/M7_NEXT_BATCH_OWNERSHIP_RECOMMENDATION_20261212.md`](verification/M7_NEXT_BATCH_OWNERSHIP_RECOMMENDATION_20261212.md) —— **M7 下一批 Project–Event 真实归属与推荐增量验证（只读）**：12 Cellists(news_1432)/Budapest(news_1424) 同句直接 venue+date 达标（venue_direct=True 且 7 站全部诚实拒绝=无匹配真实 Event，过去窗口）；当前窗口 LiSiecki/Vogler/Eifman 来源无同句 venue+date 且真实 Event 已在 M4 链内 → **无本批获得 Formal Link、无新增可推荐 Event**；现有能力足够，不改代码；60cafff 已推送，本报告未推送。
 
 ---
 
