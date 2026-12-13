@@ -4,8 +4,7 @@ point (minimal integration, three-state termination mirroring run_shoac.py).
 
 Chain::
 
-    fetch_discovery() / offline discover(decoded_rows)   # programme catalogue
-      -> prefilter category == CONCERT_CATEGORY (音乐会)
+    fetch_discovery() / offline discover(decoded_rows)   # FULL programme catalogue
       -> per program: fetch+parse detail page (programme/performer/price)
       -> split_sessions(date_text) -> one concrete Event per session
       -> build_event / venue+hall override / event_id regen / validate / lifecycle
@@ -94,12 +93,18 @@ def _load_json(path: Path):
 
 
 def _collect_events(seams: _OfflineFixtures, today: date) -> list:
-    """Offline: discovery rows -> concert prefilter -> per-program detail (if any)
-    -> one Event per concrete session."""
+    """Offline: discovery rows -> per-program detail (if any) -> one Event per
+    concrete session.
+
+    M7-H: the FULL catalogue is passed through the unchanged build pipeline
+    (build_event -> frozen classifier -> validate). The former ``音乐会``
+    category-name prefilter no longer gates Event building, because that
+    prefilter preempted classification and dropped 歌剧/室内乐 etc. that the
+    frozen classifier would have labelled CLASSICAL. CLASSICAL is decided ONLY
+    by the frozen classifier; non-classical rows fall out as NON_CLASSICAL
+    downstream (not recommendable)."""
     events: list = []
     for program in gzdjy.discover(seams.discovery_rows()):
-        if not gzdjy.is_concert_category(program):
-            continue
         detail = seams.detail_for(program.program_id)
         if detail is not None:
             events.extend(gzdjy.build_events_from_detail(
@@ -111,13 +116,15 @@ def _collect_events(seams: _OfflineFixtures, today: date) -> list:
 
 def _collect_events_real(today: date):
     """REAL: live discovery + detail, one Event per session, per-program failures
-    recorded and skipped; discovery-level failure propagates (State A)."""
+    recorded and skipped; discovery-level failure propagates (State A).
+
+    M7-H: the FULL live catalogue passes through the unchanged build pipeline
+    (no ``音乐会`` category-name gate). The frozen classifier is authoritative
+    for CLASSICAL; non-classical rows become NON_CLASSICAL (not recommendable)."""
     programs = gzdjy.fetch_discovery(today=today)
     events: list = []
     failures: list = []
     for program in programs:
-        if not gzdjy.is_concert_category(program):
-            continue
         try:
             detail = gzdjy.fetch_detail_page(program)
             if detail is not None:
@@ -145,7 +152,7 @@ def _default_fixtures_dir() -> Path:
 def _args(argv=None):
     parser = argparse.ArgumentParser(
         description="gzdjy (广州大剧院) single-source Runtime: "
-                    "discover -> concert prefilter -> detail -> per-session Events "
+                    "discover (FULL catalogue) -> detail -> per-session Events "
                     "-> audit NDJSON -> SQLite. Default = offline (fixtures, no "
                     "network); --real = live collection.")
     parser.add_argument("--audit-dir", required=True,

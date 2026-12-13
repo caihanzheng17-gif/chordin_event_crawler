@@ -43,7 +43,6 @@ def _load_rows(name="searchV5_all.json"):
     with open(os.path.join(FIXTURE_DIR, name), encoding="utf-8") as f:
         return json.load(f)
 
-
 def _rows():
     return _load_rows()
 
@@ -66,7 +65,10 @@ def _detail(pid):
 
 def test_envelope_parses_and_url_decodes():
     raw = open(os.path.join(FIXTURE_DIR, "searchV5_page1.raw"), "rb").read()
-    rows = _parse_envelope(raw)
+    result = _parse_envelope(raw)
+    # _parse_envelope now returns a _SearchPage carrying rows + envelope metadata.
+    assert not isinstance(result, list)
+    rows = result.rows
     assert isinstance(rows, list) and rows
     row = rows[0]
     # cells are URL-decoded: title should be Chinese, not %-encoded.
@@ -75,6 +77,9 @@ def test_envelope_parses_and_url_decodes():
     # enriched semantics spot-check on the first row (known positional layout).
     assert str(row[16]) != ""          # program id
     assert row[0].startswith("/piao/")  # detail url
+    # envelope metadata is surfaced (page-1 raw declares total=21, pages=5, size=5).
+    assert result.total == "21"
+    assert result.pages == "5"
 
 
 def test_parse_row_maps_fields():
@@ -367,3 +372,148 @@ def test_discovery_only_event_still_recommendable_without_detail():
     for e in events:
         assert e.data_status == DataStatus.VERIFIED
         assert e.music_scope == MusicScope.CLASSICAL
+
+
+# --- 12. M7-G Phase 3: pagination protocol + termination ----------------------
+# Pagination tests cover the full read protocol (not just query params):
+#   * multi-page normal return
+#   * last page < PageSize
+#   * empty-page termination
+#   * total/pages inconsistent with actual page results
+#   * duplicate programmes across pages
+#   * duplicate page (repeats a page)
+#   * degenerate empty envelope on page 1 (must raise, not ok_zero)
+#   * HTTP / parse anomaly (must raise, not ok_zero)
+
+from chordins_core.sources.gzdjy import fetch_discovery  # noqa: E402
+
+
+def _mk_envelope(total, pages, cur, size, rows):
+    """Build a searchV5-shaped raw XML envelope from DECODED rows."""
+    import json as _json
+    import urllib.parse
+    # rows are decoded; re-URL-encode like the live backend, then wrap.
+    enc_rows = []
+    for row in rows:
+        enc_rows.append([
+            urllib.parse.quote(str(cell), safe="") if isinstance(cell, str) else cell
+            for cell in row
+        ])
+    payload = _json.dumps([[str(total), str(pages), str(cur), str(size), "0", enc_rows]],
+                          ensure_ascii=False)
+    return f'<?xml version="1.0"?><string xmlns="http://0368.com/">{payload}</string>'.encode("utf-8")
+
+
+def _row(pid):
+    """A minimal-but-parseable discovery row for ``pid``."""
+    import urllib.parse
+    title = urllib.parse.quote(f"节目{pid}", safe="")
+    date_t = urllib.parse.quote("2027年1月1日（周五）19:30", safe="")
+    venue = urllib.parse.quote("广州大剧院+实验剧场", safe="")
+    # positional layout per _ROW_*: [url,title,date,venue,_,price,on_sale,hid,_,_,cat,_,_,_,_,_,pid]
+    return [f"/piao/4/{pid}.html", title, date_t, venue, "", "100 200", "False", "1",
+            "", "", urllib.parse.quote("音乐会", safe=""), "", "", "", "", "", str(pid)]
+
+
+class _PageFetcher:
+    """fetcher seam returning a per-page raw envelope + recording page/size calls."""
+    def __init__(self, pages, total):
+        self.pages = pages   # dict page_index -> decoded rows
+        self.total = total
+        self.calls = []
+
+    def __call__(self, payload):
+        import json as _json
+        jsondata = _json.loads(payload)
+        page = int(jsondata["PageIndex"])
+        size = int(jsondata["PageSize"])
+        self.calls.append((page, size))
+        rows = self.pages.get(page, [])
+        return _mk_envelope(self.total, max(1, len(self.pages)), page, size, rows)
+
+
+def test_pagination_multi_page_and_last_page_short():
+    pages = {1: [_row("1"), _row("2")], 2: [_row("3")], 3: []}  # page2 short, page3 empty
+    fetcher = _PageFetcher(pages, total=3)
+    progs = fetch_discovery(fetcher=fetcher)
+    ids = sorted(p.program_id for p in progs)
+    assert ids == ["1", "2", "3"]
+    # page size used must be the verified complete-enumeration size (5)
+    assert all(size == 5 for _, size in fetcher.calls)
+    # terminated on a clean empty page, not on total/pages
+    assert fetcher.calls[-1][0] == 3
+
+
+def test_pagination_dedup_repeated_programmes_and_repeat_page():
+    # page2 repeats page1's programme id (duplicate across pages), and page3
+    # repeats page2's id again -> no duplicate programme may be emitted.
+    pages = {1: [_row("1"), _row("2")], 2: [_row("2"), _row("3")], 3: [_row("2")]}
+    fetcher = _PageFetcher(pages, total=3)
+    progs = fetch_discovery(fetcher=fetcher)
+    ids = [p.program_id for p in progs]
+    assert len(ids) == len(set(ids))
+    assert sorted(ids) == ["1", "2", "3"]
+
+
+def test_pagination_stops_when_total_pages_inconsistent():
+    # envelope claims total=999 / pages=50 but only 2 active pages have data:
+    # must NOT keep paging forever and NOT rely on total/pages to stop.
+    pages = {1: [_row("a"), _row("b")], 2: [_row("c")], 3: []}
+    fetcher = _PageFetcher(pages, total=999)
+    progs = fetch_discovery(fetcher=fetcher)
+    assert sorted(p.program_id for p in progs) == ["a", "b", "c"]
+    assert fetcher.calls[-1][0] == 3  # clean empty-terminated, not total-driven
+
+
+def test_pagination_clean_empty_catalogue_ok():
+    # total=0 and page 1 empty -> genuine empty catalogue, returns empty (no raise)
+    fetcher = _PageFetcher({1: []}, total=0)
+    progs = fetch_discovery(fetcher=fetcher)
+    assert progs == []
+
+
+def test_degenerate_empty_envelope_on_page1_raises_not_ok_zero():
+    # The historical defect: page-1 empty while total>0 (PageSize>=20 signature).
+    # Must raise GZDJYError, NOT silently return an empty catalogue.
+    from chordins_core.sources.gzdjy import GZDJYError
+    fetcher = _PageFetcher({1: []}, total=20)
+    try:
+        fetch_discovery(fetcher=fetcher)
+    except GZDJYError as exc:
+        assert "degenerate" in str(exc).lower() or "anomaly" in str(exc).lower()
+    else:
+        raise AssertionError("expected GZDJYError for degenerate empty first page")
+
+
+def test_http_error_raises_not_ok_zero():
+    from chordins_core.sources.gzdjy import GZDJYError
+    def bad_fetcher(payload):
+        raise GZDJYError("HTTP 500 from searchV5")
+    try:
+        fetch_discovery(fetcher=bad_fetcher)
+    except GZDJYError:
+        pass
+    else:
+        raise AssertionError("expected GZDJYError for transport/HTTP failure")
+
+
+def test_malformed_envelope_raises_not_ok_zero():
+    from chordins_core.sources.gzdjy import GZDJYError
+    def bad_fetcher(payload):
+        return b"<string>not-json-here</string>"
+    try:
+        fetch_discovery(fetcher=bad_fetcher)
+    except GZDJYError:
+        pass
+    else:
+        raise AssertionError("expected GZDJYError for malformed envelope")
+
+
+def test_parser_flags_degenerate_empty_envelope_metadata():
+    # A structurally valid page-1 envelope claiming total>0 with 0 rows surfaces
+    # total>0 via _parse_envelope so discover-level can detect the anomaly.
+    raw = _mk_envelope(20, 0, 1, 10, [])
+    result = _parse_envelope(raw)
+    assert result.rows == []
+    assert result.total == "20"
+    assert result.pages == "0"

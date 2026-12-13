@@ -44,10 +44,11 @@ Legend
 | BJ | NCPA | `NCPA` | YES (calendar) | opt-in (wticket) | opt-in | ✓* | ✓ (campus+hall) | opt-in | opt-in | ✓ | HIGH | `/ycxm/...html` verified | on-sale daily |
 | BJ | 北京音乐厅 | `北京音乐厅` | YES | YES | YES | ✓* | ✓ | ✓ | ✓ | ✓ | HIGH | **empty** (no verified page) | daily |
 | BJ | 北京旅游网 | `beijingtourism` | weekly ledger | NO | ✗ | ✓/TBA | ✓ | ✗ | ✗ | partial | MEDIUM | **ledger-level** `visitbeijing.com.cn/week` (documented) | weekly (safety net) |
-| BJ | CPO | `cpo` | programme (season) | NO | ✗ | ✓ | ✓ | ✗ | ✗ | ✓ | MEDIUM | programme page verified | weekly (season) |
+| BJ | CPO | `cpo` | YES (season 卡+逐场 col1701) | NO (逐场页无钟点) | ✗ | ✗ (官方未公布钟点) | ✓ (venue+hall) | ✗ | ✗ | ✓ | **— (维持观察: 缺 start_time → 恒 NEEDS_CHECK)** | 逐场页 verified | weekly (season) |
 | BJ | CNSO | `cnso` | programme (news) | NO | ✗ | TBA | ✓ | ✗ | ✗ | ✓ | LOW | article URL verified | weekly (programme) |
 | 广东(穗/深/佛/珠/中) | 广东省文旅厅审批公告 | `gd_whly_approval` | **candidate (审批)** | YES (审批详情) | ✗ | ✓* | ✓ | ✗ | ✗ | ✗ | — | content URL verified | weekly (candidate) |
-| 南京(苏) | 江苏大剧院 | `njsjy` | YES (unauth newOperasDetail) | NO (SPA no per-project page; 麦座/签名 API not reversed) | price range only | ✗ | ✓ (venue+hall) | ✓ (min-max 分→元) | ✗ (UNKNOWN, not reversed) | ✗ | **— (恒 NEEDS_CHECK: no start_time)** | homepage only (SPA, no per-project URL) | offline/real (discovery) |
+| 广州 | 广州大剧院 | `gzdjy` | YES (searchV5, PageSize=5) | YES (per-program detail) | ✗ (ticket UNKNOWN) | ✓ (wall-clock) | ✓ (venue+hall) | ✓ (programme) | ✗ (UNKNOWN) | ✓ | HIGH (完整目录 6 条 CLASSICAL+VERIFIED) | detail URL verified | **已正式接入**（M7-I，见下方 M7-G/H/I 登记） |
+| 南京(苏) | 江苏大剧院 | `njsjy` | YES (unauth newOperasDetail) | NO (SPA no per-project page; 麦座/签名 API not reversed) | price range only | ✗ (发现层无钟点; 购票层 eventStartTime/showTime 存在但接口门禁不可取) | ✓ (venue+hall) | ✓ (min-max 分→元) | ✗ (UNKNOWN, not reversed) | ✗ | **— (维持观察: 缺 start_time → 恒 NEEDS_CHECK)** | homepage only (SPA, no per-project URL) | offline/real (discovery) |
 | 天津(津) | 天津演艺网 | `tjyy8` | YES (server HTML list) | YES (per-session detail) | YES | ✓ (wall-clock) | ✓ (venue+hall) | ✓ (剧目票价) | ✓ (正在售票->ON_SALE) | ✓ | HIGH (start_time+venue+scope) | `show/detail/{id}` verified per-event | offline/real (R1-E) |
 | 香港 | 香港管弦乐团 HK Phil | `hkphil` | YES (SSR `/sc/concert`) | YES (per-session) | ✗ (no token → UNKNOWN) | ✓ (wall-clock) | ✓ (venue+hall) | ✓ | ✗ (UNKNOWN) | ✓ | HIGH (start_time+venue+scope) | `/sc/concert/{slug}` verified per-event | weekly (`run_hkphil.py`) |
 | 香港 | 香港艺术节 HKAF | `hkaf` | YES (Gatsby `page-data.json`) | YES (SSR detail) | ✗ | ✓ (UTC→Asia/Hong_Kong) | ✓ (venue+hall) | ✓ | ✗ (UNKNOWN) | ✓ | HIGH | documentary page verified | weekly (`run_hkaf.py`) |
@@ -64,18 +65,22 @@ Legend
 逐场时间）。VERIFIED likelihood 栏标 "—"=候选层不判 VERIFIED。与 SZYYT/SZSO/SZBO 第一方
 来源的候选关联为**后续只读设计**（未自动合并）。详见 `M7_GD_WHLY_APPROVAL_IMPLEMENTATION.md`。
 
-**2026-12-09 R1-B 登记：`njsjy`（江苏大剧院）= 南京第一方地区源【实现，未正式交付】**
+**2026-12-09 R1-B 登记（口径见后注）：`njsjy`（江苏大剧院）= 南京第一方地区源【维持观察】**
 `POST crmprod.jsartcentre.org:86/damaiapi/guide/newOperasDetail`（form-urlencoded，PageHelper
 JSON，分页稳定）→ `sources/njsjy.py` + `scripts/run_njsjy.py` + `chordins_core/fixtures/njsjy/`
-（真实 37 项目离线 fixture）。官方身份 VERIFIED（title=江苏大剧院）、发现层真实可达（live 15 场）。
-**诚实边界**：发现层仅项目级——无逐场 wall-clock `start_time`（该场次时间在麦座白标/签名
-HostChannel API，任务明确**不逆向破解**）→ 每事件 `start_time=None`、`ticket_status=UNKNOWN`、
-`validate()` 判 `NEEDS_CHECK`、`is_recommendable()==False`（**0 推荐行**）。**仅作发现层/项目线索
-证据，未进入任何正式交付 input，不得标为 ACTIVE/正式交付。** 唯一推荐前置 = 出现非逆向可读的
-逐场时间源（需 owner 另立项）。R1 城市配置（CITY_TZ 含 南京、_CITY_CANONICAL 含 南京市）为
-owner 批准扩展。
+（真实 37 项目离线 fixture）。官方身份 VERIFIED（title=江苏大剧院）、发现层真实可达（live 15 场，
+M7-G 2026-12-13 复核：live 18 个未来场次，含 10 条 CLASSICAL 候选）。**诚实边界**：
+发现层仅项目级——无逐场 wall-clock `start_time`（该场次时间在麦座白标/签名 HostChannel API，
+任务明确**不逆向破解**）→ 每事件 `start_time=None`、`ticket_status=UNKNOWN`、`validate()` 判
+`NEEDS_CHECK`、`is_recommendable()==False`（**0 推荐行**）。**M7-G 根因判定（2026-12-13）**：
+发现接口确实无钟点（源端事实）；购票 SPA bundle 存在 `eventStartTime`/`showTime` 字段，
+但对购票接口（`jscpa.maitix.com`/`client.maitix.com` 的 `pro/project`/`pro/events`/`pro/event`）
+做访问探针**均返回空 body/domain 错误/302，接口被渠道会话/反爬门禁**——**无可用非逆向读取通道**。
+**维持观察，未进入任何正式交付 input、未标 ACTIVE**。唯一重新评估触发 = 官方提供非逆向可读的
+逐场钟点来源，或产品另行批准相关技术路线（需 owner 另立项）。R1 城市配置（CITY_TZ 含 南京、
+_CITY_CANONICAL 含 南京市）为 owner 批准扩展。详证：`docs/verification/M7G_NJSJY_START_TIME_ROOTCAUSE_REVIEW_20261213.md`。
 
-**2026-12-09 R1-E 登记：`tjyy8`（天津演艺网）= 天津第一方地区源【已实施，未正式交付】**
+**2026-12-09 R1-E 登记：`tjyy8`（天津演艺网）= 天津第一方地区源【已正式交付】**
 `GET tjyy8.com/show/?type=7&page=N`（服务端 HTML 列表）+ `GET /show/detail/{id}`（服务端
 HTML，逐场含 wall-clock start_time/场馆/剧目票价/售票状态）→ `sources/tjyy8.py` +
 `scripts/run_tjyy8.py` + `chordins_core/fixtures/tjyy8/`（真实 HTML，2 列表页+2 详情页）+
@@ -85,7 +90,26 @@ HTML，逐场含 wall-clock start_time/场馆/剧目票价/售票状态）→ `s
 NEEDS_CHECK，不强行 CLASSICAL）。source_url=逐场 `/show/detail/{id}` 可诚实构造。
 Runner 层设 **past-date gate**（只放今天+未来）。city="天津"（R1-E owner 已扩
 `CITY_TZ` 含 天津、`_CITY_CANONICAL` 含 天津市）。**实现并测试通过、真实采集验证，
-未进入任何正式交付 input、未发布。**
+已正式交付**——自 `20261209-225954-000948`（R1-T1，2026-12-09）起进入正式 M4 delivery，
+M7-F 正式 delivery `20261213-090118-704470` 输入含 `tjyy8-ee2a2536`（43 事件），CSV 中
+**7 条 CLASSICAL+VERIFIED 可推荐**。本行早期"未进入任何正式交付 input、未发布"的描述
+已属过期（写于 R1-T1 正式发布前），以本条为准。
+
+**2026-12-13 M7-G/H/I 登记：`gzdjy`（广州大剧院）= 广州地区源【已正式接入】**
+分页根因与修复经真实验证：`searchV5` ASMX 分页在 PageSize≥20 触发退化空包、PageSize=10 第 2 页
+退化漏项，**PageSize=5 为当前实测可靠的完整枚举方式**（已修复 `sources/gzdjy.py` + 分页测试 +
+倒车保护 + program_id 去重）。完整目录验证（隔离真实采集）：**15 个唯一节目 / 34 个未来场次 /
+6 条 CLASSICAL+VERIFIED**，6 条均现有来源未覆盖的广州大剧院场次；`ticket` 全部 UNKNOWN（不伪造）。
+**M7-H 起生产 runner `run_gzdjy.py` 已移除"音乐会"栏目预筛选**：完整目录（含歌剧/室内乐等）一律
+进入既有 build_event→frozen 分类器链路，CLASSICAL 由 frozen 分类器权威，非古典自然回落为
+NON_CLASSICAL（不推荐）。**M7-I 已正式接入**：以完整目录路径生成正式输入 `gzdjy-08bc4757...ndjson`
+（34 事件 / 6 CLASSICAL+VERIFIED / ticket 34 全 UNKNOWN），进入正式 M4 delivery
+`20261213-223907-462849`（20 输入，observations 987 / recommendable 230 / INCLUDED 69，新增
+6 条 GZDJY 推荐，原 224 条零丢失）；此前的正式输入及历史 delivery 均未改动。详证：
+`docs/verification/M7G_GZDJY_PAGINATION_FIX_AND_LIVE_VALIDATION_20261213.md`、
+`docs/verification/M7G_GZDJY_REAL_EVENT_INCREMENTAL_VALUE_REVIEW_20261213.md`、
+`docs/verification/M7H_GZDJY_FULL_CATALOGUE_ACCESS_PREP_20261213.md`、
+`docs/verification/M7I_GZDJY_FORMAL_DELIVERY_20261213.md`。
 
 ---
 
@@ -95,8 +119,8 @@ Runner 层设 **past-date gate**（只放今天+未来）。city="天津"（R1-E
 `current_run`，且作为 19 输入来源构成最新正式基线；阶段关闭**不等于停止日常运行与维护**
 （各源的 `run_*.py` 继续按周/日常节奏运行）。
 
-最新正式 M4（切断运行，`current_run` 已切换成功）：
-- **delivery_id：`20261210-145414-247553`**
+香港阶段关闭时（2026-12-10）最新正式 M4（供历史参照）：
+- **delivery_id：`20261210-145414-247553`**（香港阶段当时最新；当前最新为 `20261213-223907-462849`，M7-I）
 - 输入来源 **19**（含 HK Phil / HKAF / LCSD 三个正式香港来源）
 - `observations=915`、`recommendable_rows=218`、`INCLUDED=71`、`on_sale=30`
 - 六城（北京/上海/深圳/广州/天津/香港）INCLUDED **零回归**，`rebuild=PASS`、指针冒烟 OK
@@ -107,7 +131,7 @@ Runner 层设 **past-date gate**（只放今天+未来）。city="天津"（R1-E
 |---|---|---|---|
 | 香港管弦乐团 HK Phil | `hkphil` | **ACTIVE**（R2，2026-12-10） | `R2_HONGKONG_HKPHIL_IMPLEMENTATION_REPORT.md`、`R2_HKPHIL_LIGHT_ACCEPTANCE_REPORT.md`；正式 delivery `20261210-111400-007675` |
 | 香港艺术节 HKAF | `hkaf` | **ACTIVE**（R4，2026-12-10） | `R4_HKAF_IMPLEMENTATION_REPORT.md`、`R4_HKAF_FORMAL_PUBLISH_REPORT.md`；正式 delivery `20261210-133949-437623`；92 场全香港，11 CLASSICAL 均窗外（远期发现层） |
-| 康文署 LCSD | `lcsd` | **ACTIVE**（R4，2026-12-10） | `HK_LCSD_IMPLEMENTATION_REPORT.md`、`HK_LCSD_FORMAL_PUBLISH_REPORT.md`；正式 delivery `20261210-145414-247553`（最新正式） |
+| 康文署 LCSD | `lcsd` | **ACTIVE**（R4，2026-12-10） | `HK_LCSD_IMPLEMENTATION_REPORT.md`、`HK_LCSD_FORMAL_PUBLISH_REPORT.md`；正式 delivery `20261210-145414-247553`（香港阶段当时最新） |
 
 **暂缓来源及既有理由（本轮不重启，除非出现实际数据缺口）：**
 
@@ -132,10 +156,12 @@ S0/S1/S2 工程重组等既验收工作一并纳入版本管理），非独立�
 session still reaches VERIFIED without ticket metadata. **No blocker.** The
 enrichment *adds*, never *withholds*. Same seam model as 音乐厅.
 
-### CPO season gap
-Programme Discovery only (~2026-27 season 19 场). No live date/D-ticketing
-beyond the programme page. **Known, honest** — CPO is a *programme*
-Discovery source, not a calendar. VERIFIED only when full date+time rendered.
+### CPO season gap — 维持观察（M7-G 2026-12-13 复核）
+当前 2026-27 乐季已升级为 19 场乐季日程卡 + 14 个逐场 `col1701` 页面（均可发现、既有 Adapter
+可解析其余字段）。但官方**首页、乐季文章、逐场页均未公布演出钟点** → 13 个未来 Event 全缺
+`start_time` → 恒 NEEDS_CHECK、0 可推荐。北京保利剧院/中山公园音乐堂为当前正式源未覆盖的独立
+场馆（覆盖价值真实）。**维持观察，未进正式输入**；重新评估触发 = 官方发布逐场演出钟点。
+详证：`docs/verification/M7G_CPO_REAL_EVENT_INCREMENTAL_VALUE_REVIEW_20261213.md`。
 
 ### 北京旅游网 weekly ledger + XLSX URL rotation
 Ledger-level `source_url` is coarse but honest (xlsx has no per-row URL).

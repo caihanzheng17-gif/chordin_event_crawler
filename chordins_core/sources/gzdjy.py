@@ -92,6 +92,33 @@ _DEFAULT_JSONDATA = {
     "PageSize": 20,
 }
 
+# Verified working page size (M7-G Phase 3, live probes 2026-12-13):
+#   searchV5 returns real rows for ``PageSize <= 19`` and a DEGENERATE EMPTY
+#   envelope (rows=0, pages=0) for ``PageSize >= 20``. EMPIRICALLY, however, safe
+#   COMPLETE multi-page enumeration is only reliable at ``PageSize == 5``:
+#     * PS=5  -> pages 1..3 full, page 4 clean empty => 15 unique (COMPLETE)
+#     * PS=10 -> page 1 full (10), page 2 DEGENERATE empty (pages=0) despite
+#                total=20 => MISSES 5 programmes (24207/24243/24244/24248/24258)
+#   So a value of 5 is the verified full-enumeration size (matching the Phase-2
+#   baseline method). It is used for both the live ``fetch_discovery`` pagination
+#   and the default payload, so a bare ``_post_search(page)`` is also safe.
+_WORKING_PAGE_SIZE = 5
+
+
+# ``searchV5`` envelope metadata needed to distinguish a genuine empty page from
+# a degenerate/anomalous empty envelope (M7-G Phase 3). ``total``/``pages`` are
+# deliberately NOT used to decide when enumeration is complete (the catalogue is
+# read page-by-page until a clean empty page), but ``total`` is consulted to
+# detect "first page empty while the catalogue claims records" — which is a read
+# anomaly, NOT an empty catalogue, and must NOT be misreported as ok_zero.
+@dataclass
+class _SearchPage:
+    rows: List[List[Any]]
+    total: Optional[str] = None
+    pages: Optional[str] = None
+    page_index: Optional[str] = None
+    page_size: Optional[str] = None
+
 
 class GZDJYError(RuntimeError):
     """Transport, malformed, or non-recoverable business error."""
@@ -118,14 +145,14 @@ class DiscoveredProgram:
 def _post_search(page: int, page_size: int = None, keyword: str = "",
                  today: Optional[date] = None,
                  fetcher: Optional[Callable[[str], bytes]] = None
-                 ) -> List[List[Any]]:
-    """POST ``searchV5`` and return the decoded ``rows`` for one page.
+                 ) -> _SearchPage:
+    """POST ``searchV5`` and return the decoded page (rows + envelope metadata).
 
-    ``fetch_url`` injectable for offline seams. Raises GZDJYError on transport
-    or non-parseable response; an empty ``rows`` list is a legitimate terminal
-    page and returned as-is (callers paginate-until-empty).
-    """
-    size = page_size or _DEFAULT_JSONDATA["PageSize"]
+    ``fetcher`` injectable for offline seams. Raises GZDJYError on transport or
+    non-parseable response; an empty ``rows`` field in the returned
+    ``_SearchPage`` is a legitimate candidate terminal page, and the caller
+    decides whether it is a clean termination or an anomaly."""
+    size = page_size or _WORKING_PAGE_SIZE
     jsondata = dict(_DEFAULT_JSONDATA)
     jsondata["PageIndex"] = page
     jsondata["PageSize"] = size
@@ -143,11 +170,21 @@ def _post_search(page: int, page_size: int = None, keyword: str = "",
     raw = (fetcher(payload) if fetcher else _default_fetch(request))
     if isinstance(raw, str):
         raw = raw.encode("utf-8")
-    return _parse_envelope(raw)
+    result = _parse_envelope(raw)
+    # Preserve the exact requested page/size on the returned page (envelope
+    # metadata may be degenerate; the caller needs the request values too).
+    result.page_index = str(page)
+    result.page_size = str(size)
+    return result
 
 
-def _parse_envelope(raw: bytes) -> List[List[Any]]:
-    """Unwrap ASMX XML + URL-encoded JSON envelope -> list of decoded rows."""
+def _parse_envelope(raw: bytes) -> _SearchPage:
+    """Unwrap ASMX XML + URL-encoded JSON envelope -> ``_SearchPage``.
+
+    Returns a ``_SearchPage`` carrying the decoded rows plus the envelope's
+    ``total``/``pages``/``page_index``/``page_size`` metadata. Raises
+    ``GZDJYError`` on transport-like or malformed responses (a malformed payload
+    is a read failure, not a legitimate empty page)."""
     try:
         text = raw.decode("utf-8", "replace")
     except Exception as exc:  # pragma: no cover - decode is lenient
@@ -165,10 +202,18 @@ def _parse_envelope(raw: bytes) -> List[List[Any]]:
     envelope = inner[0]
     if not isinstance(envelope, list) or len(envelope) < 6:
         raise GZDJYError("searchV5: unexpected envelope structure")
-    rows = envelope[5]
-    if not isinstance(rows, list):
+    rows_raw = envelope[5]
+    if not isinstance(rows_raw, list):
         raise GZDJYError("searchV5: rows is not a list")
-    return [[_decode_cell(cell) for cell in row] for row in rows if isinstance(row, list)]
+    rows = [[_decode_cell(cell) for cell in row] for row in rows_raw
+            if isinstance(row, list)]
+    return _SearchPage(
+        rows=rows,
+        total=str(envelope[0]) if envelope[0] is not None else None,
+        pages=str(envelope[1]) if envelope[1] is not None else None,
+        page_index=str(envelope[2]) if envelope[2] is not None else None,
+        page_size=str(envelope[3]) if envelope[3] is not None else None,
+    )
 
 
 def _decode_cell(cell: Any) -> Any:
@@ -717,15 +762,47 @@ def _apply_gzdjy_overrides(event: Event) -> None:
 # Live fetch (real mode)
 # ---------------------------------------------------------------------------
 
-def fetch_discovery(today: Optional[date] = None) -> List[DiscoveredProgram]:
-    """Fetch the full catalogue (paginate-until-empty) and return all programs."""
+def fetch_discovery(today: Optional[date] = None,
+                    fetcher: Optional[Callable[[str], bytes]] = None
+                    ) -> List[DiscoveredProgram]:
+    """Fetch the full catalogue using a verified working page size and return
+    all unique programmes (paginate-until-clean-empty).
+
+    ``fetcher`` mirrors ``_post_search``'s seam (a ``payload -> bytes`` callable)
+    so tests can inject page responses offline; defaults to the live endpoints.
+
+    Read protocol (M7-G Phase 3):
+      * Each page uses ``_WORKING_PAGE_SIZE == 5`` — the empirically verified
+        COMPLETE-enumeration size (PS=10 page-2 returns a degenerate empty
+        envelope and MISSES programmes; PS>=20 already fails on page 1). The old
+        default of 20 silently produced ok_zero.
+      * Enumeration stops ONLY on a clean empty page or a page with no NEW unique
+        programme id — it never trusts ``total``/``pages`` to decide when to stop.
+      * A page-1 empty response whose envelope still claims ``total > 0`` is a
+        DEGENERATE/anomalous read (not a real empty catalogue): it is raised as
+        ``GZDJYError`` so the caller reports a read failure (State A) instead of
+        misreporting a false ``ok_zero``.
+      * Stability of dedup is by ``program_id`` (the discovery identity), so
+        repeated pages / repeated programmes never produce duplicate Events.
+    """
     programs: List[DiscoveredProgram] = []
     seen: set = set()
     page = 1
     while True:
-        rows = _post_search(page)
+        result = _post_search(
+            page, page_size=_WORKING_PAGE_SIZE, fetcher=fetcher)
+        rows = result.rows
+        # Honest anomaly guard: an empty first page while the catalogue claims
+        # records is a read defect, not an empty catalogue.
+        if page == 1 and not rows:
+            total = int(result.total) if _is_int(result.total) else 0
+            if total > 0:
+                raise GZDJYError(
+                    "searchV5: page-1 returned 0 rows while total="
+                    f"{total} (degenerate empty envelope / pagination anomaly); "
+                    "refusing to report an empty catalogue")
         if not rows:
-            break
+            break  # clean terminal page (after data seen)
         new = 0
         for program in discover(rows):
             if program.program_id in seen:
@@ -734,9 +811,19 @@ def fetch_discovery(today: Optional[date] = None) -> List[DiscoveredProgram]:
             programs.append(program)
             new += 1
         if new == 0:
-            break
+            break  # repeated page with no new unique programme -> stop
         page += 1
     return programs
+
+
+def _is_int(value: Optional[str]) -> bool:
+    if value is None:
+        return False
+    try:
+        int(value)
+        return True
+    except (TypeError, ValueError):
+        return False
 
 
 def fetch_detail_page(program: DiscoveredProgram) -> Optional[_Detail]:
