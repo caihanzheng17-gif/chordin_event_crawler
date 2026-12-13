@@ -92,6 +92,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import date, datetime
 from pathlib import Path
@@ -223,6 +224,53 @@ def _collect_events(seams: _OfflineFixtures, limit: Optional[int]) -> list:
     return events
 
 
+# The frozen ``sources.anticket._require_success`` raises
+# ``AnticketError(f"Anticket business code {code!r}: {message}")`` — the only
+# place a business code appears in the error message. ``AnticketError`` itself
+# carries no structured ``code`` attribute (frozen adapter, sealed), so we read
+# the one deterministic message form.
+_BUSINESS_CODE_RE = re.compile(r"business code '([^']+)'")
+
+
+def _anticket_business_code(exc: BaseException) -> Optional[str]:
+    """Extract the Anticket business code embedded in an AnticketError message.
+
+    Returns the business code string (e.g. ``"1125"``) when the error message
+    carries ``business code '<code>'``, else ``None`` (e.g. transport failures
+    have no business code). Guards against the strict 1125-only trigger: a
+    transport ``AnticketError`` never matches because it carries no code.
+    """
+    if not isinstance(exc, anticket.AnticketError):
+        return None
+    match = _BUSINESS_CODE_RE.search(str(exc))
+    return match.group(1) if match else None
+
+
+def _discovery_start_datetime(value: Optional[str]):
+    """Return a concrete datetime parsed from a Discovery ``startTime``, or None.
+
+    Concrete = a real date AND a non-placeholder time-of-day. A ``00:00:00``
+    time is the known Discovery placeholder (G3-class, e.g. 21356) and is
+    rejected — it describes no real show to preserve. Missing / malformed /
+    placeholder all return ``None`` so no Event is ever fabricated (R7 of the
+    M7-C candidate boundary).
+    """
+    if not value:
+        return None
+    text = str(value).strip()
+    if not text:
+        return None
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M"):
+        try:
+            parsed = datetime.strptime(text, fmt)
+        except ValueError:
+            continue
+        if parsed.time() != datetime.min.time():  # 00:00:00 placeholder
+            return parsed
+        return None
+    return None
+
+
 def _collect_events_real(limit: Optional[int]):
     """Drive the live Discovery -> per-program chain against the shared backend.
 
@@ -242,7 +290,20 @@ def _collect_events_real(limit: Optional[int]):
     ``failures`` and skipped; a discovery-level failure propagates (State A abort
     in main).
 
-    Returns ``(events, failures)`` where ``failures`` is ``[(program_id, reason)]``.
+    G1 empty-enum reachability (M7-D / R4 of M7-C candidate boundary): when
+    ``fetch_session_dates`` returns a clean empty list, the per-date loop runs
+    zero times and the existing per-date 1125 fallback is never reached. To make
+    the fallback reachable there WITHOUT loosening evidence standards, we
+    explicitly re-request ``fetch_sessions`` at the Discovery ``startTime`` and
+    keep the one Discovery-confirmed show ONLY when that request actually
+    returns business-code 1125 (R3). Any other outcome (clean empty return,
+    a different business code, a non-Anticket transport failure) produces NO
+    Event — a clean-empty enum alone never triggers (R8), and ``00:00:00``
+    placeholder startTimes are always rejected (R7). The existing per-date 1125
+    fallback path (``dates`` non-empty) is unchanged and remains compatible.
+
+    Returns ``(events, failures, fallbacks)`` where ``failures`` is
+    ``[(program_id, reason)]``.
     """
     discovery_payload = anticket.fetch_discovery()
     events: list = []
@@ -256,39 +317,92 @@ def _collect_events_real(limit: Optional[int]):
             metadata = anticket.parse_program_metadata(detail_payload)
             dates = anticket.parse_session_dates(
                 anticket.fetch_session_dates(program.program_id))
-            try:
-                for session_date in dates:
-                    sessions_payload = anticket.fetch_sessions(
-                        program.program_id, session_date)
-                    events.extend(
-                        anticket.sessions_to_events(
-                            detailed,
-                            anticket.parse_sessions(sessions_payload),
-                            metadata,
-                            session_date=session_date,
+            if dates:
+                # Non-empty session enum -> per-date path (unchanged semantics).
+                try:
+                    for session_date in dates:
+                        sessions_payload = anticket.fetch_sessions(
+                            program.program_id, session_date)
+                        events.extend(
+                            anticket.sessions_to_events(
+                                detailed,
+                                anticket.parse_sessions(sessions_payload),
+                                metadata,
+                                session_date=session_date,
+                            )
                         )
-                    )
-            except anticket.AnticketError as ticket_exc:
-                # Ticket/session interface unavailable (e.g. business-code 1125).
-                # The Discovery itself already confirmed the concrete show
-                # (date/time/venue/hall/city), so keep that confirmed show with
-                # ticket_status=UNKNOWN instead of dropping the whole program.
-                fallback = anticket.discovered_show_fallback_events(
-                    detailed, metadata)
-                events.extend(fallback)
-                fallbacks.append((
-                    program.program_id,
-                    f"{type(ticket_exc).__name__}: {ticket_exc}",
-                    len(fallback),
-                ))
-                if fallback:
-                    print(
-                        f"  REAL_FALLBACK program {program.program_id}: "
-                        f"ticket interface unavailable, kept "
-                        f"{len(fallback)} Discovery-confirmed show(s) "
-                        f"(ticket=UNKNOWN); {ticket_exc}",
-                        file=sys.stderr,
-                    )
+                except anticket.AnticketError as ticket_exc:
+                    # Ticket/session interface unavailable (e.g. business-code
+                    # 1125). The Discovery itself already confirmed the concrete
+                    # show (date/time/venue/hall/city), so keep that confirmed
+                    # show with ticket_status=UNKNOWN instead of dropping the
+                    # whole program.
+                    fallback = anticket.discovered_show_fallback_events(
+                        detailed, metadata)
+                    events.extend(fallback)
+                    fallbacks.append((
+                        program.program_id,
+                        f"{type(ticket_exc).__name__}: {ticket_exc}",
+                        len(fallback),
+                    ))
+                    if fallback:
+                        print(
+                            f"  REAL_FALLBACK program {program.program_id}: "
+                            f"ticket interface unavailable, kept "
+                            f"{len(fallback)} Discovery-confirmed show(s) "
+                            f"(ticket=UNKNOWN); {ticket_exc}",
+                            file=sys.stderr,
+                        )
+            else:
+                # G1: session enum returned a clean empty list -> per-date loop
+                # ran zero times, the per-date 1125 fallback is unreachable.
+                # Only an EXPLICIT re-request at the Discovery startTime that
+                # actually returns business-code 1125 qualifies (R4); any other
+                # outcome yields no Event (no 1125 evidence, R8).
+                start_dt = _discovery_start_datetime(detailed.start_time)
+                if start_dt is None:
+                    # Missing / malformed / 00:00:00 placeholder (R7) -> skip
+                    # honestly, no fabricated Event.
+                    continue
+                recheck_date = start_dt.strftime("%Y-%m-%d")
+                try:
+                    # Re-request sessions AT the Discovery show's start date. The
+                    # raw ``fetch_sessions`` returns the payload even on a
+                    # business-failure (1125); the business-code check happens in
+                    # ``parse_sessions`` (the same place the per-date path meets
+                    # the 1125 exception). A normal (even empty) return has no
+                    # 1125 evidence and yields no Event.
+                    recheck_payload = anticket.fetch_sessions(
+                        program.program_id, recheck_date)
+                    anticket.parse_sessions(recheck_payload)
+                except anticket.AnticketError as recheck_exc:
+                    # Only an explicit business-code 1125 keeps the one
+                    # Discovery-confirmed show; any other business code is NOT a
+                    # fallback trigger. This is a quiet skip (consistent with the
+                    # "empty-enum alone never triggers" rule), NOT a hard network
+                    # failure. A non-AnticketError exception would propagate to
+                    # the outer catch and be recorded as a program failure.
+                    if _anticket_business_code(recheck_exc) == "1125":
+                        fallback = anticket.discovered_show_fallback_events(
+                            detailed, metadata)
+                        events.extend(fallback)
+                        fallbacks.append((
+                            program.program_id,
+                            f"1125 (G1 empty-enum recheck at {recheck_date}): "
+                            f"{recheck_exc}",
+                            len(fallback),
+                        ))
+                        if fallback:
+                            print(
+                                f"  REAL_FALLBACK program {program.program_id}: "
+                                f"session enum empty, explicit startTime "
+                                f"{recheck_date} returned 1125, kept "
+                                f"{len(fallback)} Discovery-confirmed show(s) "
+                                f"(ticket=UNKNOWN); {recheck_exc}",
+                                file=sys.stderr,
+                            )
+                # normal return / non-1125 code -> no Event (fall through to
+                # next program) - unchanged honest semantics.
         except Exception as exc:
             failures.append(
                 (program.program_id, f"{type(exc).__name__}: {exc}"))
