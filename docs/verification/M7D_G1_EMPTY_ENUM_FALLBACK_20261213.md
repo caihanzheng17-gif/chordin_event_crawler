@@ -81,19 +81,22 @@
 - **21356（G3 占位 00:00:00）= 0 fallback** → R7 占位守卫生效。
 
 ### 数据与增量核验（快照 2，`--today 2026-12-13` 过去日 gate 生效）
+
+> **临时/正式区分**：下表所有计数均指**本次受控运行的临时采集输出**（写入 gitignored scratch 目录），**不代表正式发布**。**未写入正式生产数据库，未写入正式 `current_run` / M4 发布结果**。
+
 | 指标 | 结果 |
 |---|---|
 | 触发 fallback 的 program | **49**（42 G1 + 7 按日） |
 | 其中过去日被 `_drop_past_events` 丢弃 | **6**（G1：21973 2025-08-30 / 22803 12-09 / 22807 12-11 / 22772 12-12 / **22826 12-12**；按日：22454 09-29） |
-| 实际写入正式输出（observations/events） | **43** |
+| 实际保留在临时输出（observations/events） | **43** |
 | 重复 Event（event_id / name+date+time 分组） | **0**（43 个不同 event_id） |
-| G1 CLASSICAL 保留（VE/CLASSICAL/ticket=UNKNOWN） | 22626、22828、22837、22870 等，`is_recommendable=1`；未来窗口 |
-| **22826 是否生成 Event** | 生成了 → 但被既有过去日 gate 丢弃（12-12 < today 12-13），**不入正式输出** |
+| 保留的 CLASSICAL（VE/CLASSICAL/ticket=UNKNOWN） | G1 未来窗口：22626、22828、22837；G2 未来窗口：22870；`is_recommendable=1` |
+| **22826 是否生成 Event** | 生成了 → 但被既有过去日 gate 丢弃（12-12 < today 12-13），**不入临时输出、更不入正式生产输出** |
 | ticket_status | 全部 **UNKNOWN**（无升级、无 ON_SALE/SOLD_OUT 猜测） |
 | 现正式数据 / `current_run` / M4_S3 | **未修改**（仅写 gitignored scratch 目录 `._m7d_g1_real_run_20261213/`） |
 
 ### 结论
-- **Event 实际增量（本次快照 2，今日口径）**：43 条 Discovery-confirmed Event 由 fallback 保留并正式写入 scratch（真实采集证据）；其中含 G1 原缺口项的 CLASSICAL 未来场次（22626/22828/22837 等）。
+- **本次受控运行的临时输出中保留 43 条 Event**（由 fallback 保留的真实采集证据，仅写入 gitignored scratch 目录 `._m7d_g1_real_run_20261213/`）；其中含 G1 原缺口项的 CLASSICAL 未来场次（22626/22828/22837 等）。**未写入正式生产数据库，未写入正式 `current_run` / M4 发布结果**。
 - **recommendable 当前可参加增量 = 0**：唯一当期 CLASSICAL 22826（12-12）已过演出开始（12-13 现在），被过去日 gate 正确排除——与 M7-C 修正口径一致。
 - 多日期档期仅取 Discovery 首场；无 22826…等多日重复伪造。
 
@@ -116,6 +119,6 @@
 
 ## 六、待 Owner Review 决策点
 
-1. 采纳本 G1 fallback 可达实现（R1-R8 边界已落地 + 回归 + 真实 42/42 触发验证）；**当前可参加推荐增量=0，未来窗口 G1 +4 CLASSICAL（22626/22828/22837）+ G2 22870**。
+1. 采纳本 G1 fallback 可达实现（R1-R8 边界已落地 + 回归 + 真实 42/42 触发验证）；**当前可参加推荐增量=0；未来窗口 G1 +3 CLASSICAL（22626/22828/22837）+ G2 +1（22870）= 合计未来窗口 4**。
 2. 快照完整性（G2 3 项 22454/22870/22869 未进正式 M4 输入）转正式采集/发布评估（非本层缺口）。
 3. 后端 in-sale 目录动态性使"42 G1 项"仅在相应快照出现，为受控增量机会而非固定状态。
