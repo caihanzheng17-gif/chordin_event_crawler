@@ -41,6 +41,14 @@ CLASSICAL_COMPOSERS = [
     "巴赫", "莫扎特", "贝多芬", "勃拉姆斯", "舒伯特", "马勒", "柴科夫斯基",
     "拉赫玛尼诺夫", "拉威尔", "德彪西", "布鲁克纳", "肖斯塔科维奇",
     "普罗科菲耶夫", "利亚多夫", "威尔第", "瓦格纳", "海顿", "肖邦",
+    # Strauss family + Richard Strauss (Task E). Kept as precise full-name forms
+    # (not the bare surname 施特劳斯) so an incidental 施特劳斯 mention never
+    # triggers CLASSICAL on its own (#2). 约翰·施特劳斯 is a substring of
+    # 小约翰·施特劳斯 / 老约翰·施特劳斯, covering those real program spellings;
+    # 约瑟夫·施特劳斯 (Josef) and 理查·施特劳斯 (Richard, distinct from the
+    # crossover artist 理查德·克莱德曼) are named explicitly (#3). 施特劳斯 is
+    # genuinely classical, so both Johann-family and Richard are recognized.
+    "约翰·施特劳斯", "约瑟夫·施特劳斯", "理查·施特劳斯",
 ]
 
 # Classical repertoire *forms* (genres). These are precise musical forms, not

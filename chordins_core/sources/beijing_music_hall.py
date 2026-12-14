@@ -18,15 +18,20 @@ concrete dated performance granting ``eventStartTime`` ("2026-10-01 19:30"),
 (fen). The adapter emits one Event per round and does NOT re-run the text-based
 session_split. The shared pipeline handles the rest.
 
-Honesty on music metadata: the API exposes no structured performers /
-conductor / soloists / program field (only the free project title). Those stay
-None per the "don't guess" rule; classification therefore runs on the title
-alone, so title-only classical detection may undercount (same caveat as the
-discovery-only LeYou path). No music metadata is ever invented.
+Honesty on music metadata: the list API exposes no structured performers /
+conductor / soloists / program field (only the free project title). The
+per-project detail endpoint (/project/detail) does return a ``projectIntroduce``
+HTML body whose 【曲目介绍】 section names the real composers; when the run opts
+in (``build_events(..., program_fetch=fetch_project_detail)``) that programme
+block is passed to classification as evidence. Classification otherwise runs on
+the title alone. Programme text is always sourced from the official detail page
+(never invented, never inherited from history); events whose detail has no
+programme section stay title-only. No music metadata is ever fabricated.
 
 Ticket status: only the observed ``eventSaleState`` value is pinned
 (2 -> on sale). Any other value stays UNKNOWN, never guessed.
 """
+import html as _html
 import json
 import re
 from dataclasses import dataclass, field
@@ -45,6 +50,11 @@ SOURCE_NAME = "北京音乐厅"
 BASE_URL = "https://www.bjconcerthall.cn"
 API_PREFIX = "/yjzd-webapp/api"
 LIST_PATH = "/project/list"
+# Per-project detail endpoint (same token-free API family as list, verified
+# live). Returns { code, data: { projectId, projectIntroduce, projectRound, ... } }.
+# `projectIntroduce` carries the shown HTML whose 曲目 section names the real
+# composers — the only official program evidence for this source.
+DETAIL_API_PATH = "/project/detail"
 # Canonical server-rendered per-event detail page, as built by the official
 # frontend (verified live via the homepage's own ycgpxq.shtml anchor template
 # ``.../ycgp/ycgpxq.shtml?type=pc&projectId={projectId}&eventId={eventId}``).
@@ -213,11 +223,84 @@ def detail_url(project_id: str, event_id: str) -> str:
     return value
 
 
-def build_events(payload: Dict[str, Any], today: Optional[date] = None) -> List[Event]:
-    """Turn a discovery payload into validated Events (one per dated round)."""
+# Explicit programme headings first (北京音乐厅 own-season pages bracket the
+# section as 【曲目介绍】/【曲目】, or write 曲目介绍).
+_PROGRAM_HEADING_RE = re.compile(r"【曲目介绍】|【曲目】|曲目介绍")
+# Bare "曲目" heading without brackets (CNSO-season pages, e.g. 不朽之爱 /
+# CNSO 新年音乐会, write a plain "曲目" section header). A preceding 演出 marks
+# the trailing "演出曲目及顺序以现场为准" footer, which must be treated as an END
+# marker, not a heading — so we require the bare token NOT be preceded by 演出.
+_BARE_PROGRAM_HEADING_RE = re.compile(r"(?<!演出)曲目")
+# Boundary markers AFTER which on the /project/detail intro no composer program
+# text remains. Splitting at these keeps the 曲目 block free of cast bios and
+# marketing notice text (the bios may legitimately mention 爵士 etc. and would
+# otherwise pollute a classical classification with MIXED).
+_PROGRAM_END_RE = re.compile(r"【阵容介绍】|演出曲目及顺序以现场为准|重要提示|发票说明|中场休息")
+
+
+def extract_program(intro: Optional[str]) -> str:
+    """Isolate the 曲目 (programme) prose from a projectIntroduce HTML string.
+
+    Returns the plain-text composer/programme block, or ``""`` when the intro
+    has no recognisable programme section (then classification stays title-only
+    — we never synthesize a program, and never copy prose that is not a programme).
+    """
+    if not intro:
+        return ""
+    text = re.sub(r"<[^>]+>", " ", intro)
+    text = _html.unescape(text)
+    text = re.sub(r"[ \t\r\f\v]+", " ", text)
+    heading = _PROGRAM_HEADING_RE.search(text)
+    if not heading:
+        heading = _BARE_PROGRAM_HEADING_RE.search(text)
+    if not heading:
+        return ""
+    rest = text[heading.end():]
+    boundary = _PROGRAM_END_RE.search(rest)
+    if boundary:
+        rest = rest[: boundary.start()]
+    return rest.strip()
+
+
+def fetch_project_detail(project_id: str, timeout: int = 20) -> Optional[str]:
+    """Fetch a project's official detail, returning its programme prose.
+
+    Best-effort by design: any transport/malformed response returns ``None`` so
+    the caller falls back to title-only classification (a failed detail fetch
+    must never crash a run nor fabricate a programme).
+    """
+    try:
+        payload = _get(DETAIL_API_PATH, params={"projectId": project_id}, timeout=timeout)
+    except BeijingMusicHallError:
+        return None
+    data = payload.get("data")
+    if not isinstance(data, dict):
+        return None
+    intro = data.get("projectIntroduce")
+    return intro if isinstance(intro, str) and intro.strip() else None
+
+
+def build_events(payload: Dict[str, Any], today: Optional[date] = None,
+                 program_fetch: Optional[Callable[[str], Optional[str]]] = None) -> List[Event]:
+    """Turn a discovery payload into validated Events (one per dated round).
+
+    When ``program_fetch`` is provided (e.g. the real ``fetch_project_detail``
+    for the live run, or a fixture for tests), each project's official 曲目
+    block is fetched once and passed to classification as programme evidence.
+    When ``program_fetch`` is None the adapter stays title-only — the previous
+    behaviour — so existing offline/test callers are unchanged.
+    """
     cutoff = today or date.today()
     events: List[Event] = []
     for project in parse_list(payload):
+        programme = ""
+        if program_fetch is not None:
+            try:
+                intro = program_fetch(project.project_id)
+                if intro:
+                    programme = extract_program(intro)
+            except Exception:
+                programme = ""
         for session in project_rounds(project):
             event_date = _date_part(session.start_time)
             start_time = _time_part(session.start_time)
@@ -231,7 +314,7 @@ def build_events(payload: Dict[str, Any], today: Optional[date] = None) -> List[
                 continue
             ticket_status = map_sale_state(session.sale_state)
             music_scope = classify.classify(
-                program_text="", performer_text="", title_text=session.title or "",
+                program_text=programme, performer_text="", title_text=session.title or "",
             )
             source_url = detail_url(session.project_id, session.event_id)
             event_id = make_event_id(

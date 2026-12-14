@@ -133,7 +133,12 @@ def main(argv=None) -> int:
         aggregated: list = []
         for yyyy_mm in months:
             payload = bmh.fetch_list(yyyy_mm)
-            aggregated.extend(bmh.build_events(payload, today=today))
+            # Opt in to official programme evidence: fetch each project's detail
+            # 曲目 block and pass it to classification (best-effort — a failed
+            # detail fetch falls back to title-only, never crashes).
+            aggregated.extend(bmh.build_events(
+                payload, today=today, program_fetch=bmh.fetch_project_detail,
+            ))
         crawled_events = aggregated
 
         # 3) Append each Event; count actual successful appends (State C honesty).

@@ -140,3 +140,52 @@ def test_plain_symphony_repertoire_is_classical():
 
 def test_piano_recital_with_classical_evidence_is_classical():
     assert classify("钢琴独奏音乐会", performer_text="肖邦 夜曲") == MusicScope.CLASSICAL
+
+
+# --- Strauss family + Richard Strauss (Task E) -------------------------------
+# Official 北京音乐厅 programme evidence spells Strauss as 小约翰·施特劳斯 /
+# 约瑟夫·施特劳斯 (alone in the 美泉宫 01-01 concert). Precise full-name forms
+# are recognized; a bare incidental 施特劳斯 mention is NOT promoted on its own.
+
+def test_johann_strauss_full_is_classical():
+    assert classify("春之声圆舞曲 小约翰·施特劳斯") == MusicScope.CLASSICAL
+
+
+def test_plain_johann_strauss_is_classical():
+    # 约翰·施特劳斯 is a substring of 小约翰·施特劳斯 / 老约翰·施特劳斯.
+    assert classify("蓝色多瑙河 约翰·施特劳斯") == MusicScope.CLASSICAL
+
+
+def test_josef_strauss_is_classical():
+    assert classify("无忧无虑波尔卡 约瑟夫·施特劳斯") == MusicScope.CLASSICAL
+
+
+def test_richard_strauss_is_classical():
+    # Richard Strauss is classical too (distinct from crossover 理查德·克莱德曼).
+    assert classify("查拉图斯特拉如是说 理查·施特劳斯") == MusicScope.CLASSICAL
+
+
+def test_meiquangong_real_program_is_classical():
+    # The exact official 美泉宫 01-01 programme evidence (pure Strauß repertoire).
+    prog = ("祖国进行曲 小约翰·施特劳斯 / 约瑟夫·施特劳斯 "
+            "春之声圆舞曲 小约翰·施特劳斯 快活波尔卡 小约翰·施特劳斯 "
+            "红心皇后 约瑟夫·施特劳斯")
+    assert classify(prog, title_text="音乐嘉年华·维也纳美泉宫交响乐团2027新年音乐会") \
+        == MusicScope.CLASSICAL
+
+
+def test_bare_strauss_mention_not_promoted():
+    # No genuine classical repertoire evidence: an incidental 施特劳斯 mention
+    # must NOT self-trigger CLASSICAL.
+    assert classify("沙龙提及施特劳斯学派") is None
+
+
+def test_clayderman_crossover_not_matched_by_richard():
+    # 理查德·克莱德曼 (Richard Clayderman) is the crossover pianist — its 理查德
+    # must not be confused with 理查·施特劳斯, and must not become CLASSICAL.
+    assert classify("", performer_text="理查德·克莱德曼", title_text="浪漫之夜") is None
+
+
+def test_strauss_musical_stays_non_classical():
+    # Musical-theatre override (R1-A) beats a Strauss composer mention.
+    assert classify("施特劳斯音乐剧《蝙蝠》") == MusicScope.NON_CLASSICAL

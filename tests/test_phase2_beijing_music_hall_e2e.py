@@ -205,6 +205,106 @@ def test_cross_year_run_fetches_each_month_once(tmp_path, monkeypatch):
 
 
 # ---------------------------------------------------------------------------
+# 6.7  formal path programme evidence (Task D): detail 失败回退 title-only
+# ===========================================================================
+
+def test_formal_path_detail_failure_falls_back_title_only(tmp_path, monkeypatch):
+    """The FORMAL runner enables program_fetch; if every detail fetch fails the
+    source run must still COMPLETE (State C ok_with_output), never State A/B,
+    falling back to title-only classification — best-effort by design.
+
+    ``runner.main`` always hands ``bmh.fetch_project_detail`` as program_fetch;
+    monkeypatching it to raise simulates "官方 detail 页全部不可达" without touching
+    the adapter or Frozen Core.
+    """
+    audit = tmp_path / "audit"
+    out = tmp_path / "out.sqlite"
+
+    mapping = {"2026-11": _load("list_2026_11.json")}
+    _monkey_fetch_list(monkeypatch, mapping)
+
+    def boom_detail(project_id):
+        raise RuntimeError(f"simulated detail fetch failure for {project_id}")
+
+    monkeypatch.setattr(bmh, "fetch_project_detail", boom_detail)
+
+    rc = runner.main(["--audit-dir", str(audit), "--out", str(out),
+                      "--today", _TODAY.isoformat()])
+    assert rc == 0                       # NOT a State A full_failure
+
+    conn = sqlite3.connect(str(out))
+    conn.row_factory = sqlite3.Row
+    run = dict(conn.execute("SELECT * FROM crawl_runs").fetchone())
+    assert run["outcome"] == "ok_with_output"   # State C normal completion
+    obs = conn.execute("SELECT event_json, music_scope, data_status "
+                       "FROM observations").fetchall()
+    assert len(obs) == 1                 # event still ingested
+    o = dict(obs[0])
+    # title-only fallback: 钢琴独奏音乐会 title carries its own CLASSICAL signal,
+    # but crucially the event is NEVER dropped/fabricated by the failed detail.
+    assert o["data_status"] == "VERIFIED"
+    assert o["music_scope"] == "CLASSICAL"
+    conn.close()
+
+
+# ---------------------------------------------------------------------------
+# 6.8  formal path programme evidence (Task D): detail 成功恢复 CLASSICAL
+# ===========================================================================
+
+def test_formal_path_program_evidence_restores_classical(tmp_path, monkeypatch):
+    """Through the FORMAL runner, a generic-title event whose official detail
+    曲目 section supplies real composers is promoted to CLASSICAL — proving the
+    formal entry actually consumes program_fetch (not just the standalone run)."""
+    # A generic "新年音乐会" title whose own detail carries a real classical
+    # programme (施特劳斯/柴可夫斯基 etc. names on the official page).
+    payload = {
+        "code": 200,
+        "data": [{
+            "projectId": "241567017",
+            "projectName": "中国交响乐团2027新年音乐会",
+            "projectRound": json.dumps({
+                "data": [{
+                    "eventId": "292556",
+                    "eventStartTime": "2026-12-26 19:30",
+                    "eventSaleState": 2,
+                    "priceList": [5000, 8000],
+                }]
+            }),
+        }],
+    }
+    _monkey_fetch_list(monkeypatch, {"2026-12": payload})
+
+    # programme evidence from the official detail page (real 亨德尔/瓦格纳 names)
+    def fake_fetch_detail(project_id):
+        assert project_id == "241567017"
+        return ("<p>【重要提示】请提前到场</p>"
+                "<p>本场演出一米二以下儿童谢绝入场</p>"
+                "<p>曲目</p>"
+                "<p>亨德尔《皇家焰火音乐》序曲</p>"
+                "<p>瓦格纳《唐豪瑟》序曲（巴黎版）</p>"
+                "<p>*演出曲目及顺序以现场为准</p>"
+                "<p>【阵容介绍】乐团曲目视野宽广</p>")
+
+    monkeypatch.setattr(bmh, "fetch_project_detail", fake_fetch_detail)
+
+    audit = tmp_path / "audit2"
+    out = tmp_path / "out2.sqlite"
+    rc = runner.main(["--audit-dir", str(audit), "--out", str(out),
+                      "--today", "2026-12-14"])
+    assert rc == 0
+
+    conn = sqlite3.connect(str(out))
+    conn.row_factory = sqlite3.Row
+    ev = dict(conn.execute("SELECT event_json, music_scope, data_status, "
+                           "is_recommendable FROM events").fetchone())
+    assert ev["music_scope"] == "CLASSICAL"
+    assert ev["data_status"] == "VERIFIED"
+    # restored event is recommendable in its window (2026-12-14, 12-26 within +30)
+    assert ev["is_recommendable"] == 1
+    conn.close()
+
+
+# ---------------------------------------------------------------------------
 # 6. 采集失败 -> State A full_failure
 # ---------------------------------------------------------------------------
 
