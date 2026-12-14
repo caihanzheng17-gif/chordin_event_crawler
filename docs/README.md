@@ -8,8 +8,9 @@
 
 ## 一、当前正式交付状态
 
-- **当前正式 delivery 指针**：`M4_S3_CURRENT/current_run.json`（运行数据在仓库 `M4_S3_RUNS/20261213-223907-462849/`；M7-I GZDJY 正式接入，20 输入 / 987 observations / 230 recommendable / 69 INCLUDED）。
+- **当前正式 delivery 指针**：`M4_S3_CURRENT/current_run.json`（当前 delivery：`M4_S3_RUNS/20261214-150239-306383/`；Task F：17 个去重来源输入 / 855 observations / 845 projected / 186 recommendable / 75 INCLUDED / 102 OUTSIDE_WINDOW / 9 NEEDS_REVIEW / 31 on-sale）。
 - **全国来源阶段关闭（最新汇总）**：`delivery/national/CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md`
+- **M7 Task F 正式持续运行与 M4-S3 交付**：`delivery/national/M7_TASKF_BMH_OFFICIAL_DELIVERY_20261214.md`（20 个 registry 配置项去重为 17 个实际输入；855 observations / 186 recommendable / 75 INCLUDED；正式指针已切换）。
 - **广州 + 全国来源最终关闭**：`delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md`
 
 ### 各城市正式状态（代表正式交付 / 发布 / 收口文档）
@@ -17,7 +18,7 @@
 | 城市/层 | 正式状态文档 |
 |---|---|
 | 全国（Project Lead / 来源主链） | `delivery/national/M7_WU_NATIONAL_PROJECT_LEAD_DELIVERY_REPORT.md`、`delivery/national/M7_SOURCE_MAINLINE_INTEGRATION_SUMMARY_REPORT.md` |
-| 北京 | `delivery/cities/beijing/M7_BEIJING_PHASE1_FORMAL_DELIVERY.md`、`M7_BEIJING_M6_DELIVERY_ATTRIBUTION.md`、`M7_BMH_FORMAL_INCREMENTAL_REDELIVERY.md`、`M7_BEIJING_CLASSICAL_CANDIDATE_FORMAL_STATUS_TRANSITION.md`。<br/>**Task C/D/E program 证据与施特劳斯词表**：`delivery/cities/beijing/M7_BMH_PROGRAM_EVIDENCE_DELIVERY_CDE_20261214.md` |
+| 北京 | `delivery/cities/beijing/M7_BEIJING_PHASE1_FORMAL_DELIVERY.md`、`M7_BEIJING_M6_DELIVERY_ATTRIBUTION.md`、`M7_BMH_FORMAL_INCREMENTAL_REDELIVERY.md`、`M7_BEIJING_CLASSICAL_CANDIDATE_FORMAL_STATUS_TRANSITION.md`。<br/>**Task C/D/E program 证据与施特劳斯词表**：`delivery/cities/beijing/M7_BMH_PROGRAM_EVIDENCE_DELIVERY_CDE_20261214.md`；Task F 正式运行结果见全国交付记录。 |
 | 上海 | `delivery/cities/shanghai/M6_LEYOU_ANTICKET_FORMAL_DELIVERY_REPORT.md`、`M6_LEYOU_DETAIL_BRIDGE_FORMAL_INTEGRATION_REPORT.md` |
 | 广州 | `delivery/cities/guangzhou/M7_GSO_XINGHAI_RUNTIME_ACTIVATION.md`、`verification/M7I_GZDJY_FORMAL_DELIVERY_20261213.md`（GZDJY 正式接入，另见 `delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md`） |
 | 深圳 | `delivery/cities/shenzhen/M7_SZYYT_TASK_G_FORMAL_INCREMENTAL_DELIVERY.md`、`M7_SHENZHEN_SOURCES_RUNTIME_CLOSEOUT.md` |
