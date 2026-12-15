@@ -64,6 +64,7 @@ _CITY_CANONICAL = {
     "香港": "香港",        # R2 (2026-12-10) — keep self-consistent for dedup/fingerprint
     "Hong Kong": "香港",   # R2 (2026-12-10) — HK Phil source may surface the EN city token
     "香港特别行政区": "香港",  # R2 (2026-12-10) — full official name variant
+    "杭州市": "杭州",      # ZJSO (2026-12-15, owner 决策) — 浙江交响乐团
 }
 
 

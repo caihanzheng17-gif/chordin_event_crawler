@@ -1,0 +1,34 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//浙江交响乐团 - ECPv6.18.4//NONSGML v1.0//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:浙江交响乐团
+X-ORIGINAL-URL:https://www.zjso.org
+X-WR-CALDESC:浙江交响乐团的活动
+REFRESH-INTERVAL;VALUE=DURATION:PT1H
+X-Robots-Tag:noindex
+X-PUBLISHED-TTL:PT1H
+BEGIN:VTIMEZONE
+TZID:Asia/Shanghai
+BEGIN:STANDARD
+TZOFFSETFROM:+0800
+TZOFFSETTO:+0800
+TZNAME:CST
+DTSTART:20250101T000000
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+DTSTART;TZID=Asia/Shanghai:20261227T193000
+DTEND;TZID=Asia/Shanghai:20261227T213000
+DTSTAMP:20261215T075134Z
+CREATED:20261215T073549Z
+LAST-MODIFIED:20261215T075134Z
+UID:9284-1798399800-1798407000@www.zjso.org
+SUMMARY:2027新年音乐会
+DESCRIPTION:浙江交响乐团2026音乐季-浙江交响乐团2027新年音乐会 \n1、《威廉退尔》序曲  作曲:罗西尼\n2、《诗画浙江》  作曲:邬娜\n3、《晚会圆舞曲》  作曲:弗兰兹·雷哈尔\n4、女高音独唱 女高音:马亚囡\n《我爱你中国》  作词:瞿琮作曲:郑秋枫\n《我亲爱的爸爸》\n5、《野蜂飞舞》 作曲:贾科莫·普契尼 编配:郭思达\n6、《青春回响》  编配:谭畅\n7、男高音独唱 男高音:沈佳瑜\n《两地曲》  作词:王森作曲:朱良镇\n《今夜无人入睡》  作曲:贾科莫·普契尼\n8、《放下三棒鼓，扛起红缨枪》 作词:梅少山、张敬安、梅会召、欧阳谦叔 作曲:张敬安、欧阳谦叔\n《阳光路上》  作词:甲丁、王晓岭 作曲:张宏光\n演唱:浙江省直机关合唱团\n《思念》  作词:乔羽 作曲:谷建芬\n9、《领航》  作词:集体 创作 作曲:亢竹青\n演唱:浙江省政协合唱团\n10、《亲爱的你啊》 作词:温莨、任素汐 作曲:瞿子\n《青春如歌》  配器:邬娜\n演唱:浙江交响乐团合唱团
+URL:https://www.zjso.org/event/2027newyearsconcert/
+LOCATION:杭州运河大剧院・歌剧厅\, 浙江省杭州市拱墅区桥弄街399号
+ATTACH;FMTTYPE=image/png:https://www.zjso.org/wp-content/uploads/2026/12/1227.png
+END:VEVENT
+END:VCALENDAR

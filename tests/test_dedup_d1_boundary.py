@@ -108,8 +108,10 @@ def test_8_city_canonicalization():
     assert normalize_city("南京市") == normalize_city("南京")
     # R1-E (2026-12-09, owner 决策): 天津 suffixed/ bare forms unify for dedup.
     assert normalize_city("天津市") == normalize_city("天津")
+    # ZJSO (2026-12-15, owner 决策): 杭州 suffixed/ bare forms unify for dedup.
+    assert normalize_city("杭州市") == normalize_city("杭州")
     # Unknown cities pass through unchanged (never invent data)
-    assert normalize_city("杭州市") == "杭州市"
+    assert normalize_city("桂林市") == "桂林市"
     assert normalize_city(None) is None
     # Canonical city makes the city gate pass for the 上海市/上海 pair specifically
     assert is_probable_duplicate(

@@ -24,6 +24,7 @@
 | 深圳 | `delivery/cities/shenzhen/M7_SZYYT_TASK_G_FORMAL_INCREMENTAL_DELIVERY.md`、`M7_SHENZHEN_SOURCES_RUNTIME_CLOSEOUT.md` |
 | 天津 | `delivery/cities/tianjin/R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md`、`R1_F_TJYY8_FORMAL_INGESTION_REPORT.md` |
 | 香港 | `delivery/cities/hongkong/HK_LCSD_FORMAL_PUBLISH_REPORT.md`、`R4_HKAF_FORMAL_PUBLISH_REPORT.md`、`R2_HONGKONG_HKPHIL_IMPLEMENTATION_REPORT.md` |
+| 杭州 | **ZJSO Adapter 已实现并通过 Owner Review，代码已同步 master（未正式发布）**：`verification/ZJSO_ADAPTER_IMPLEMENTATION_AND_LIVE_VALIDATION_20261215.md`。Tribe Events 结构化发现（sitemap + iCal + JSON-LD）；真实隔离验证 2026-12-27 新年音乐会 → VERIFIED+CLASSICAL+INCLUDED；正式 M4 指针未切换、ZJSO 数据未正式发布。 |
 
 ---
 
@@ -68,6 +69,7 @@
 - [`verification/M7G_GZDJY_PAGINATION_FIX_AND_LIVE_VALIDATION_20261213.md`](verification/M7G_GZDJY_PAGINATION_FIX_AND_LIVE_VALIDATION_20261213.md) —— **M7-G GZDJY 分页修复与隔离真实验证**：`searchV5` 在 PageSize≥20 退化空包、PS=10 第 2 页退化漏项；**PS=5 为实测可靠完整枚举**（15 节目/34 场次/6 CLASSICAL+VERIFIED，含 PS 交叉核对发现第二个缺陷）；修复 `sources/gzdjy.py`（`_WORKING_PAGE_SIZE=5` + 空页/无新唯一终止 + `program_id` 去重 + 首页空而 total>0 抛异常守卫 + fetcher 注入）与对应 Adapter 测试（38 passed）；**未改 Frozen Core / 语义**。同批来源状态矩阵收尾：`M7G_SOURCE_STATUS_CONSOLIDATION_CLOSEOUT_20261213.md`、`M7G_FORMAL_SOURCE_INPUT_COVERAGE_REVIEW_20261213.md`、`M7G_GZDJY_REAL_EVENT_INCREMENTAL_VALUE_REVIEW_20261213.md`、`M7G_CPO_REAL_EVENT_INCREMENTAL_VALUE_REVIEW_20261213.md`、`M7G_NJSJY_START_TIME_ROOTCAUSE_REVIEW_20261213.md`（CPO/njsjy 均维持观察）。
 - [`verification/M7H_GZDJY_FULL_CATALOGUE_ACCESS_PREP_20261213.md`](verification/M7H_GZDJY_FULL_CATALOGUE_ACCESS_PREP_20261213.md) —— **M7-H GZDJY 完整目录接入准备**：生产 runner 移除"音乐会"栏目预筛选，完整目录进入既有 build_event→frozen 分类器链路（非古典自然回落 NON_CLASSICAL）；隔离完整目录基线与 M7-G 一致（34 事件/6 CLASSICAL+VERIFIED/ticket 全 UNKNOWN）；全量 2006 passed / 3 skipped。
 - [`verification/M7I_GZDJY_FORMAL_DELIVERY_20261213.md`](verification/M7I_GZDJY_FORMAL_DELIVERY_20261213.md) —— **M7-I GZDJY 正式接入与正式 M4 delivery**：以完整目录路径生成正式输入 `gzdjy-08bc4757...`（34 事件/6 CLASSICAL+VERIFIED），进入新正式 delivery **`20261213-223907-462849`**（20 输入/observations 987/projected 921/recommendable 230/INCLUDED 69/OUTSIDE_WINDOW 160/NEEDS_REVIEW 1/on_sale 26/csfg 8）；原 224 条推荐零丢失、新增 6 条 GZDJY；ticket 34 全 UNKNOWN；§10 指标口径补遗、§11 正式指针原子切换（由 `20261213-090118-704470` 切换，旧指针保留历史身份）。
+- [`verification/ZJSO_ADAPTER_IMPLEMENTATION_AND_LIVE_VALIDATION_20261215.md`](verification/ZJSO_ADAPTER_IMPLEMENTATION_AND_LIVE_VALIDATION_20261215.md) —— **浙江交响乐团（zjso）Adapter 最小实现与隔离真实验证（2026-12-15）**：Owner 决策新增 `CITY_TZ["杭州"]=Asia/Shanghai` 与 `_CITY_CANONICAL["杭州市"]="杭州"`；Tribe Events 结构化发现（sitemap + iCal + JSON-LD），Adapter `sources/zjso.py`、Runner `scripts/run_zjso.py`、Registry 能力登记；**真实隔离验证**：2026-12-27 新年音乐会（杭州运河大剧院・歌剧厅）→ VERIFIED+CLASSICAL → recommendable=1 → M4 隔离 INCLUDED；票态 UNKNOWN；2027-03-26 金沙湖静态卡未入 Tribe 排期故首轮不覆盖（如实记录）。**全量 2039 passed / 3 skipped**。**代码已同步 master；正式 M4 指针未切换、ZJSO 数据未正式发布**。
 
 ---
 

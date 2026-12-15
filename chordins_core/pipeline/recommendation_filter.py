@@ -56,6 +56,7 @@ CITY_TZ: dict[str, str] = {
     "天津": "Asia/Shanghai",  # R1-E (2026-12-09, owner 决策)
     "香港": "Asia/Hong_Kong",  # R2 (2026-12-10, owner 决策) — Hong Kong is UTC+8.
                               # Asia/Hong_Kong is the correct IANA zone (not Asia/Shanghai).
+    "杭州": "Asia/Shanghai",  # ZJSO (2026-12-15, owner 决策) — 浙江交响乐团 (Hangzhou).
 }
 
 # First-batch crossover pop artists, explicitly scoped by the approved product

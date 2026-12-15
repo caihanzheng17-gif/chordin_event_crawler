@@ -434,4 +434,12 @@ def default_registry() -> Registry:
             discovery_kinds=(KIND_CONCRETE_STOP,),
             run_frequency="weekly (run_hkphil.py)",
             basis="SOURCE_TRUST_MATRIX (hkphil) + sources/hkphil.py"),
+        # 大陆城市级：浙江交响乐团 —— 逐场 concrete_stop（杭州，Tribe Events 结构化）
+        SourceCapability(
+            source="zjso", name="浙江交响乐团 ZJSO", category="Discovery",
+            cities=("杭州",), can_discover_hong_kong=False,
+            discovery_kinds=(KIND_CONCRETE_STOP,),
+            run_frequency="offline/real (run_zjso.py)",
+            basis="SOURCE_TRUST_MATRIX (zjso) + sources/zjso.py + "
+                  "HANGZHOU_ZJSO_SOURCE_RECONNAISSANCE_20261215.md"),
     ])
