@@ -169,12 +169,12 @@ source_url：`https://www.zjso.org/event/2027newyearsconcert/`
 
 ## 十、Git 状态
 
-**本次变更（已实现，未提交）**：
-- 修改：`chordins_core/pipeline/normalize.py`、`chordins_core/pipeline/recommendation_filter.py`、`chordins_core/sources/registry.py`、`tests/test_dedup_d1_boundary.py`
-- 新增：`chordins_core/sources/zjso.py`、`scripts/run_zjso.py`、`tests/test_zjso_adapter.py`、`chordins_core/fixtures/zjso/`（3 fixtures）
+**本次变更已正式同步 GitHub**：
+- Commit：`559c9ba`（`feat(zjso): add Zhejiang Symphony Orchestra adapter + Hangzhou city support`）。
+- 13 个文件，`+2203/-1`：Adapter、Runner、Registry、杭州时区与城市归一、16 项 Adapter 测试、Dedup 配套测试、3 个真实抓取 fixtures、本交付报告，以及 `docs/README.md` / 根目录 `README.md` 状态索引。
+- GitHub `master` 已基于 `97b9d124` 快进并包含本提交；提交后本地 `master` 与 `origin/master` 一致（按交付报告记录）。
+- 定向回归：27 passed；实现验收时全量测试：2039 passed / 3 skipped。
 
-**既有遗留（任务前已存在，未触碰/未清理）**：`docs/README.md`(M)、`ARCHITECTURE_IMPLEMENTATION_PLAN_20261211.md`、`_m7f_formal_driver.py`、`_m7f_pointer_switch.py`、`docs/delivery/national/M7_TASKF_BMH_OFFICIAL_DELIVERY_20261214.md`、四份成都/杭州侦察报告。
-
-**HEAD = `afed30c`；未做任何 git 提交/推送/分支/同步操作**（不处理 HEAD 与 GitHub master 的差异）。
-
-等待 Owner Review。
+**正式发布边界保持不变**：
+- 未生成正式 M4 delivery，未切换 `M4_S3_CURRENT/current_run.json`；正式指针仍为 `20261214-150239-306383`。
+- 未将 ZJSO 数据纳入正式 delivery；当前状态为 Adapter 已实现、Owner Review 通过、代码已同步，等待后续正式发布决策。
