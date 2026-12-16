@@ -1,7 +1,8 @@
 # 杭州城市来源体系收尾 · 正式交付报告（2026-12-16）
 
-> 基线：正式 HEAD=`559c9ba`；正式 delivery=`20261214-150239-306383`；M4-S3 指针
-> **未切换**（按授权：正式指针切换须 Owner 审查，本报告仅就绪候选）。
+> 基线：正式 HEAD=`c537d15`（本文一稿 HEAD=`559c9ba`）；正式 delivery（发布后）=
+> **`20261216-112131-710371`**（发布前=`20261214-150239-306383`）；M4-S3 指针
+> **已由 Owner 授权切换**（`publish_m4_s3_current`，2026-12-16）。
 > 任务：杭州城市来源体系收尾（ZJSO 正式投产 / HPO 乐季页 Discovery / 杭州·浙江审批 /
 > 全国源杭州站衔接 / 本地场次证据），信息流经既有生命周期，零 Core 改动。
 
@@ -11,8 +12,8 @@
 
 | 工作流 | 对象 | 结论 | 交付物 |
 |---|---|---|---|
-| A1 | ZJSO 浙江交响乐团 | **正式投产就绪**（真实采集 1 场，VERIFIED+CLASSICAL+杭州，窗内） | `run_zjso.py`（既有）+ 本报告 |
-| A2 | HPO 杭州爱乐乐季页 | **Discovery/核验层接入**（10 场 SSR 排期 + P6 握手 + HZPH-1 核验） | `hpo_discovery.py` + `run_hpo_discovery.py` + 测试 |
+| A1 | ZJSO 浙江交响乐团 | **正式投产并已接入正式推荐链路**（真实采集 1 场，VERIFIED+CLASSICAL+杭州，窗内 INCLUDED） | `run_zjso.py`（既有）+ 正式发布 |
+| A2 | HPO 杭州爱乐乐季页 | **Discovery/核验层接入**（10 场 SSR 排期 + P6 握手 + HZPH-1 核验，不进推荐 Event） | `hpo_discovery.py` + `run_hpo_discovery.py` + 测试 |
 | B1 | 杭州市级文旅审批 | **DEFER**（无 SSR 营业性演出审批列，结果委外省级 JS 平台） | 可溯源理由 |
 | B2 | 浙江省级文旅审批 | **DEFER**（省文旅厅子域 DNS 不解析；省级办件为 JS 通用型无演出结构化字段） | 可溯源理由 |
 | C | 全国源（吴氏/KAJIMOTO）杭州站 | **维持全国定位，零杭州线索可传递**（结构性无杭州锚），不建重复适配器 | 证据 |
@@ -142,8 +143,26 @@ GBK 子进程解码环境问题，与本次改动无关；新增 `test_hpo_disco
 | 本地场次 D | 维持非独立 |
 | Core 冻结 | **零修改**（models/event.py、dedup、identity、event_diff、lifecycle、quality_flags、validate 均未动） |
 | Event V1.1 | 未变；is_recommendable=VERIFIED+CLASSICAL；ticket_status=UNKNOWN 保持 |
-| 指针 | M4-S3 `current_run` 仍=`20261214-150239-306383`，**未切换（待 Owner）** |
+| 指针 | M4-S3 `current_run` **已切换** = `20261216-112131-710371`（发布前=`20261214-150239-306383`） |
 | 测试 | 2046 passed / 3 skipped / 3 failed（v18 GBK 环境，非本次）+ 新增 10 HPO |
+
+### 7.1 正式发布核对（2026-12-16，delivery `20261216-112131-710371`）
+
+| 验收项 | 结果 |
+|---|---|
+| 新/旧指针 & delivery ID | 新 `20261216-112131-710371`（旧 `20261214-150239-306383`），`local_today=2026-12-16` |
+| ZJSO 事件进正式推荐 | ✅ `2027新年音乐会` 1b0b367f42d5510d，2026-12-27 19:30 杭州运河大剧院・歌剧厅，`INCLUDED` |
+| 杭州推荐增量 | ✅ 杭州 0→1（+1），来源 diff 仅 `zjso:[0,1]`，城市 diff 仅 `杭州:[0,1]`，与 ZJSO 实际事件数完全一致 |
+| HPO 未进 M4 | ✅ M4 中 HPO 行数=0（仅 Discovery/核验层，P6 CONCRETE_EVENT 握手） |
+| 其他城市/来源回归 | ✅ 无。18 源中 17 源逐源计数与旧 delivery 完全一致；除杭州外城市计数全一致 |
+| ticket_status=UNKNOWN | ✅ ZJSO 行 `ticket_status=UNKNOWN` 保留，未推断/未覆盖 |
+| 全量测试 | ✅ 2046 passed / 3 skipped / 3 failed（v18 GBK 环境，非本次） |
+| 正式统计 | observations 856（+1）/ recommendable 187（+1）/ INCLUDED 77 / on_sale 31；窗口 [12-16 .. +30] |
+
+**INCLUDED 77 vs 旧 75 说明**：+2 来自 **30 天窗口滑动再分类**（today 12-14→12-16），
+非新增事件。核验：3 场状态变化全部为窗口进出——`2513aa…`、`46e168…` OUTSIDE_WINDOW→INCLUDED
+（进入窗口），`2f0b39…` INCLUDED→OUTSIDE_WINDOW（离去，旧今天专属场）。逐源/逐城事件计数
+零变化，仅窗口位移。对比口径需标注 `today`（与既有 delivery 一致）。
 
 ## 8. 提交与代码清单
 
@@ -151,12 +170,22 @@ GBK 子进程解码环境问题，与本次改动无关；新增 `test_hpo_disco
   `tests/test_hpo_discovery.py`、`chordins_core/fixtures/hpo/plan.html`+`plan_p2.html`、
   `docs/reports/HANGZHOU_SOURCE_SYSTEM_FINALIZATION_20261216.md`、`docs/reports/*`（既有调查报告）。
 - 修改：`chordins_core/sources/registry.py`（加 `hpo` 能力登记）。
-- **未切换**正式指针；ZJSO FORMAL_DELIVERY 就绪待 Owner。
+- 代码提交：`c537d15`（已推送 origin/master）。正式发布数据（`M4_S3_RUNS/`、`M4_S3_CURRENT/`）
+  为 gitignored 运行产物，不入库；采集输入目录 `._gz_hangzhou_final/` 为一次性过渡。
+- **正式发布完成**：`publish_m4_s3_current` → delivery `20261216-112131-710371`，指针已切换。
 
-## 9. 待 Owner 决策
+## 9. 正式发布记录（Owner 已授权，2026-12-16）
 
-1. **A1 ZJSO 正式发布**：当前 `current_run` 指针切换为含杭州的 build（ZJSO 1 场 + HPO 发现层）
-   ——需 Owner 批准走 `publish_m4_s3_current` 正式流程（本任务不擅自切换）。
-2. **HPO 发现层定位**：确认 HPO 维持「Discovery/核验，不进推荐 Event」不变的共识。
+1. **A1 ZJSO 已正式接入推荐链路**：`publish_m4_s3_current` 以 18 源（17 权威基线 + `zjso.ndjson`）
+   重建并泛指针切换为 `20261216-112131-710371`。ZJSO `2027新年音乐会`（2026-12-27 19:30 杭州运河
+   大剧院・歌剧厅，VERIFIED+CLASSICAL）进正式推荐且窗内 INCLUDED；`ticket_status=UNKNOWN` 保留。
+2. **HPO 维持 Discovery/核验层**：M4 中 HPO 行数=0；10 条 DiscoveryRecord 保持 P6 CONCRETE_EVENT
+   握手，未转为推荐 Event，未计入 M4 增量。发布后复核 HPO 独立运行能力正常（10 场 P6 握手）。
 3. **B1/B2 DEFER** 既成决策归档；未来若需预警层，仅当省级办件 AJAX 契约被逆向且
    按「省文旅厅 deptId+营业性演出」结构化后，考虑新 adapter（独立于 gd_whly，另行立项）。
+
+**六、最终口径**
+- **ZJSO**：正式推荐链路已接入（1 场杭州 VERIFIED+CLASSICAL）。
+- **HPO**：Discovery/核验层已接入，不进入推荐 Event。
+- **杭州市级审批、浙江省级审批**：DEFER（可溯源）。
+- **吴氏/KAJIMOTO**：继续保持全国来源定位（不扩杭州，零代码）。
