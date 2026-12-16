@@ -442,4 +442,12 @@ def default_registry() -> Registry:
             run_frequency="offline/real (run_zjso.py)",
             basis="SOURCE_TRUST_MATRIX (zjso) + sources/zjso.py + "
                   "HANGZHOU_ZJSO_SOURCE_RECONNAISSANCE_20261215.md"),
+        # 大陆城市级：杭州爱乐（官网乐季页）—— 逐场 concrete_stop（杭州，乐季 Discovery / 核验层）
+        SourceCapability(
+            source="hpo", name="杭州爱乐乐团 HPO", category="Discovery",
+            cities=("杭州",), can_discover_hong_kong=False,
+            discovery_kinds=(KIND_CONCRETE_STOP,),
+            run_frequency="offline/real (run_hpo_discovery.py)",
+            basis="SOURCE_TRUST_MATRIX (hpo) + sources/hpo_discovery.py + "
+                  "HZPH_2_DELIVERY.md (官网 plan.html 结构化 SSR 实测)"),
     ])
