@@ -458,4 +458,20 @@ def default_registry() -> Registry:
             run_frequency="offline/real (run_snpac.py)",
             basis="SOURCE_TRUST_MATRIX (snpac) + sources/snpac.py + "
                   "XIAN_SOURCE_SURVEY.md (getHotProgramList.xhtml 结构化JSON 实测)"),
+        # 大陆城市级：厦门爱乐 —— 逐场 concrete_stop（厦门，官方乐团 NewsList 结构化）
+        SourceCapability(
+            source="xmpo", name="厦门爱乐乐团 XMPO", category="Discovery",
+            cities=("厦门",), can_discover_hong_kong=False,
+            discovery_kinds=(KIND_CONCRETE_STOP,),
+            run_frequency="offline/real (run_xmpo.py)",
+            basis="SOURCE_TRUST_MATRIX (xmpo) + sources/xmpo.py + "
+                  "XIAMEN_SOURCE_SURVEY.md (NewsList.ashx 结构化JSON 实测; 反爬403间歇)"),
+        # 大陆城市级：闽南大戏院 —— 逐场 concrete_stop（厦门，searchV5 票务 复用 gzdjy 契约）
+        SourceCapability(
+            source="mndxy", name="闽南大戏院 MNDXY", category="Discovery",
+            cities=("厦门",), can_discover_hong_kong=False,
+            discovery_kinds=(KIND_CONCRETE_STOP,),
+            run_frequency="offline/real (run_mndxy.py)",
+            basis="SOURCE_TRUST_MATRIX (mndxy) + sources/mndxy.py + "
+                  "XIAMEN_SOURCE_SURVEY.md (searchV5 urlencoded jsondata, OrgId=87/SiteId=53)"),
     ])
