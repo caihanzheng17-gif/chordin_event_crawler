@@ -450,4 +450,12 @@ def default_registry() -> Registry:
             run_frequency="offline/real (run_hpo_discovery.py)",
             basis="SOURCE_TRUST_MATRIX (hpo) + sources/hpo_discovery.py + "
                   "HZPH_2_DELIVERY.md (官网 plan.html 结构化 SSR 实测)"),
+        # 大陆城市级：西安官方票务 snpac（陕西大剧院/西安音乐厅集团）—— 逐场 concrete_stop（西安）
+        SourceCapability(
+            source="snpac", name="西安票务 SnPAC", category="Discovery",
+            cities=("西安",), can_discover_hong_kong=False,
+            discovery_kinds=(KIND_CONCRETE_STOP,),
+            run_frequency="offline/real (run_snpac.py)",
+            basis="SOURCE_TRUST_MATRIX (snpac) + sources/snpac.py + "
+                  "XIAN_SOURCE_SURVEY.md (getHotProgramList.xhtml 结构化JSON 实测)"),
     ])

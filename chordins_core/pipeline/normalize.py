@@ -65,6 +65,8 @@ _CITY_CANONICAL = {
     "Hong Kong": "香港",   # R2 (2026-12-10) — HK Phil source may surface the EN city token
     "香港特别行政区": "香港",  # R2 (2026-12-10) — full official name variant
     "杭州市": "杭州",      # ZJSO (2026-12-15, owner 决策) — 浙江交响乐团
+    "西安市": "西安",      # Xi'an SnPAC (本阶段, owner 决策) — 陕西大剧院/西安音乐厅
+    "厦门市": "厦门",      # 厦门爱乐/闽南大戏院 (本阶段, owner 决策)
 }
 
 
