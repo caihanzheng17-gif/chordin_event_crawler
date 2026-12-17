@@ -120,7 +120,13 @@ def classify(program_text: str, performer_text: str = "", title_text: str = "") 
 
     # R1-D: instrument/vocal keywords are strong repertoire signals, but must
     # not classify education/competition content (钢琴比赛, 乐器培训...).
-    in_education = any(word in keyword_text for word in EDUCATION_CONTEXT_WORDS)
+    # Education-context scan is limited to title + program only: a performer
+    # name that happens to embed an education word (e.g. 阿比赛尔·捷杰耶夫
+    # contains "比赛") must NOT suppress a genuine classical signal. Performers
+    # still participate in every other judgment (composer / form / instrument /
+    # musical / non-classical) via the combined text below.
+    education_text = f"{program_text} {title_text}"
+    in_education = any(word in education_text for word in EDUCATION_CONTEXT_WORDS)
     keyword_signal = any(word in keyword_text for word in CLASSICAL_FORM_WORDS) or \
         any(word in keyword_text for word in CLASSICAL_INSTRUMENTS)
     has_keyword_classical = keyword_signal and not in_education

@@ -21,7 +21,7 @@ import subprocess
 import sys
 from datetime import date
 
-from chordins_core.models.event import DataStatus, TicketStatus
+from chordins_core.models.event import DataStatus, MusicScope, TicketStatus
 from chordins_core.pipeline.recommend import is_recommendable
 from chordins_core.sources import xmpo
 
@@ -97,16 +97,21 @@ def test_build_event_complete_fields():
 def test_classical_classification_honest():
     events = xmpo.build_concert_events(_items(), TODAY)
     e = events[0]
-    # Content 载曲目（格林卡 歌剧《鲁斯兰与柳德米拉》序曲）与演奏者，仍不强标 CLASSICAL
-    assert e.music_scope is None
-    assert e.data_status == DataStatus.NEEDS_CHECK
+    # Content 载曲目（格林卡 歌剧《鲁斯兰与柳德米拉》序曲）与演奏者。曲目段含
+    # 歌剧（CLASSICAL_FORM_WORDS）→ CLASSICAL。演奏者姓名「阿比赛尔·捷杰耶夫」
+    # 虽内嵌「比赛」子串，但不参与教育上下文过滤（DP task），不再误伤为 None。
+    assert e.music_scope == MusicScope.CLASSICAL
+    # 曲目段含歌剧古典形式词 -> validate 将含纲领证据的事件定为 VERIFIED。
+    assert e.data_status == DataStatus.VERIFIED
 
 
-def test_recommendable_zero():
+def test_recommendable_one_rainbow():
     events = xmpo.build_concert_events(_items(), TODAY)
     rec = [e for e in events if is_recommendable(e)]
-    # 唯一未来场次 scope=None -> 0 推荐（诚实，不放宽）
-    assert len(rec) == 0
+    # 唯一未来场次「俄罗斯的虹光」曲目段含歌剧（CLASSICAL），演奏者姓名内嵌
+    # 「比赛」不再误伤 -> 恢复为 CLASSICAL 且 VERIFIED -> 1 推荐（DP task 修复）。
+    assert len(rec) == 1
+    assert "虹光" in rec[0].event_name
 
 
 # ---------------------------------------------------------------------------
