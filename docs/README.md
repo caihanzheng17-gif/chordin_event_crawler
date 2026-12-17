@@ -25,6 +25,7 @@
 | 天津 | `delivery/cities/tianjin/R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md`、`R1_F_TJYY8_FORMAL_INGESTION_REPORT.md` |
 | 香港 | `delivery/cities/hongkong/HK_LCSD_FORMAL_PUBLISH_REPORT.md`、`R4_HKAF_FORMAL_PUBLISH_REPORT.md`、`R2_HONGKONG_HKPHIL_IMPLEMENTATION_REPORT.md` |
 | 杭州 | **ZJSO Adapter 已实现并通过 Owner Review，代码已同步 master（未正式发布）**：`verification/ZJSO_ADAPTER_IMPLEMENTATION_AND_LIVE_VALIDATION_20261215.md`。Tribe Events 结构化发现（sitemap + iCal + JSON-LD）；真实隔离验证 2026-12-27 新年音乐会 → VERIFIED+CLASSICAL+INCLUDED；正式 M4 指针未切换、ZJSO 数据未正式发布。 |
+| 西安 / 厦门 | **来源深化 Round 2（2026-12-17）**：`reports/XIAN_XIAMEN_ROUND2_DEEPENING_20261217.md`。厦门 xmpo/mndxy live 仍未恢复（403 / 连接强关）；西安 snpac live 正常（22 条稳定）；**发现 snpac 官方详情接口 `getProgramById`（逐节目 JSON，但节目为图片、无文本曲目）**；核心发现 = xmpo「俄罗斯的虹光」被 performer 名『阿比赛尔』→『比赛』伪教育上下文误压（冻结 classify 误判 None，须 Owner 决策）；仅「美声的魅力 01-16」随窗口滑入成为 1 条窗内 INCLUDED 候选（未切指针）。重庆维持观望。Core/分类/正式 M4 零改动。 |
 
 ---
 
@@ -70,6 +71,7 @@
 - [`verification/M7H_GZDJY_FULL_CATALOGUE_ACCESS_PREP_20261213.md`](verification/M7H_GZDJY_FULL_CATALOGUE_ACCESS_PREP_20261213.md) —— **M7-H GZDJY 完整目录接入准备**：生产 runner 移除"音乐会"栏目预筛选，完整目录进入既有 build_event→frozen 分类器链路（非古典自然回落 NON_CLASSICAL）；隔离完整目录基线与 M7-G 一致（34 事件/6 CLASSICAL+VERIFIED/ticket 全 UNKNOWN）；全量 2006 passed / 3 skipped。
 - [`verification/M7I_GZDJY_FORMAL_DELIVERY_20261213.md`](verification/M7I_GZDJY_FORMAL_DELIVERY_20261213.md) —— **M7-I GZDJY 正式接入与正式 M4 delivery**：以完整目录路径生成正式输入 `gzdjy-08bc4757...`（34 事件/6 CLASSICAL+VERIFIED），进入新正式 delivery **`20261213-223907-462849`**（20 输入/observations 987/projected 921/recommendable 230/INCLUDED 69/OUTSIDE_WINDOW 160/NEEDS_REVIEW 1/on_sale 26/csfg 8）；原 224 条推荐零丢失、新增 6 条 GZDJY；ticket 34 全 UNKNOWN；§10 指标口径补遗、§11 正式指针原子切换（由 `20261213-090118-704470` 切换，旧指针保留历史身份）。
 - [`verification/ZJSO_ADAPTER_IMPLEMENTATION_AND_LIVE_VALIDATION_20261215.md`](verification/ZJSO_ADAPTER_IMPLEMENTATION_AND_LIVE_VALIDATION_20261215.md) —— **浙江交响乐团（zjso）Adapter 最小实现与隔离真实验证（2026-12-15）**：Owner 决策新增 `CITY_TZ["杭州"]=Asia/Shanghai` 与 `_CITY_CANONICAL["杭州市"]="杭州"`；Tribe Events 结构化发现（sitemap + iCal + JSON-LD），Adapter `sources/zjso.py`、Runner `scripts/run_zjso.py`、Registry 能力登记；**真实隔离验证**：2026-12-27 新年音乐会（杭州运河大剧院・歌剧厅）→ VERIFIED+CLASSICAL → recommendable=1 → M4 隔离 INCLUDED；票态 UNKNOWN；2027-03-26 金沙湖静态卡未入 Tribe 排期故首轮不覆盖（如实记录）。**全量 2039 passed / 3 skipped**。**代码已同步 master；正式 M4 指针未切换、ZJSO 数据未正式发布**。
+- [`reports/XIAN_XIAMEN_ROUND2_DEEPENING_20261217.md`](reports/XIAN_XIAMEN_ROUND2_DEEPENING_20261217.md) —— **西安/厦门 来源深化 Round 2（2026-12-17）**：厦门 xmpo/mndxy live 均未恢复（xmpo 403、mndxy 连接强关 WinError 10054，real runner 如实 `RUN_SOURCE_BLOCKED`）；西安 snpac live 正常（22 条，与 12-16 快照一致、单页无分页）。**新发现 snpac 官方详情接口 `getProgramById.xhtml`（表单 `programId`）**——稳定结构化逐节目 JSON，但 `programInfo` 为图片、无机器可读曲目文本。节目单证据逐场分档：仅 xmpo 俄罗斯的虹光载真实曲目文本（格林卡+歌剧序曲）但被冻结 classify 的「阿比赛尔→比赛」伪教育上下文误压（**根因已定位，最小修法供 Owner 决策，本轮不改**）；南捷克/XSO 新年、维也纳皇家、克莱德曼等均无或仅来源侧标签。窗口滑动后**美声的魅力 01-16**（CLASSICAL+VERIFIED）滑入窗内 → 唯一净新增窗内 INCLUDED 候选（未切指针）。重庆轻量复查维持观望。**Core/分类规则/正式 M4 数据零改动**；本报告未推送。
 
 ---
 
