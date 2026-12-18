@@ -80,6 +80,16 @@ M7-G 2026-12-13 复核：live 18 个未来场次，含 10 条 CLASSICAL 候选�
 逐场钟点来源，或产品另行批准相关技术路线（需 owner 另立项）。R1 城市配置（CITY_TZ 含 南京、
 _CITY_CANONICAL 含 南京市）为 owner 批准扩展。详证：`docs/verification/M7G_NJSJY_START_TIME_ROOTCAUSE_REVIEW_20261213.md`。
 
+**2026-12-18 官网改版复核（承接，仍维持观察）**：官网已改版恢复（不再「网站升级中」）；逐场墙钟
+钟点宿主从旧麦座 `maitix` 转为官网改版后的**新 H5 票务 `jsartapi`**（`http://221.226.75.111:8081/jsartapi`，
+`HaoConnect` 封装，接口 `product/session`/`product/detail`/`product/daysession` 的 `session_start_time`
+毫秒=逐场开演时间）。但该新接口**仍带 `Signature` 签名门禁**——非签名请求与按前端公开静态
+`secret='5vqAlGNJUGOGA4gTwO'` 复现的签名请求，实测均被服务端 `status:1` 拒绝；继续取数须逆向
+签名门禁（任务禁止）。全部**非签名公开接口**（`newOperasDetail`/`getTodays`/`getRequireDates`/`getPlaces`）
+仍仅项目级日期、**无钟点**。→ **触发条件 T1 仍未满足**（新接口非「非逆向」），维持观察，
+**无代码改动**、未进正式输入、未标 ACTIVE。真实运行（2026-12-18）：18 个未来音乐厅单日场次，
+10 条 CLASSICAL 候选，全 NEEDS_CHECK / 0 推荐。详证：`docs/verification/M7_NJSJY_SOURCE_REVISIT_20261218.md`。
+
 **2026-12-09 R1-E 登记：`tjyy8`（天津演艺网）= 天津第一方地区源【已正式交付】**
 `GET tjyy8.com/show/?type=7&page=N`（服务端 HTML 列表）+ `GET /show/detail/{id}`（服务端
 HTML，逐场含 wall-clock start_time/场馆/剧目票价/售票状态）→ `sources/tjyy8.py` +
