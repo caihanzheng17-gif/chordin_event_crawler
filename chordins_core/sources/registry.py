@@ -474,4 +474,24 @@ def default_registry() -> Registry:
             run_frequency="offline/real (run_mndxy.py)",
             basis="SOURCE_TRUST_MATRIX (mndxy) + sources/mndxy.py + "
                   "XIAMEN_SOURCE_SURVEY.md (searchV5 urlencoded jsondata, OrgId=87/SiteId=53)"),
+        # 大陆城市级：无锡保利平台（无锡大剧院/无锡交响音乐厅/宜兴保利）—— 逐场 concrete_stop（无锡）
+        # 两层契约（recon 实测 2026-12-18）：floor-bill-board 发现 + good/shows/{pid} 逐场
+        # showTime(日期+开演钟点)/场所/票档；票态歧义(stopSale)不虚构 -> 保留 UNKNOWN。
+        SourceCapability(
+            source="wxdjy", name="无锡保利平台 (无锡大剧院等)", category="Discovery",
+            cities=("无锡",), can_discover_hong_kong=False,
+            discovery_kinds=(KIND_CONCRETE_STOP,),
+            run_frequency="offline/real (run_wxdjy.py)",
+            basis="SOURCE_TRUST_MATRIX (wxdjy) + sources/wxdjy.py + "
+                  "M7_WUXI_CITYWIDE_CLASSICAL_SUPPLY_RECON_20261218.md "
+                  "(platform-backend: floor-bill-board + good/shows)"),
+        # 大陆城市级：无锡交响乐团官网 REST（chanId=37）—— 逐场 concrete_stop（无锡）
+        SourceCapability(
+            source="wuxisymphony", name="无锡交响乐团 WuxiSymphony", category="Discovery",
+            cities=("无锡",), can_discover_hong_kong=False,
+            discovery_kinds=(KIND_CONCRETE_STOP,),
+            run_frequency="offline/real (run_wuxisymphony.py)",
+            basis="SOURCE_TRUST_MATRIX (wuxisymphony) + sources/wuxisymphony.py + "
+                  "M7_WUXI_CITYWIDE_CLASSICAL_SUPPLY_RECON_20261218.md "
+                  "(customRest query chanId=37 结构化JSON 实测)"),
     ])

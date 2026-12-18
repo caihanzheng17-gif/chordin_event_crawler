@@ -59,6 +59,7 @@ CITY_TZ: dict[str, str] = {
     "杭州": "Asia/Shanghai",  # ZJSO (2026-12-15, owner 决策) — 浙江交响乐团 (Hangzhou).
     "西安": "Asia/Shanghai",  # Xi'an SnPAC (本阶段, owner 决策) — 陕西大剧院/西安音乐厅票务.
     "厦门": "Asia/Shanghai",  # 厦门爱乐/闽南大戏院 (本阶段, owner 决策).
+    "无锡": "Asia/Shanghai",  # Wuxi (2026-12-18, owner 决策) — 无锡交响乐团 + 保利场馆矩阵.
 }
 
 # First-batch crossover pop artists, explicitly scoped by the approved product

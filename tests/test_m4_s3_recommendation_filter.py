@@ -123,6 +123,39 @@ def test_other_cities_unchanged_by_tianjin():
         assert r["recommendation_status"] == "INCLUDED", (city, r)
 
 
+# ---- Wuxi city gate (2026-12-18, owner 决策) ---------------------------------
+
+def test_wuxi_city_included_in_window():
+    """无锡 is now an owner-accepted CITY_TZ city: an in-window, classical,
+    VERIFIED row is INCLUDED (not NEEDS_REVIEW 未知城市)."""
+    r = rf.classify(_event(city="无锡", event_date=str(IN)), TODAY)
+    assert r["recommendation_status"] == "INCLUDED", r
+
+
+def test_wuxi_city_outside_window_outside():
+    """Window logic still applies for 无锡 (same Asia/Shanghai clock)."""
+    r = rf.classify(_event(city="无锡", event_date=str(OUT_31)), TODAY)
+    assert r["recommendation_status"] == "OUTSIDE_WINDOW", r
+
+
+def test_wuxi_city_canonical_registered_in_normalize():
+    """normalize._CITY_CANONICAL maps 无锡市 -> 无锡 (dedup/fingerprint identity)."""
+    from chordins_core.pipeline.normalize import normalize_city
+    assert normalize_city("无锡市") == "无锡"
+
+
+def test_local_today_wuxi_returns_date():
+    """local_today('无锡') no longer raises; resolves via Asia/Shanghai."""
+    assert rf.local_today("无锡") is not None
+
+
+def test_other_cities_unchanged_by_wuxi():
+    """Adding 无锡 does not perturb the already-accepted cities."""
+    for city in ("北京", "上海", "深圳", "广州", "南京", "天津", "杭州", "西安", "厦门"):
+        r = rf.classify(_event(city=city, event_date=str(IN)), TODAY)
+        assert r["recommendation_status"] == "INCLUDED", (city, r)
+
+
 # ---- 3. UNKNOWN ticket stays in main list -----------------------------------
 
 def test_unknown_ticket_stays_included_and_labeled():
