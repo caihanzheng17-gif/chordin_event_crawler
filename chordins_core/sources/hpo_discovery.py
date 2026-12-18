@@ -26,6 +26,7 @@ from chordins_core.sources.registry import (  # noqa: E402
     DiscoveryRecord,
     KIND_CONCRETE_STOP,
 )
+from chordins_core.pipeline.build_event import build_event, RawCandidate  # noqa: E402
 
 # 杭州爱乐官网 discovery 源标识（registry.source）
 HPO_SOURCE = "hpo"
@@ -173,6 +174,53 @@ def map_hpo_stop(ev: SeasonEvent) -> DiscoveryRecord:
         source_url=ev.source_url,
         discovery_identity=ev.discovery_identity(),
         version="1")
+
+
+def build_event_for(ev: SeasonEvent, today=None) -> "Event":
+    """Map one HPO ``SeasonEvent`` -> a Chordins M4 ``Event`` via the FROZEN chain.
+
+    ``SeasonEvent`` carries **title + full absolute date only** (the official
+    plan page ``data-time`` surface); ``start_time`` / ``venue`` / ``conductor`` /
+    ``program`` are all ``None`` and are **never invented here**.
+
+    Consequence (must be reported honestly, not papered over):
+      * ``build_event`` -> ``validate`` sets ``data_status = NEEDS_CHECK`` because
+        ``start_time`` and ``venue`` are absent from ``REQUIRED_FOR_VERIFIED``.
+      * Therefore HPO events are **NOT VERIFIED** -> ``recommend.is_recommendable``
+        (``VERIFIED AND CLASSICAL``) is ``False`` -> they never enter M4
+        recommendations / M4-S3 INCLUDED. music_scope may still be CLASSICAL for
+        genuine repertoire titles, but that alone does not make them recommendable.
+      * This is the truthful, evidence-bound state for the current plan-page
+        Discovery surface. To raise HPO concrete stops toward VERIFIED/M4, the
+        missing start_time + venue must come from a NEW authoritative source
+        (not invented here; out of scope for this adapter).
+    """
+    candidate = RawCandidate(
+        source=HPO_SOURCE,
+        source_url=ev.source_url,
+        raw_title=ev.title,
+        raw_date_text=ev.full_date,      # "YYYY-MM-DD" absolute (official)
+        raw_venue_text=ev.venue,          # None -> venue stays absent
+        raw_performer_text=None,
+        raw_program_text=ev.program or ev.title,
+        raw_price_text=None,
+        raw_ticket_status=None,           # no on-sale declaration -> UNKNOWN
+        raw_page_content="",
+    )
+    return build_event(candidate, city=HPO_CITY, year_hint=int(ev.full_date[:4])
+                       if ev.full_date and ev.full_date[:4].isdigit() else None)
+
+
+def build_all(fetcher: Optional[Callable[[str], bytes]] = None,
+              page_limit: int = 8, season_label: str = "",
+              today=None) -> List["Event"]:
+    """End-to-end (offline fixtures OR --real): plan pages -> de-dup SeasonEvents
+    -> M4 ``Event`` objects (frozen chain). ``start_time``/``venue`` stay absent;
+    events land ``NEEDS_CHECK``, never VERIFIED/recommendable. No past-date gating
+    here (lives in the runner, mirroring run_zjso)."""
+    events = discover(fetcher=fetcher, page_limit=page_limit,
+                      season_label=season_label)
+    return [build_event_for(e, today=today) for e in events]
 
 
 def verify_hzph1(events: List[SeasonEvent]) -> List[dict]:
