@@ -38,9 +38,9 @@
 
 ### A2. 实际演出清单（完整 16 场，修正后状态）
 
-完整清单文件（含 quality_flags / m4_status 等逐字段）：`docs/delivery/cities/other/_isolated_njsjy_m7p1ar/njsjy_event_list.json`（untracked 交付证据，Markdown 内联如下）。
+完整清单文件（含 quality_flags / m4_status 等逐字段）：`docs/delivery/cities/other/_isolated_njsjy_m7p1ar/njsjy_event_list.json`（已纳入版本控制，见 §七.1；Markdown 内联如下）。
 
-字段说明：`st`=start_time（None=未知，不伪造）、`ticket`=ticket_status、`scope`=music_scope、`status`=data_status、`rec`=is_recommendable、`m4`=M4-S3 窗口分类（today=2026-12-19）。
+字段说明：`st`=start_time（None=未知，不伪造）、`ticket`=ticket_status、`scope`=music_scope、`status`=data_status、`rec`=is_recommendable、`m4`=M4-S3 窗口分类（today=2026-12-19）。`m4` 仅对 `rec=✓`（可推荐）场次有效；NEEDS_CHECK/MIXED 不可推荐场次无窗口分类（表内标注 "(不可推荐)"，对应 `njsjy_event_list.json` 中 `m4_status=null`，不参与 INCLUDED/OUTSIDE_WINDOW 统计）。
 
 | event_id(前8) | title | event_date | venue / hall | st | program | perf | ticket | scope | status | rec | m4 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -58,8 +58,8 @@
 | ad32289a | 国乐闹元宵—无锡民族乐团元宵节音乐会 | 2027-02-20 | 江苏大剧院/音乐厅 | None | title回填 | None | UNKNOWN | CLASSICAL | VERIFIED | ✓ | OUTSIDE_WINDOW |
 | b6948d69 | 不止肖邦—彼得·雅布隆斯基钢琴独奏音乐会 | 2027-02-26 | 江苏大剧院/音乐厅 | None | title回填 | None | UNKNOWN | CLASSICAL | VERIFIED | ✓ | OUTSIDE_WINDOW |
 | 2ec2eb7c | 弦键芳华—黄滨、史博阳小提琴钢琴奏鸣曲音乐会 | 2027-03-07 | 江苏大剧院/音乐厅 | None | title回填 | None | UNKNOWN | CLASSICAL | VERIFIED | ✓ | OUTSIDE_WINDOW |
-| — | 《胡笳十八拍》—龚琳娜琴歌音乐会 | 2026-03-26 | 江苏大剧院/音乐厅 | None | title回填 | None | UNKNOWN | None | NEEDS_CHECK | ✗ | (不可推荐) |
-| 81a3f5a6 | 乐圣的棱镜—孔嘉宁钢琴独奏音乐会 | 2026-03-27 | 江苏大剧院/音乐厅 | None | title回填 | None | UNKNOWN | CLASSICAL | VERIFIED | ✓ | OUTSIDE_WINDOW |
+| — | 《胡笳十八拍》—龚琳娜琴歌音乐会 | 2027-03-26 | 江苏大剧院/音乐厅 | None | title回填 | None | UNKNOWN | None | NEEDS_CHECK | ✗ | (不可推荐) |
+| 81a3f5a6 | 乐圣的棱镜—孔嘉宁钢琴独奏音乐会 | 2027-03-27 | 江苏大剧院/音乐厅 | None | title回填 | None | UNKNOWN | CLASSICAL | VERIFIED | ✓ | OUTSIDE_WINDOW |
 
 > 注：`program` 为发现层无独立节目单字段时的 title 回填（既有行为，非本发明节目单）；`start_time`/`performers`/`ticket_status` 恒留 UNKNOWN/None（诚实）。上方 event_id 仅对 CLASSICAL 输出完整 8 位（其余省略）。
 
@@ -213,7 +213,7 @@ def _confirm_verified(event):
 - **未**将票态自动升级；`ticket_status` 恒 UNKNOWN（on_sale=0）。
 - **未**把 None/MIXED 伪造为 CLASSICAL；未标题相似跨来源合并。
 - **未**引入新基础设施/新爬虫体系；仅新增 NJSJY 源特定辅助函数。
-- 隔离目录 `_isolated_njsjy_m7p1ar/` untracked，不进 Git。
+- 隔离目录 `_isolated_njsjy_m7p1ar/` 中，**仅**逐场清单 `njsjy_event_list.json`（本报告引用的逐字段证据）纳入版本控制；`audit/*.ndjson`、`njsjy.sqlite`、`m4s3/*` 为可再生成的标准 run 产物，仍不进 Git（见 §七.1）。
 
 ---
 
@@ -230,15 +230,38 @@ def _confirm_verified(event):
 
 | 项 | 值 |
 |---|---|
-| commit | 待提交（见下文） |
-| 变更文件 | `chordins_core/sources/njsjy.py`、`scripts/run_njsjy.py`、`tests/test_njsjy_adapter.py`（3 个，全非 Frozen） |
+| commit | `daee9a1`（M7-P1-A-R 推荐阻塞修复，2026-12-19，**已推送 origin/master**） |
+| 上一行"待提交"更正 | 报告初稿第七节残留"待提交/3 个代码文件"与实际不符——实际代码+报告已随 `daee9a1` 一并提交并推送，详见 §七.1 |
+| 变更文件（daee9a1） | 5 个：`chordins_core/sources/njsjy.py`、`scripts/run_njsjy.py`、`tests/test_njsjy_adapter.py`、`docs/README.md`、本报告 `docs/verification/M7_P1A_R_NJSJY_REAL_RUN_BLOCKER_FIX_20261219.md`（全非 Frozen） |
+| 收尾修正提交 | 本次交付一致性核验新增提交：修正本报告两条日期笔误 + 提交隔离逐场清单 `njsjy_event_list.json`（详见 §七.1） |
 | 是否触碰 Frozen Core | 否 |
-| 其他 Agent 未提交文件 | 未触碰 |
+| 其他 Agent 未提交文件 | 未触碰（仅新增本人交付文件，未覆盖任何其他 Agent 的 untracked 工作） |
 | 全量测试 | 2174 passed / 3 skipped |
 | 生产 current_run | 未动（仍 `20261219-123041-396730`） |
+
+### 七.1 交付一致性核验（本次修正）
+
+**Git 实际状态核实**（2026-12-19，`git log`/`git show`/`git status` 实测）：
+
+- `HEAD` = `origin/master` = `daee9a1f0ce86a36cc05d54e9cf0d1f46892d785`，**提交已推送远端**，工作区无本任务相关已跟踪未提交变更。
+- `daee9a1` 实际含 **5 个文件**（非报告初稿所称 3 个）：见上表。初稿第七节"commit: 待提交、3 个代码文件"为**不准确描述**，已在此更正。
+
+**`njsjy_event_list.json` 处理决定**：
+
+- 定位：本报告 §A2 显式引用其为**逐字段交付证据**（含 `quality_flags`/`m4_status`/`blocking_reason`/精确 `event_id`，Markdown 表格未全含）。生成它的一次性命令不落仓库，重新生成的路径不透明。
+- 决定：**纳入版本控制**（`docs/delivery/cities/other/_isolated_njsjy_m7p1ar/njsjy_event_list.json`），保证审查者可完整追溯 16 条事件来源与分类结果。
+- 内容审查：仅含公开演出信息（标题/日期/场馆/分类/状态），**无票务口令、token、签名、cookie 等敏感信息**；`ticket_price` 为官方公开票价区间。
+- 统计口径修正：初版 JSON 对 7 条 **NOT_RECOMMENDABLE**（NEEDS_CHECK/MIXED）记录误填 `m4_status=INCLUDED/OUTSIDE_WINDOW`，与权威 M4-S3（`run_m4_s3_recommendations.py` 仅投影 `is_recommendable=1` 行，`m4_s3_recommendations.csv` 仅 9 条）不一致。本次已将不可推荐记录的 `m4_status` 统一置 `null`，恢复为**仅可推荐场次有窗口分类**的正确口径：9 条 = INCLUDED 3 / OUTSIDE_WINDOW 6。
+- 其余隔离运行产物（`audit/*.ndjson`、`njsjy.sqlite`、`m4s3/*`）为**标准 run 产物**，可分别由 `run_njsjy.py` 与 `run_m4_s3_recommendations.py` 再生成，**不入版本控制**，其溯源见 `m4_s3_run.json`（run_id `79dbedf5ee024ffaa71aacdfca11a006`、today=2026-12-19、输出统计 INCLUDED 3/OUTSIDE 6/recommendable 9）。
+
+**两条日期记录的核验结论**：
+
+- 原始 `audit/*.ndjson` 与 `njsjy_event_list.json` 实测：《胡笳十八拍》→ **2027-03-26**、《乐圣的棱镜》孔嘉宁 → **2027-03-27**，均为**正常未来日期**，落在 16 场日期范围（2026-12-20 ~ 2027-03-27）内。
+- 报告初稿 A2 表格误将两者年份写成 **2026-03-26/27**（笔误，非上游数据错误、非解析/时区错误、非历史保留记录、非身份混淆）。本次已更正为 2027。
+- 《胡笳十八拍》scope=None（非确认分类）→ NEEDS_CHECK、不可推荐（不进入推荐窗口）；《乐圣的棱镜》孔嘉宁 CLASSICAL+VERIFIED → OUTSIDE_WINDOW（真实可推荐，但日期在窗口外）。两者**均不属当前推荐窗口内事件**。
 
 ---
 
 ## 八、停止点
 
-真实实际运行、完整逐场清单、推荐阻塞代码级根因定位、按 Owner 原则的源特定最小修正与隔离 M4 验证均已完成。**本修正仅在非 Frozen 层、仅对 NJSJY 生效**，未改全局契约、未改生产数据/指针。等待 Owner 审核是否正式纳入 M4 输入/发布。
+真实实际运行、完整逐场清单、推荐阻塞代码级根因定位、按 Owner 原则的源特定最小修正与隔离 M4 验证均已完成；**交付一致性核验（本次）亦已完成**：Git 提交状态已核实更正（`daee9a1` 已推送 5 文件）、逐场清单 `njsjy_event_list.json` 已纳入版本控制并恢复正确统计口径、两条日期笔误已修正为 2027。**本修正仅在非 Frozen 层、仅对 NJSJY 生效**，未改全局契约、未改生产数据/指针。等待 Owner 审核是否正式纳入 M4 输入/发布。
