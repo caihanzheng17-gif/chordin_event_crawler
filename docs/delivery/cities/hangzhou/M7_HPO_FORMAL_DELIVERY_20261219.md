@@ -49,4 +49,4 @@ HPO 新增 3 条 recommendable：金笛之夜进入 INCLUDED，宁峰 I/II 在�
 - 全量测试：2167 passed / 3 skipped / 3 failed。3 项为既有 v18 GBK 子进程解码前置失败，基线已复现；HPO 专项测试通过，`git diff --check` 通过。
 - 代码提交 `941ed6b`、`f77869c` 均已推送 master。
 
-本报告记录正式发布状态；隔离阶段的详细字段恢复、Claim 设计与验证过程见 [HPO_POSTER_FIELD_DELIVERY_20261219.md](../../verification/HPO_POSTER_FIELD_DELIVERY_20261219.md)。
+本报告记录正式发布状态；隔离阶段的详细字段恢复、Claim 设计与验证过程见 [HPO_POSTER_FIELD_DELIVERY_20261219.md](https://github.com/caihanzheng17-gif/chordin_event_crawler/blob/master/docs/verification/HPO_POSTER_FIELD_DELIVERY_20261219.md)。
