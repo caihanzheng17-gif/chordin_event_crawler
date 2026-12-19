@@ -17,7 +17,7 @@
 
 | 城市/层 | 正式状态文档 |
 |---|---|
-| 全国（Project Lead / 来源主链） | `delivery/national/M7_WU_NATIONAL_PROJECT_LEAD_DELIVERY_REPORT.md`、`delivery/national/M7_SOURCE_MAINLINE_INTEGRATION_SUMMARY_REPORT.md` |
+| 全国（Project Lead / 来源主链） | `delivery/national/M7_WU_NATIONAL_PROJECT_LEAD_DELIVERY_REPORT.md`、`delivery/national/M7_SOURCE_MAINLINE_INTEGRATION_SUMMARY_REPORT.md`。<br/>**公告识别与生命周期修复（2026-12-19）**：`delivery/national/M7_WU_ANNOUNCEMENT_LIFECYCLE_20261219.md` —— 官方取消/延期公告分类通道（`sources/wu_project_announcement.py`+`scripts/run_wu_announcements.py`+16 测试）；news_1445 Khatia 整轮取消 → 经 `mark_closed` 合法 API CLOSED、历史 Stop Claims 保留、幂等、误关 0；单城/单场取消 → 仅 `regress_city`，延期 → `record_postponement` 绝不 CLOSED；全量 2162 passed/3 skipped。 |
 | 北京 | `delivery/cities/beijing/M7_BEIJING_PHASE1_FORMAL_DELIVERY.md`、`M7_BEIJING_M6_DELIVERY_ATTRIBUTION.md`、`M7_BMH_FORMAL_INCREMENTAL_REDELIVERY.md`、`M7_BEIJING_CLASSICAL_CANDIDATE_FORMAL_STATUS_TRANSITION.md`。<br/>**Task C/D/E program 证据与施特劳斯词表**：`delivery/cities/beijing/M7_BMH_PROGRAM_EVIDENCE_DELIVERY_CDE_20261214.md`；Task F 正式运行结果见全国交付记录。 |
 | 上海 | `delivery/cities/shanghai/M6_LEYOU_ANTICKET_FORMAL_DELIVERY_REPORT.md`、`M6_LEYOU_DETAIL_BRIDGE_FORMAL_INTEGRATION_REPORT.md` |
 | 广州 | `delivery/cities/guangzhou/M7_GSO_XINGHAI_RUNTIME_ACTIVATION.md`、`verification/M7I_GZDJY_FORMAL_DELIVERY_20261213.md`（GZDJY 正式接入，另见 `delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md`） |

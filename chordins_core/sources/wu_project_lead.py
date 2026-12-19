@@ -93,6 +93,7 @@ CHANGE_CITY_CONFIRMED = "CITY_CONFIRMED"
 CHANGE_SOURCE_CORRECTED = "SOURCE_CORRECTED"
 CHANGE_REGRESS = "REGRESS"
 CHANGE_WINDOW_CHANGE = "WINDOW_CHANGE"
+CHANGE_POSTPONE = "POSTPONE"   # announcement-driven: postponed / rescheduled (NOT CLOSED)
 
 
 # The ACTIVE→INACTIVE auto-transition is DISABLED until the Owner decides the
@@ -956,6 +957,90 @@ class ProjectTrackerStore:
             "UPDATE project_leads SET lifecycle=?, lifecycle_reason=?, "
             "last_activity=?, lifecycle_origin=? WHERE key=?",
             (LIFECYCLE_ACTIVE, reason, last_activity, ORIGIN_REOPENED, key))
+        self._conn.commit()
+
+    # ------------------------------------------------------------------
+    # Announcement-driven lifecycle operations (cancel / postpone channel).
+    #
+    # These are the explicit, source-evidence-driven state channels that the
+    # project-announcement classifier (``wu_project_announcement``) calls. They
+    # reuse the existing append-only change/observation history and NEVER close a
+    # project on a keyword hit:
+    #   * ``regress_city`` — a single-city / single-event cancel only lowers THAT
+    #     city's maturity (STOP_CONFIRMED -> ANNOUNCED) via an explicit REGRESS;
+    #     the project lifecycle is untouched and other cities are untouched.
+    #   * ``record_postponement`` — a postpone / reschedule records a POSTPONE
+    #     change with evidence but does NOT close the project.
+    # ------------------------------------------------------------------
+
+    def regress_city(self, key: str, city: str, observed_at: str, reason: str) -> bool:
+        """Explicitly regress ONE city's maturity on a project (STOP_CONFIRMED ->
+        ANNOUNCED) following an official single-city/single-event cancellation.
+
+        Idempotent: a city already at ANNOUNCED (or not STOP_CONFIRMED) is a no-op.
+        The project lifecycle and every OTHER city are never touched. Returns True
+        if the city was actually lowered."""
+        if not reason or not reason.strip():
+            raise ValueError("REGISTERED city cancel requires an explicit reason")
+        row = self._load_current_row(key)
+        if row is None:
+            raise KeyError(f"unknown project: {key}")
+        try:
+            cur = json.loads(row[7]) if row[7] else {}
+        except (json.JSONDecodeError, TypeError):
+            cur = {}
+        cm = dict(cur.get("city_maturity", {}) or {})
+        if cm.get(city) != STAGE_STOP_CONFIRMED:
+            return False  # nothing to regress; idempotent
+        cm[city] = STAGE_ANNOUNCED
+        cur["city_maturity"] = cm
+        self._log_observation(key, observed_at, city, REGRESS,
+                              {"reason": reason, "from": STAGE_STOP_CONFIRMED,
+                               "to": STAGE_ANNOUNCED})
+        self._log_change(key, observed_at, CHANGE_REGRESS,
+                         f"city_maturity.{city}",
+                         STAGE_STOP_CONFIRMED, STAGE_ANNOUNCED,
+                         detail={"reason": reason, "source": "cancellation_announcement"})
+        self._conn.execute(
+            "UPDATE project_leads SET current=?, last_seen=? WHERE key=?",
+            (json.dumps(cur, ensure_ascii=False), observed_at, key))
+        self._conn.commit()
+        return True
+
+    def record_postponement(self, key: str, observed_at: str, reason: str,
+                            cities: Tuple[str, ...] = ()) -> None:
+        """Record an official postponement / reschedule for a project.
+
+        A postponement NEVER closes the project: lifecycle stays whatever it was,
+        and an append-only POSTPONE change (with evidence) is recorded so the
+        reschedule is traceable. Idempotent per (reason, first-change): repeated
+        application of the SAME announcement does not stack duplicate POSTPONE
+        changes for the same news source."""
+        if not reason or not reason.strip():
+            raise ValueError("POSTPONE requires an explicit reason")
+        row = self._load_current_row(key)
+        if row is None:
+            raise KeyError(f"unknown project: {key}")
+        # Idempotency: skip if the identical cancel/postpone reason was already
+        # recorded as this round's latest POSTPONE change for the key.
+        recent = self._conn.execute(
+            "SELECT detail FROM project_changes WHERE key=? AND change_kind=? "
+            "ORDER BY seq DESC LIMIT 1", (key, CHANGE_POSTPONE)).fetchone()
+        if recent and recent[0] and reason in recent[0]:
+            return
+        for city in cities:
+            self._log_observation(key, observed_at, city, SOURCE_CORRECTED,
+                                  {"reason": reason, "kind": "postpone"})
+        self._log_observation(key, observed_at, None, SOURCE_CORRECTED,
+                              {"reason": reason, "kind": "postpone"})
+        self._log_change(key, observed_at, CHANGE_POSTPONE, "lifecycle",
+                         row[8], row[8],
+                         detail={"reason": reason,
+                                 "cities": list(cities),
+                                 "source": "postpone_announcement"})
+        self._conn.execute(
+            "UPDATE project_leads SET last_seen=? WHERE key=?",
+            (observed_at, key))
         self._conn.commit()
 
     # -- reads ---------------------------------------------------------------
