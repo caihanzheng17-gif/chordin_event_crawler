@@ -113,3 +113,27 @@ Date: 2026-12-09
 3. 登记：`SOURCE_TRUST_MATRIX.md`（njsjy：实现·未交付·0 推荐行）。
 4. 本报告：`R1-B_NANJING_SOURCE_REPORT.md`。
 5. 全量测试基线：**1776 pass / 3 skip**。
+
+---
+
+## 7. 后续进展（2026-12-19，DP）
+
+> 本报告历史结论（2026-12-09：njsjy 0 推荐、未正式交付、不切指针）当时成立。经后续 Owner
+> 决策，南京已在 2026-12-19 正式进入生产推荐链，历史结论随下列进展更新（不改写上方历史正文）。
+
+### 7.1 M7-P1-A-R（2026-12-19）：推荐阻塞定位与源特定最小修正
+- **根因**：Frozen `validate.REQUIRED_FOR_VERIFIED` 把 `start_time` 当硬门；NJSJY `start_time`
+  仅存在于签名门禁接口（非逆向不可得）→ 全 NEEDS_CHECK / 0 推荐——把「字段未完善」误当「真实性未确认」。
+- **最小修正（仅非 Frozen、仅 NJSJY）**：`sources/njsjy.py` 新增 `_confirm_verified()`。对
+  date/city/venue/name 全真且 scope∈ALL 的单日音乐厅场次置 VERIFIED（镜像 REQUIRED_FOR_VERIFIED
+  减 start_time）；start_time/program/performers/ticket 恒保留 None/UNKNOWN，不伪造、不升级，
+  MIXED 与 None-scope 不自动 CLASSICAL。**未触碰任何 Frozen Core / 全局契约**。
+- **隔离验证**：16 场 → 修正后 9 可推荐（3 INCLUDED + 6 OUTSIDE_WINDOW），其他城市零回归。
+- 报告：`docs/verification/M7_P1A_R_NJSJY_REAL_RUN_BLOCKER_FIX_20261219.md`。
+
+### 7.2 正式 M4 集成与生产发布（2026-12-19，本文件补记）
+- Owner 已授权正式发布；`delivery 20261219-232234-462537` 已生成，`current_run` 已切换。
+- 南京 9 条 recommendable（3 INCLUDED + 6 OUTSIDE_WINDOW），全 CLASSICAL+VERIFIED+UNKNOWN；
+  其他城市零回归。
+- **详细发布报告**：`docs/delivery/cities/other/M7_NJSJY_FORMAL_PUBLISH_20261219.md`。
+- 至此 R1-B「0 推荐行 / 未正式交付」的历史状态已转变为**已正式接入生产推荐链**。
