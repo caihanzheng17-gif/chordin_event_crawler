@@ -1,0 +1,110 @@
+{
+  "verification_date": "2026-12-19",
+  "source": "HPO official posters; visual conclusions carried forward from completed review",
+  "events": [
+    {
+      "detail_id": "92",
+      "official_title": "悲喜同源【大师】余隆的俄罗斯之夜",
+      "official_date": "2027-03-27",
+      "poster_file": "poster_92.jpg",
+      "poster_url": "https://omo-oss-image.thefastimg.com/portal-saas/new2023022716223080451/cms/image/4b95e531-6542-4478-80f7-064ceb2d2ba5.jpg",
+      "start_time": {
+        "value": null,
+        "status": "UNKNOWN",
+        "evidence_text": null,
+        "image_location": "海报未见可确认的开演时间文字",
+        "reason": "无法从已完成核验记录确认开演时间"
+      },
+      "venue": {
+        "value": null,
+        "status": "UNKNOWN",
+        "evidence_text": null,
+        "image_location": "海报未见可确认的演出场馆文字",
+        "reason": "无法从已完成核验记录确认场馆"
+      },
+      "ambiguity": "开演时间与演出场馆均无法确认"
+    },
+    {
+      "detail_id": "93",
+      "official_title": "杨洋×帕胡德：金笛之夜（贝多芬200周年Ⅰ）",
+      "official_date": "2027-01-15",
+      "poster_file": "poster_93.png",
+      "poster_url": "https://omo-oss-image.thefastimg.com/portal-saas/new2023022716223080451/cms/image/fdeddc12-09ab-4328-9f04-e01b47ddf086.png",
+      "start_time": {
+        "value": "19:30",
+        "status": "CONFIRMED",
+        "evidence_text": "19:30",
+        "image_location": "海报右下角日期下方"
+      },
+      "venue": {
+        "value": "杭州大剧院·音乐厅",
+        "status": "CONFIRMED",
+        "evidence_text": "杭州大剧院·音乐厅",
+        "image_location": "海报右下方演出信息区"
+      },
+      "ambiguity": "原始海报 URL 在交接文档中以省略号记载，无法还原"
+    },
+    {
+      "detail_id": "95",
+      "official_title": "四季无界【大师】帕格尼尼金奖之夜",
+      "official_date": "2027-04-11",
+      "poster_file": "poster_95.png",
+      "poster_url": "https://omo-oss-image.thefastimg.com/portal-saas/new2023022716223080451/cms/image/f6aded3f-75ad-482c-a86d-790917b98c8e.png",
+      "start_time": {
+        "value": null,
+        "status": "UNKNOWN",
+        "evidence_text": null,
+        "image_location": "海报未见可确认的开演时间文字",
+        "reason": "无法从已完成核验记录确认开演时间"
+      },
+      "venue": {
+        "value": null,
+        "status": "UNKNOWN",
+        "evidence_text": null,
+        "image_location": "海报未见可确认的演出场馆文字",
+        "reason": "无法从已完成核验记录确认场馆"
+      },
+      "ambiguity": "开演时间与演出场馆均无法确认；原始海报 URL 在交接文档中以省略号记载"
+    },
+    {
+      "detail_id": "96",
+      "official_title": "极致弦音 宁峰莫扎特小协 I",
+      "official_date": "2027-01-23",
+      "poster_file": "poster_96.png",
+      "poster_url": "https://omo-oss-image.thefastimg.com/portal-saas/new2023022716223080451/cms/image/009d7048-32a1-45fb-9372-4bf878d1259c.png",
+      "start_time": {
+        "value": "19:30",
+        "status": "CONFIRMED",
+        "evidence_text": "19:30",
+        "image_location": "海报右上角日期下方"
+      },
+      "venue": {
+        "value": "杭州大剧院·音乐厅",
+        "status": "CONFIRMED",
+        "evidence_text": "杭州大剧院·音乐厅",
+        "image_location": "海报底部演出信息区"
+      },
+      "ambiguity": "原始海报 URL 在交接文档中以省略号记载，无法还原"
+    },
+    {
+      "detail_id": "97",
+      "official_title": "极致弦音 宁峰莫扎特小协 II",
+      "official_date": "2027-01-24",
+      "poster_file": "poster_97.png",
+      "poster_url": "https://omo-oss-image.thefastimg.com/portal-saas/new2023022716223080451/cms/image/1f223ac0-15c5-4272-89f3-4744c1bcde02.png",
+      "start_time": {
+        "value": "19:30",
+        "status": "CONFIRMED",
+        "evidence_text": "19:30",
+        "image_location": "海报右上方日期下方"
+      },
+      "venue": {
+        "value": "杭州大剧院·音乐厅",
+        "status": "CONFIRMED",
+        "evidence_text": "杭州大剧院·音乐厅",
+        "image_location": "海报右上方时间下方"
+      },
+      "ambiguity": "原始海报 URL 在交接文档中以省略号记载，无法还原"
+    }
+  ]
+}

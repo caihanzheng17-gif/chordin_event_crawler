@@ -46,8 +46,56 @@ from chordins_core.pipeline import sqlite_store  # noqa: E402
 from chordins_core.sources import hpo_discovery as HPO  # noqa: E402
 
 
-def _collect_events_offline(fixtures_dir: Path, today: date) -> List:
-    """从 fixtures/hpo/plan*.html 解析 SeasonEvent -> 冻结 Event 链 -> 场景去重。"""
+def _confirmed_fields_by_date(ver: Optional[dict]) -> dict:
+    """把核验 JSON 的已确认字段按 ``official_date`` 映射成 ``{date: {field: value}}``。
+
+    只采用 ``status == "CONFIRMED"`` 且有值的字段；UNKNOWN / 缺失一律不采信
+    （不把 UNKNOWN 转成已确认事实）。返回 ``{official_date: {"start_time":..., "venue":...}}``。
+    """
+    if not ver:
+        return {}
+    out = {}
+    for ev in ver.get("events") or []:
+        date_ = (ev.get("official_date") or "").strip()
+        if not date_:
+            continue
+        fields = {}
+        for field in ("start_time", "venue"):
+            fd = ev.get(field) or {}
+            if (fd.get("status") or "") == "CONFIRMED" and fd.get("value"):
+                fields[field] = fd["value"]
+        if fields:
+            out[date_] = fields
+    return out
+
+
+def _apply_verified_fields(events: List, ver: Optional[dict]) -> List:
+    """按官方日期把核验确认的 start_time/venue 写入 SeasonEvent。
+
+    只有核验 JSON 中 CONFIRMED 的字段才写入；其余场次保持 ``None``（92/95 不变，
+    仍落 NEEDS_CHECK）。按 ``full_date``（官网绝对日期）匹配——每场唯一。
+    """
+    by_date = _confirmed_fields_by_date(ver)
+    if not by_date:
+        return events
+    for e in events:
+        fields = by_date.get(e.full_date)
+        if not fields:
+            continue
+        if "start_time" in fields:
+            e.start_time = fields["start_time"]
+        if "venue" in fields:
+            e.venue = fields["venue"]
+    return events
+
+
+def _collect_events_offline(fixtures_dir: Path, today: date,
+                            ver: Optional[dict] = None) -> List:
+    """从 fixtures/hpo/plan*.html 解析 SeasonEvent -> 冻结 Event 链 -> 场景去重。
+
+    ``ver``（可选）为海报视觉核验 JSON；命中 CONFIRMED 字段的场次写入 start_time /
+    venue（见 ``_apply_verified_fields``），未命中保持 None。
+    """
     events: List = []
     for p in sorted(fixtures_dir.glob("plan*.html")):
         events.extend(HPO.parse_plan_page(
@@ -60,6 +108,7 @@ def _collect_events_offline(fixtures_dir: Path, today: date) -> List:
             continue
         seen.add(k)
         dedup.append(e)
+    dedup = _apply_verified_fields(dedup, ver)
     built = [HPO.build_event_for(e, today=today) for e in dedup]
     return _apply_past_date_gate(built, today)
 
@@ -97,9 +146,27 @@ def _args(argv=None):
     parser.add_argument("--real", action="store_true",
                         help="REAL mode: call live www.hzpo.org plan page")
     parser.add_argument("--fixtures-dir", default=None)
+    parser.add_argument("--verify-json", default=None,
+                        help="海报视觉核验 JSON 路径；命中 CONFIRMED 字段的场次写入 "
+                             "start_time/venue，其余保持 None（不推断）")
     parser.add_argument("--today", default=None,
                         help="YYYY-MM-DD (history gate boundary: keep today + future)")
     return parser.parse_args(argv)
+
+
+def _load_ver(args) -> Optional[dict]:
+    if not args.verify_json:
+        return None
+    import json
+    try:
+        with open(args.verify_json, encoding="utf-8") as f:
+            return json.load(f)
+    except OSError as exc:
+        raise SystemExit(
+            f"ERROR: cannot read --verify-json {args.verify_json}: {exc}")
+    except json.JSONDecodeError as exc:
+        raise SystemExit(
+            f"ERROR: --verify-json {args.verify_json} not valid JSON: {exc}")
 
 
 def main(argv=None) -> int:
@@ -114,6 +181,8 @@ def main(argv=None) -> int:
     fixtures_dir = Path(args.fixtures_dir) if args.fixtures_dir \
         else _default_fixtures_dir()
     today = _parse_today(args.today)
+    ver = _load_ver(args)
+    n_confirmed = len(_confirmed_fields_by_date(ver))
 
     mode = "REAL" if args.real else "OFFLINE"
     print(f"=== run_hpo (HPO 杭州爱乐乐季页 -> M4, {mode}) ===")
@@ -122,6 +191,8 @@ def main(argv=None) -> int:
     print(f"  audit-dir   : {audit_dir}")
     print(f"  out         : {out_db}")
     print(f"  today       : {today}  (history gate: events before today dropped)")
+    print(f"  verify-json : {args.verify_json or '(none)'}  "
+          f"(CONFIRMED dates w/ fields: {n_confirmed})")
 
     try:
         run_id, handle = audit_log.start(
@@ -140,10 +211,11 @@ def main(argv=None) -> int:
     try:
         if args.real:
             raw = HPO.discover(season_label="2026-2027音乐季")
+            raw = _apply_verified_fields(raw, ver)
             built = [HPO.build_event_for(e, today=today) for e in raw]
             events = _apply_past_date_gate(built, today)
         else:
-            events = _collect_events_offline(fixtures_dir, today)
+            events = _collect_events_offline(fixtures_dir, today, ver)
         events_written = 0
         for event in events:
             handle.append_event(event, audit_log.now_local_iso())
@@ -151,8 +223,12 @@ def main(argv=None) -> int:
         outcome = "ok_with_output" if events_written > 0 else "ok_zero"
         handle.finish(outcome, events_written, 0, audit_log.now_local_iso())
         print(f"EVENTS_RECORDED: {events_written}")
-        print("NOTE: HPO 场次缺 start_time+venue -> data_status=NEEDS_CHECK, "
-              "非 VERIFIED, 不进入 M4 推荐/INCLUDED（诚实证据边界，未做推断升级）")
+        if not ver:
+            print("NOTE: 未提供 --verify-json -> 缺 start_time+venue -> "
+                  "NEEDS_CHECK, 非 VERIFIED, 不进入 M4 推荐/INCLUDED")
+        else:
+            print("NOTE: 已按 --verify-json 注入 CONFIRMED 的 start_time/venue；"
+                  "其余场次缺字段 -> NEEDS_CHECK（未做推断升级）")
     except Exception as exc:
         terminated = None
         if events is None:

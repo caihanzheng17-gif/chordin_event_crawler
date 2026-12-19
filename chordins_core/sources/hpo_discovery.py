@@ -179,28 +179,38 @@ def map_hpo_stop(ev: SeasonEvent) -> DiscoveryRecord:
 def build_event_for(ev: SeasonEvent, today=None) -> "Event":
     """Map one HPO ``SeasonEvent`` -> a Chordins M4 ``Event`` via the FROZEN chain.
 
-    ``SeasonEvent`` carries **title + full absolute date only** (the official
-    plan page ``data-time`` surface); ``start_time`` / ``venue`` / ``conductor`` /
-    ``program`` are all ``None`` and are **never invented here**.
+    ``SeasonEvent`` carries the official plan-page ``data-time`` surface: **title +
+    full absolute date**. ``start_time`` / ``venue`` / ``conductor`` / ``program``
+    default to ``None`` and are **never invented here** — they may only be set by an
+    upstream caller that has named, CONFIRMED evidence (see ``SeasonEvent.start_time`` /
+    ``.venue`` and the ``--verify-json`` runner path in ``run_hpo.py``).
 
-    Consequence (must be reported honestly, not papered over):
+    Consequence when ``start_time`` / ``venue`` are still ``None`` (honest, not
+    papered over):
       * ``build_event`` -> ``validate`` sets ``data_status = NEEDS_CHECK`` because
         ``start_time`` and ``venue`` are absent from ``REQUIRED_FOR_VERIFIED``.
-      * Therefore HPO events are **NOT VERIFIED** -> ``recommend.is_recommendable``
+      * Therefore such HPO events are **NOT VERIFIED** -> ``recommend.is_recommendable``
         (``VERIFIED AND CLASSICAL``) is ``False`` -> they never enter M4
         recommendations / M4-S3 INCLUDED. music_scope may still be CLASSICAL for
         genuine repertoire titles, but that alone does not make them recommendable.
-      * This is the truthful, evidence-bound state for the current plan-page
-        Discovery surface. To raise HPO concrete stops toward VERIFIED/M4, the
-        missing start_time + venue must come from a NEW authoritative source
-        (not invented here; out of scope for this adapter).
+      * This is the truthful, evidence-bound state for any stop whose start_time /
+        venue have not been confirmed by a NEW authoritative source.
+
+    ``start_time`` flows into the FROZEN chain via ``raw_date_text`` (``"YYYY-MM-DD
+    HH:MM"``, parsed by the existing ``_parse_cn_date_text`` + ``normalize.normalize_time``);
+    ``venue`` flows via ``raw_venue_text`` (``split_venue``). Frozen Core / Event V1.1 /
+    validate / classify are NOT modified — this adapter only supplies the fields a real
+    source provides.
     """
+    raw_date = ev.full_date
+    if ev.start_time:                      # only when a caller supplied confirmed time
+        raw_date = f"{ev.full_date} {ev.start_time}"
     candidate = RawCandidate(
         source=HPO_SOURCE,
         source_url=ev.source_url,
         raw_title=ev.title,
-        raw_date_text=ev.full_date,      # "YYYY-MM-DD" absolute (official)
-        raw_venue_text=ev.venue,          # None -> venue stays absent
+        raw_date_text=raw_date,            # "YYYY-MM-DD [HH:MM]" (official + confirmed)
+        raw_venue_text=ev.venue,           # None -> venue stays absent
         raw_performer_text=None,
         raw_program_text=ev.program or ev.title,
         raw_price_text=None,
