@@ -158,3 +158,64 @@ def test_runner_offline_end_to_end(tmp_path):
     con.close()
     assert n == 2
     assert c == 2
+
+
+# ---------------------------------------------------------------------------
+# 9) live 采集修复（2026-12-19）：HTTPS 边缘强关 → HTTP 明文 + searchV5 完整契约
+# ---------------------------------------------------------------------------
+def test_search_base_is_http_plaintext():
+    """mndxy.org 的 HTTPS 部署异常（所有 https 连接被源站强制关闭 WinError 10054）；
+    live 采集走 http 明文（200 正常）。"""
+    assert mndxy.SEARCH_BASE.startswith("http://www.mndxy.org/")
+
+
+def test_default_jsondata_has_full_searchv5_contract():
+    """searchV5 前端契约（js/list.js GetWxDateTicketList 实测）：
+    必须含 TicketParentId/TicketChildId/DateIndex/Key/PlaceId/DetailTime/SortBy/
+    TicketStatusId —— 仅 OrgId/SiteId/IsHistory/PageIndex/PageSize/Keyword 会使返回
+    total=N 但 rows=[]。且 PageIndex 为 0-based。"""
+    d = mndxy._DEFAULT_JSONDATA
+    for k in ("OrgId", "SiteId", "TicketParentId", "TicketChildId", "DateIndex",
+              "Key", "PlaceId", "DetailTime", "IsHistory", "SortBy", "TicketStatusId",
+              "PageIndex", "PageSize"):
+        assert k in d, k
+    assert d["PageIndex"] == 0  # 0-based 首页
+    assert d["TicketParentId"] == 0 and d["TicketChildId"] == 0  # Int32 非空
+
+
+def _live_envelope_20261219():
+    """2026-12-19 真实 live 快照（searchV5 完整契约，total=2 rows=2）。"""
+    text = open(os.path.join(FIXTURE_DIR, "searchV5_20261219.xml.txt"),
+                encoding="utf-8").read()
+    return _G._parse_envelope(text.encode("utf-8"))
+
+
+def test_post_search_page0_returns_rows():
+    """0-based 分页：PageIndex=0 才返回 rows（=1 返回 total=N 但 rows=[]）。
+    用 fetcher 注入真实 12-19 快照验证解析链路。"""
+    def fetcher(payload):
+        return open(os.path.join(FIXTURE_DIR, "searchV5_20261219.xml.txt"),
+                    encoding="utf-8").read().encode("utf-8")
+    sp = mndxy._post_search(page=0, fetcher=fetcher)
+    progs = mndxy.discover_from_rows(sp.rows)
+    assert len(progs) == 2
+    ids = {p.program_id for p in progs}
+    assert ids == {"24049", "23940"}
+
+
+def test_live_20261219_events_full_lifecycle():
+    """12-19 live 快照：克莱德曼 12-23 CLASSICAL+VERIFIED(is_recommendable)，
+    维也纳皇家 12-27 title-only None/NEEDS_CHECK —— 分类诚实。"""
+    sp = _live_envelope_20261219()
+    progs = mndxy.discover_from_rows(sp.rows)
+    evs = mndxy.build_program_events(progs, date(2026, 12, 19))
+    assert len(evs) == 2
+    clay = next(e for e in evs if "克莱德曼" in (e.event_name or ""))
+    vienna = next(e for e in evs if "维也纳" in (e.event_name or ""))
+    assert clay.event_date == "2026-12-23" and clay.start_time == "19:30"
+    assert clay.music_scope is not None and clay.data_status == DataStatus.VERIFIED
+    assert is_recommendable(clay) is True
+    # 维也纳皇家：title-only 无作曲证据 -> None（诚实不强标）
+    assert vienna.music_scope is None and vienna.data_status == DataStatus.NEEDS_CHECK
+    assert all(e.ticket_status == TicketStatus.UNKNOWN for e in evs)
+    assert all(e.city == "厦门" for e in evs)

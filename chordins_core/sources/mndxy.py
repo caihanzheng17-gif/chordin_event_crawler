@@ -44,8 +44,11 @@ from chordins_core.sources import gzdjy as _G
 
 SOURCE_NAME = "mndxy"
 CITY = "厦门"
-SEARCH_BASE = "https://www.mndxy.org/MService.asmx/searchV5"
-DETAIL_BASE = "https://www.mndxy.org"
+# ⚠️ 2026-12-19 实测：mndxy.org 的 HTTPS 部署异常 —— 所有 https:// 连接被源站强制关闭
+# （WinError 10054，首页/列表/ASMX 均如此），而 HTTP 明文（http://）返回 200 正常。
+# 因此 searchV5 走 http 明文（诚实处理该域 TLS 部署问题，非绕过访问控制）。
+SEARCH_BASE = "http://www.mndxy.org/MService.asmx/searchV5"
+DETAIL_BASE = "http://www.mndxy.org"
 DEFAULT_HEADERS = {
     "User-Agent": "Chordins-Event-Crawler/1.0",
     "Content-Type": "application/x-www-form-urlencoded",
@@ -62,13 +65,30 @@ _ROW_HID_STATE_ID = _G._ROW_HID_STATE_ID
 _ROW_CATEGORY = _G._ROW_CATEGORY
 _ROW_PROGRAM_ID = _G._ROW_PROGRAM_ID
 
+# searchV5 契约（前端 js/list.js · GetWxDateTicketList 实测 2026-12-19）：
+#   OrgId/SiteId + TicketParentId/TicketChildId/DateIndex/Key/MinPrice/MaxPrice/
+#   PlaceId/DetailTime/IsHistory/SortBy/TicketStatusId。
+# ⚠️ 必须含 TicketParentId/TicketChildId/PlaceId/DateIndex（Int32，缺参或空串会返回
+#    total=N 但 rows=[]，或反序列化报错）——即前端"全部类型"语义传 0/0。Keyword 非本契约字段
+#   （前端用 Key），保留为空即以 Key 承载。
+# ⚠️ PageIndex 为 **0-based**（前端 list.js：getUrlParam(pageIndex)-1 → 首页=0）：
+#    PageIndex=0 才返回 rows，=1 返回 total=N 但 rows=[]（与 gzdjy 的 1-based 不同）。
 _DEFAULT_JSONDATA = {
     "OrgId": "87",
     "SiteId": "53",
-    "IsHistory": 0,
-    "PageIndex": 1,
+    "TicketParentId": 0,
+    "TicketChildId": 0,
+    "DateIndex": 0,
+    "Key": "",
+    "MinPrice": 0,
+    "MaxPrice": 0,
+    "PageIndex": 0,
     "PageSize": _G._WORKING_PAGE_SIZE,
-    "Keyword": "",
+    "PlaceId": 0,
+    "DetailTime": "",
+    "IsHistory": 0,
+    "SortBy": 1,
+    "TicketStatusId": 0,
 }
 CONCERT_CATEGORY = "音乐会"
 DETAIL_MARKER = "/piao/"  # 详情页前缀（source_url 溯源）
@@ -99,7 +119,7 @@ def _post_search(page: int, page_size: Optional[int] = None, keyword: str = "",
     jsondata = dict(_DEFAULT_JSONDATA)
     jsondata["PageIndex"] = page
     jsondata["PageSize"] = size
-    jsondata["Keyword"] = keyword
+    jsondata["Key"] = keyword
     payload = json.dumps(jsondata, ensure_ascii=False, separators=(",", ":"))
     body = urlencode({"jsondata": payload}).encode("utf-8")
 
@@ -227,7 +247,8 @@ def fetch_discovery(today: Optional[date] = None,
     base = today or date.today()
     out: List[DiscoveredProgram] = []
     seen = set()
-    for page in (1, 2, 3, 4, 5, 6, 7, 8):
+    # searchV5 为 0-based 分页：首页 PageIndex=0，推进到空页为止。
+    for page in range(8):
         try:
             sp = _post_search(page, fetcher=fetcher)
         except Exception as exc:
