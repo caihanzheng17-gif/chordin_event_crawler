@@ -201,6 +201,13 @@ def build_event_for(ev: SeasonEvent, today=None) -> "Event":
     ``venue`` flows via ``raw_venue_text`` (``split_venue``). Frozen Core / Event V1.1 /
     validate / classify are NOT modified — this adapter only supplies the fields a real
     source provides.
+
+    Adapter-local venue cleanliness: ``split_venue`` may split a confirmed venue like
+    "杭州大剧院·音乐厅" into base＋hall ("杭州大剧院·" + "音乐厅") and leave a dangling
+    separator on the base. We strip any trailing separator from the built venue here so
+    the Event carries ``venue="杭州大剧院"`` + ``venue_hall="音乐厅"`` (no info loss, no
+    trailing punctuation). This is HPO-source-scoped and does NOT touch shared
+    ``normalize.split_venue`` / Frozen Core / other sources' venue parsing.
     """
     raw_date = ev.full_date
     if ev.start_time:                      # only when a caller supplied confirmed time
@@ -217,8 +224,26 @@ def build_event_for(ev: SeasonEvent, today=None) -> "Event":
         raw_ticket_status=None,           # no on-sale declaration -> UNKNOWN
         raw_page_content="",
     )
-    return build_event(candidate, city=HPO_CITY, year_hint=int(ev.full_date[:4])
-                       if ev.full_date and ev.full_date[:4].isdigit() else None)
+    event = build_event(candidate, city=HPO_CITY, year_hint=int(ev.full_date[:4])
+                        if ev.full_date and ev.full_date[:4].isdigit() else None)
+    if event.venue:
+        event.venue = _strip_trailing_separator(event.venue)
+    return event
+
+
+_SEPARATORS = ("·", "・", "-", "—", "/", "：", ":")
+
+
+def _strip_trailing_separator(venue: str) -> str:
+    """Remove a trailing separator from a venue base (HPO-adapter scope only).
+
+    Leaves the venue unchanged unless it ends in a separator; ``venue_hall`` is
+    preserved by ``split_venue`` upstream, so no information is lost.
+    """
+    stripped = venue
+    while stripped and stripped[-1] in _SEPARATORS:
+        stripped = stripped[:-1]
+    return stripped if stripped else venue
 
 
 def build_all(fetcher: Optional[Callable[[str], bytes]] = None,

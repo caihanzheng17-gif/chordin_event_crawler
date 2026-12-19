@@ -196,7 +196,10 @@ def test_event_injection_confirmed_vs_unknown(tmp_path):
     for d in ("2027-01-15", "2027-01-23", "2027-01-24"):
         ev = built[d]
         assert ev.start_time == "19:30"
-        assert "杭州大剧院" in (ev.venue or "")
+        # 场馆规范化：venue 无尾随分隔符，hall 单独保留（HPO 适配层修复）
+        assert ev.venue == "杭州大剧院"
+        assert ev.venue_hall == "音乐厅"
+        assert ev.venue and not ev.venue[-1] in ("·", "・", "-", "—", "/", "：", ":")
         assert ev.data_status == DataStatus.VERIFIED, d
         assert str(ev.music_scope) == "CLASSICAL", d
         assert recommend.is_recommendable(ev), d
