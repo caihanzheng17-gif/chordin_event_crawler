@@ -233,7 +233,7 @@ def _confirm_verified(event):
 | commit | `daee9a1`（M7-P1-A-R 推荐阻塞修复，2026-12-19，**已推送 origin/master**） |
 | 上一行"待提交"更正 | 报告初稿第七节残留"待提交/3 个代码文件"与实际不符——实际代码+报告已随 `daee9a1` 一并提交并推送，详见 §七.1 |
 | 变更文件（daee9a1） | 5 个：`chordins_core/sources/njsjy.py`、`scripts/run_njsjy.py`、`tests/test_njsjy_adapter.py`、`docs/README.md`、本报告 `docs/verification/M7_P1A_R_NJSJY_REAL_RUN_BLOCKER_FIX_20261219.md`（全非 Frozen） |
-| 收尾修正提交 | 本次交付一致性核验新增提交：修正本报告两条日期笔误 + 提交隔离逐场清单 `njsjy_event_list.json`（详见 §七.1） |
+| 收尾修正提交 | 本次交付一致性核验新增提交 `ce3cfff`：修正本报告两条日期笔误 + 提交隔离逐场清单 `njsjy_event_list.json`（详见 §七.1）；**已本地提交，尚未推送远端**（2026-12-19 环境 GitHub 不可达，`git fetch`/`push` 失败，远端同步待网络恢复后执行） |
 | 是否触碰 Frozen Core | 否 |
 | 其他 Agent 未提交文件 | 未触碰（仅新增本人交付文件，未覆盖任何其他 Agent 的 untracked 工作） |
 | 全量测试 | 2174 passed / 3 skipped |
