@@ -24,6 +24,20 @@ Scope (honest, minimal):
     task explicitly says NOT to reverse — so we never fabricate ON_SALE.
   * start_time is None (the discovery contract only exposes play_time = minutes
     of runtime, not a wall-clock start). event_date is the project start date.
+  * Per Owner "先发现，后完善" (2026-12-19, M7-P1-A-R): absence of a
+    supplementable field such as start_time must NOT demote an otherwise-confirmed
+    event out of recommendation. For 江苏大剧院 the only official channel carrying
+    a concrete start_time is a signature-gated ticketing/CMS API that this engine
+    does not reverse (and must not infer), while the event's authenticity is fully
+    confirmed by the first-party discovery feed: exact single event_date, exact
+    venue/hall, exact name, and a classifier-confirmed music_scope. So this adapter
+    promotes a built event to ``data_status=VERIFIED`` when all authenticity-bearing
+    fields (event_date / city / venue / event_name / music_scope in ALL) are present,
+    keeping start_time/program/performers/ticket as UNKNOWN. This is a **source-specific
+    interpretation** of the Frozen ``validate`` contract: the global ``validate.py`` /
+    ``is_recommendable`` are untouched, and every other source still requires a
+    concrete start_time to VERIFY. ``ticket_status`` stays UNKNOWN (never upgraded),
+    and events whose music_scope is not confirmed (None) stay NEEDS_CHECK.
   * source_url points to the official homepage. The site is a pure SPA with NO
     server-rendered per-project detail URL (verified: every non-hash path 404s),
     so a per-project source_url cannot be fabricated honestly.
@@ -45,6 +59,7 @@ from urllib.request import Request, urlopen
 
 from chordins_core.pipeline.build_event import build_event, RawCandidate
 from chordins_core.pipeline import normalize
+from chordins_core.models.event import DataStatus, MusicScope
 
 SOURCE_NAME = "njsjy"
 
@@ -188,6 +203,35 @@ def _price_fen_to_text(min_fen, max_fen) -> Optional[str]:
     return f"{lo_y}-{hi_y}"
 
 
+def _confirm_verified(event: "Event") -> "Event":
+    """NJSJY source-specific VERIFIED promotion (Owner "先发现，后完善").
+
+    The Frozen ``validate`` requires a concrete ``start_time`` to mark an event
+    VERIFIED. For 江苏大剧院 no signature-free official channel exposes a wall-clock
+    start_time, yet the event's authenticity is fully confirmed by the first-party
+    discovery feed (exact single event_date, exact venue/hall, exact name, and a
+    classifier-confirmed music_scope). A missing supplementable field is therefore
+    NOT an authenticity gap, so we promote to VERIFIED when every authenticity-bearing
+    field is present — mirroring ``validate.REQUIRED_FOR_VERIFIED`` minus ``start_time``
+    (program/performers/ticket_status are never required for verification).
+
+    Scope is strictly local to this source. It does NOT touch the Frozen
+    ``validate``, ``recommend``, or the global contract — every other source still
+    needs a concrete start_time to VERIFY. `music_scope` must be classifier-confirmed
+    (in ``MusicScope.ALL``); an undetermined ``None`` scope stays NEEDS_CHECK (that is
+    an authenticity/classification gap, not a missing supplementable field).
+    ``ticket_status`` is never upgraded from UNKNOWN here.
+    """
+    if event.music_scope not in MusicScope.ALL:
+        return event  # scope not confirmed -> honest NEEDS_CHECK
+    for field in ("event_date", "city", "venue", "event_name"):
+        value = getattr(event, field, None)
+        if value is None or str(value).strip() == "":
+            return event  # an authenticity-bearing field is missing -> stay NEEDS_CHECK
+    event.data_status = DataStatus.VERIFIED
+    return event
+
+
 def build_project_events(project: Project, today: Optional[date] = None
                          ) -> List["Event"]:
     """Build one Event from a single-day concert-hall project.
@@ -232,6 +276,10 @@ def build_project_events(project: Project, today: Optional[date] = None
     if venue:
         event.venue = venue
         event.venue_hall = venue_hall
+    # Owner "先发现，后完善": promote a confirmed event to VERIFIED even though
+    # no signature-free start_time exists. start_time/program/performers stay
+    # UNKNOWN; ticket_status stays UNKNOWN. (source-specific, see helper docstring)
+    _confirm_verified(event)
     return [event]
 
 

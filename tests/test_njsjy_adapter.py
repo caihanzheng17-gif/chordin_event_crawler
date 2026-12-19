@@ -10,8 +10,10 @@ Covered (R1-B acceptance):
   5. one Event per single-day concert-hall project; venue/hall split via
      frozen split_venue -> (江苏大剧院, 音乐厅)
   6. ticket_status is conservative UNKNOWN (per-scene state not reversed)
-  7. start_time is None (discovery has no wall-clock) -> validate() => NEEDS_CHECK
-     -> is_recommendable() is False for every event (honest, no fake VERIFIED)
+  7. start_time is None (discovery has no signature-free wall-clock); per Owner
+     "先发现，后完善" (M7-P1-A-R) a confirmed CLASSICAL event is promoted to
+     VERIFIED (source-specific) and is recommendable, while start_time/program/
+     performers/ticket stay UNKNOWN (nothing fabricated).
   8. city="南京" accepted (R1 CITY_TZ) and event_id stable bijection
 """
 import json
@@ -98,33 +100,105 @@ def test_multi_day_projects_not_fabricated():
     assert njsjy.build_project_events(multi, today=date(2026, 1, 1)) == []
 
 
-# --- 6 / 7. ticket/start_time honesty -> NEEDS_CHECK (not VERIFIED) --------
+# --- 6 / 7. honesty: start_time/ticket stay UNKNOWN, but a confirmed
+#          CLASSICAL event is VERIFIED+recommendable (Owner "先发现，后完善") ---
 
 def test_ticket_status_unknown_and_start_time_none():
+    """ticket_status and start_time are NEVER fabricated — even for events that
+    are now VERIFIED+recommendable, both stay UNKNOWN/None."""
     events = njsjy.build_all_from_fetcher(_fetcher, today=date(2000, 1, 1))
     for e in events:
         assert e.ticket_status == TicketStatus.UNKNOWN
         assert e.start_time is None
 
 
-def test_all_events_needs_check_not_recommendable():
-    """start_time absent -> validate() marks NEEDS_CHECK -> not recommendable.
-    Honest: the discovery layer has no wall-clock, and we do not reverse the
-    signed session/ticket API. Deliver discovery-layer evidence only."""
+def test_confirmed_classical_recommendable_without_start_time():
+    """M7-P1-A-R: a real title+date+venue+CLASSICAL event with no signature-free
+    start_time is still VERIFIED+recommendable (start_time is supplementable, not
+    an authenticity marker). program/performers also stay UNKNOWN."""
     events = njsjy.build_all_from_fetcher(_fetcher, today=date(2000, 1, 1))
-    assert events
-    for e in events:
+    klass = [e for e in events if e.music_scope == MusicScope.CLASSICAL]
+    assert klass
+    for e in klass:
+        assert e.data_status == DataStatus.VERIFIED
+        assert is_recommendable(e)
+        assert e.start_time is None          # not fabricated (no wall-clock)
+        assert e.program == e.event_name     # discovery backfill (no separate programme)
+        assert e.performers is None          # not fabricated
+        assert e.ticket_status == TicketStatus.UNKNOWN  # not upgraded
+        assert e.event_date is not None
+        assert e.venue == "江苏大剧院"
+        assert e.city == "南京"
+
+
+def test_unconfirmed_scope_stays_needs_check():
+    """An event whose music_scope is NOT classifier-confirmed (None) stays
+    NEEDS_CHECK and is NOT recommendable — authenticity/classification is the
+    gap, not a supplementable field. This keeps the standard strict."""
+    events = njsjy.build_all_from_fetcher(_fetcher, today=date(2000, 1, 1))
+    undecided = [e for e in events if e.music_scope is None]
+    assert undecided  # e.g. 越剧团 / 龚琳娜 in the fixture
+    for e in undecided:
         assert e.data_status == DataStatus.NEEDS_CHECK
         assert not is_recommendable(e)
+
+
+def test_mixed_not_auto_classical():
+    """A MIXED event (流行合唱) may be VERIFIED (authenticity confirmed) but is
+    NOT recommendable because it is not CLASSICAL — field-completeness never
+    fakes a CLASSICAL classification."""
+    events = njsjy.build_all_from_fetcher(_fetcher, today=date(2000, 1, 1))
+    mixed = next(e for e in events if e.music_scope == MusicScope.MIXED)
+    assert mixed.data_status == DataStatus.VERIFIED  # authenticity confirmed
+    assert not is_recommendable(mixed)               # but scope != CLASSICAL
+    assert mixed.music_scope == MusicScope.MIXED
+
+
+def test_later_start_time_enrichment_enters_existing_flow():
+    """When a later independent source supplies a concrete start_time for the
+    same event, the standard build_event -> validate chain still captures it and
+    the event remains VERIFIED with a concrete time — the source-specific
+    promotion does NOT block later enrichment nor alter the generic pipeline."""
+    from chordins_core.pipeline.build_event import build_event
+    from chordins_core.models.raw_candidate import RawCandidate
+    enriched = build_event(
+        RawCandidate(
+            source="njsjy", source_url="https://www.jsartcentre.org",
+            raw_title="“乐圣的棱镜”——孔嘉宁钢琴独奏音乐会",
+            raw_date_text="2027-03-27 19:30",   # concrete time now available
+            raw_venue_text="江苏大剧院--音乐厅",
+            raw_program_text="“乐圣的棱镜”——孔嘉宁钢琴独奏音乐会",
+            raw_page_content="",
+        ),
+        city="南京", year_hint=2027,
+    )
+    assert enriched.data_status == DataStatus.VERIFIED
+    assert enriched.start_time == "19:30"          # concrete time captured
+    assert is_recommendable(enriched)              # still recommendable
+
+
+def test_promotion_only_for_confirmed_single_day_concert_hall():
+    """The source-specific VERIFIED promotion is scoped to NJSJY's own confirmed
+    single-day concert-hall path. A multi-day project is still dropped (returns
+    []) and a missing event_date still yields no event — no casual VERIFY."""
+    multi = njsjy.Project(project_id="x", name="跨日",
+                          location="江苏大剧院--音乐厅",
+                          start_date="2026-12-18", end_date="2026-12-27",
+                          price_text=None, play_time_min=120)
+    assert njsjy.build_project_events(multi, today=date(2026, 1, 1)) == []
+    no_date = njsjy.Project(project_id="y", name="无日期",
+                            location="江苏大剧院--音乐厅",
+                            start_date=None, end_date=None,
+                            price_text=None, play_time_min=None)
+    assert njsjy.build_project_events(no_date, today=date(2026, 1, 1)) == []
 
 
 # --- 8. city accepted + recommendability is THE ONLY remaining gate --------
 
 def test_city_nanjing_accepted_by_product_gate():
-    """With R1 CITY_TZ extended, an artificial VERIFIED+CLASSICAL row in 南京 now
-    passes the product filter (would be INCLUDED in-window). This proves the
-    ONLY reason a real njsjy event isn't recommendable is start_time (NEEDS_CHECK),
-    not an unknown city."""
+    """With R1 CITY_TZ extended, a VERIFIED+CLASSICAL row in 南京 passes the
+    product filter (INCLUDED in-window). This proves travel window/city are not
+    blockers for real njsjy recommendable candidates."""
     from copy import deepcopy
     events = njsjy.build_all_from_fetcher(_fetcher, today=date(2000, 1, 1))
     # Pick the clearly-classical 孔嘉宁 event and simulate a filled start_time

@@ -22,14 +22,15 @@ Contract / reuse (R1-B):
     (real captured data) is injected via the fetch seam.
   * REAL mode (--real): calls the live newOperasDetail endpoint, same parse chain.
 
-Honesty (verified 2026-12-09): the unauth discovery layer exposes project-level
-records ONLY — no per-scene wall-clock start_time and no per-scene ticket state
-(those live on the maitix white-label iframe / signed HostChannel API which is
-deliberately NOT reversed). Therefore every event has start_time=None,
-ticket_status=UNKNOWN, and validate() marks each one NEEDS_CHECK (not VERIFIED)
--> is_recommendable() is False for all. This source does NOT yet contribute
-recommendable rows; it is delivered as discovery-layer evidence until a session
-start_time source (nonzero-reverse) becomes available in-tree.
+Honesty (verified 2026-12-09 + M7-P1-A-R 2026-12-19): the unauth discovery layer
+exposes project-level records ONLY — no per-scene wall-clock start_time and no
+per-scene ticket state (those live on the signed HostChannel/ticketing/CMS API
+which is deliberately NOT reversed). Per Owner "先发现，后完善", the adapter
+(`sources/njsjy.py`) promotes a confirmed CLASSICAL single-day concert-hall event
+to VERIFIED + recommendable even though start_time stays None and program/
+performers/ticket stay UNKNOWN — a missing supplementable field is not an
+authenticity gap. Events whose music_scope is not confirmed stay NEEDS_CHECK
+(authenticity/classification gap), and ticket_status is never upgraded.
 """
 from __future__ import annotations
 
@@ -185,8 +186,9 @@ def main(argv=None) -> int:
     print(f"  events_projected = {result.events_projected}")
     for w in result.warnings:
         print(f"  WARNING skipped {w.ndjson_path}: {w.reason}")
-    print("NOTE: source yields NEEDS_CHECK (start_time absent) -> 0 recommendable; "
-          "session time requires a nonzero-reverse API (not implemented).")
+    print("NOTE: confirmed CLASSICAL events are VERIFIED+recommendable even without a "
+          "signature-free start_time (Owner 先发现后完善); start_time/program/performers/"
+          "ticket stay UNKNOWN (never fabricated).")
     return 0
 
 
