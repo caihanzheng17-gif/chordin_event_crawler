@@ -118,6 +118,42 @@ dist/
 /chordin_event_crawler/sources/*.py.*
 
 # -----------------------------------------------------------------------------
+# 8. Recurring isolation / recon / evidence working dirs (M7-era, non-source)
+#    M7 batch work produces transient `*_isolated/` runs, `*_recon/` surveys and
+#    phase evidence dirs at the repo root. None is source; none enters git.
+#    They are kept out so `git status` stays a clean cross-device baseline,
+#    including on a freshly-cloned macOS workspace.
+# -----------------------------------------------------------------------------
+/_*_isolated/
+/_*_isolated_*/
+/_*_recon/
+/_phase2_approval/
+/_phase3_wu/
+/_phase4_cities/
+/_hzph2/
+/_hpo_poster_*/
+/_hpo_m4_formal_*/
+/_m7e_audit/
+/_wxtmp/
+/_hz_plan_entry.html
+/_m7f_formal_driver.py
+/_m7f_pointer_switch.py
+/ARCHITECTURE_IMPLEMENTATION_PLAN_20261211.md
+
+# -----------------------------------------------------------------------------
+# 9. Isolated-run artifacts stored inside the docs/ evidence tree (regenerable).
+#    The `_isolated_njsjy_m7p1ar/` evidence dir deliberately tracks only the
+#    deterministic `njsjy_event_list.json`; its sibling ndjson/sqlite/m4s3 run
+#    projections and any `wuxi/_isolated/` are regenerable and never committed.
+# -----------------------------------------------------------------------------
+/docs/delivery/cities/other/_isolated_njsjy_m7p1ar/m4s3/
+/docs/delivery/cities/other/_isolated_njsjy_m7p1ar/njsjy/
+/docs/delivery/cities/other/_isolated_njsjy_m7p1ar/out.sqlite
+/docs/delivery/cities/wuxi/_isolated/
+
+
+
+# -----------------------------------------------------------------------------
 # 7. Agent personal environment & credentials (defensive; normally outside repo)
 # -----------------------------------------------------------------------------
 .claude/
