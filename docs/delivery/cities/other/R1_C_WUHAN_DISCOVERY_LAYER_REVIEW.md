@@ -150,3 +150,21 @@ Date: 2026-12-09（北京时间）
 ## 7. 交付物
 - 本报告：`R1_C_WUHAN_DISCOVERY_LAYER_REVIEW.md`。
 - 结论：武汉早期发现层**暂缓**；琴台 CMS 公开内容 DEFER 观察、武汉逐场 DEFER（鉴权阻塞）、武汉爱乐 REJECTED/RESEARCH_NEEDED。交由 owner 决策是否授权一次性渠道逆向以换取武汉逐场演出数据（唯一能使武汉源落地成为有效的路径）。
+
+---
+
+## 8. 后续进展（M7-WH-R 2026-12-20 修正）
+
+> 历史正文结论保留不改写；以下为 M7-WH-R 复核后的**判定修正**。完整过程见
+> `M7_WUHAN_QINTAI_REASSESSMENT_20261220.md`。
+
+**§ 3 把「channel+venue 作用域参数」判为需逆向、§ 4 把「武汉逐场 DEFER（鉴权阻塞）」判为唯一路径
+均需修正**。复测确认：历史在**未携带公开 header ``Channel``** 的情况下重试 `/good/*` 得到 1038；
+而官方公开 JS bundle 明文内联 `Channel:"theatre_pc"`，带该头（+`Flagship-Store:true`+`City-Code:420100`）
+即 `code 200`。**发现层关键端点 `floor-bill-board`（历史未测）** 直接返回武汉琴台真实在售榜单，
+详情 `good/shows/{productId}` 给**完整日期+开演钟点**。
+
+→ 武汉琴台与无锡保利 wxdjy 为同一 `platform-backend` 体系，**逐场演出数据可在非逆向前提下真实取得**，
+不须"一次性渠道逆向"。本报告「武汉早期发现层暂缓 / 逐场 DEFER（鉴权阻塞）」结论**应修正为 READY**。
+`M7-WH-R` 已实现 `sources/whqt.py` 并真实隔离验证（17 场逐场 / 隔离 M4 +2 INCLUDED 零回归）。
+CMS 艺评/公告无武汉演出项目一节不变（仍成立）。

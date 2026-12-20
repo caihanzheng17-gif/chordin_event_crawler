@@ -107,3 +107,24 @@ Date: 2026-12-09
   2. 是否扩 `CITY_TZ` 含武汉（推荐读路径前置）；
   3. 是否先保留武汉为 OBSERVE/DEFER（本报告建议在无授权逆向前提下**暂缓实施**，避免共建 0 增量源）。
 - 在 owner 决策前，武汉维持 **READY_WITH_CONCERNS / 暂缓**，不进入 Adapter 实施。
+
+---
+
+## 7. 后续进展（M7-WH-R 2026-12-20 修正）
+
+> 历史正文结论保留不改写；以下为 M7-WH-R 复核后的**判定修正**。完整过程见
+> `M7_WUHAN_QINTAI_REASSESSMENT_20261220.md`。
+
+**§2.2 "渠道鉴权门禁（code 1038）"判定需修正**。复测确认：`code 1038` 真实存在（空 POST 仍返），
+但**根因是缺少必需 HTTP header ``Channel``**，而非"需逆向的渠道鉴权"。官方公开 JS bundle
+`app.e0613ec1.js` **明文内联** `Channel:"theatre_pc"`（非签名非加密）。带上
+`Channel: theatre_pc` + `Flagship-Store: true` + `City-Code: 420100` 后：
+
+- `search-category-count` → `code 200`；`search-products` → `code 200`；
+- 且**历史未测**的 `floor-bill-board` 直接返回武汉琴台真实在售榜单；
+- 详情 `good/shows/{productId}` → `showTime` 给**完整日期+开演钟点**（如 `2026.12.26 星期六 19:30`）。
+
+→ 武汉琴台与无锡保利 wxdjy 为同一 `platform-backend` 体系，逐场演出数据**可在非逆向前提下真实取得**。
+本报告原"发现层本质阻塞 / 需渠道逆向 / READY_WITH_CONCERNS"结论**应修正为 READY**。
+`M7-WH-R` 已实现 `sources/whqt.py`（复用 wxdjy 契约）并真实隔离验证（17 场逐场 / 隔离 M4 +2 INCLUDED
+零回归，未切指针未发布）。前置 `CITY_TZ["武汉"]` / `_CITY_CANONICAL["武汉市"]` 本轮已加（最小修改+测试）。

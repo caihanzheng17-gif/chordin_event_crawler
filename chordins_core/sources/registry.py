@@ -474,6 +474,18 @@ def default_registry() -> Registry:
             run_frequency="offline/real (run_mndxy.py)",
             basis="SOURCE_TRUST_MATRIX (mndxy) + sources/mndxy.py + "
                   "XIAMEN_SOURCE_SURVEY.md (searchV5 urlencoded jsondata, OrgId=87/SiteId=53)"),
+        # 大陆城市级：武汉琴台大剧院/音乐厅（保利 platform-backend）—— 逐场 concrete_stop（武汉）
+        # 历史 R1-C 曾把 code1038 判为"渠道鉴权需逆向"导致 DEFER；M7-WH-R (2026-12-20) 复测证伪：
+        # 1038 仅因缺公开 HTTP header `Channel: theatre_pc` 触发，带正确头即返回 200，与无锡
+        # wxdjy 同构，复用 floor-bill-board 发现 + good/shows 逐场契约。见 M7_WUHAN_QINTAI_REASSESSMENT。
+        SourceCapability(
+            source="whqt", name="武汉琴台大剧院/琴台音乐厅", category="Discovery",
+            cities=("武汉",), can_discover_hong_kong=False,
+            discovery_kinds=(KIND_CONCRETE_STOP,),
+            run_frequency="offline/real (run_whqt.py)",
+            basis="SOURCE_TRUST_MATRIX (whqt) + sources/whqt.py + "
+                  "M7_WUHAN_QINTAI_REASSESSMENT_20261220.md "
+                  "(platform-backend: floor-bill-board + good/shows, Channel=theatre_pc)"),
         # 大陆城市级：无锡保利平台（无锡大剧院/无锡交响音乐厅/宜兴保利）—— 逐场 concrete_stop（无锡）
         # 两层契约（recon 实测 2026-12-18）：floor-bill-board 发现 + good/shows/{pid} 逐场
         # showTime(日期+开演钟点)/场所/票档；票态歧义(stopSale)不虚构 -> 保留 UNKNOWN。
