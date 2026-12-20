@@ -12,6 +12,7 @@
 - **全国来源阶段关闭（最新汇总）**：`delivery/national/CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md`
 - **M7 Task F 正式持续运行与 M4-S3 交付**：`delivery/national/M7_TASKF_BMH_OFFICIAL_DELIVERY_20261214.md`（20 个 registry 配置项去重为 17 个实际输入；855 observations / 186 recommendable / 75 INCLUDED；正式指针已切换）。
 - **广州 + 全国来源最终关闭**：`delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md`
+- **M7 最终核验与字段完整度纠偏（2026-12-20，收口后专项）**：`delivery/national/M7_FINAL_VERIFICATION_AND_FIELD_COMPLETENESS_20261220.md` —— CPO 19 卡逐场核验：**12 张真实具体场次仅缺 `start_time`，经来源级 `_confirm_verified`（镜像 njsjy 既有先例）提升 VERIFIED+CLASSICAL 进入推荐**（隔离 M4：+13 obs / +11 recommendable / +2 INCLUDED 双峰的协奏+名剧笛中笛 / 零回归）；2 张 scope=None 正确保 NEEDS_CHECK；live homepage 0 个 `art_1701` 链接确认 start_time 为临时缺口。charter 新增「概念边界（先发现，后完善）」；吴氏矩阵修订口径（历史停靠≠本轮未检出≠当前逐场证据，重庆保留待核证历史候选不断言从未停靠）。**生产指针 `20261220-050042-884857`（28 源）保持不变**；CPO 正式发布干跑全门槛通过、**切指针待 Owner 决策**；全量 2243 passed/3 skipped。`
 
 ### 各城市正式状态（代表正式交付 / 发布 / 收口文档）
 

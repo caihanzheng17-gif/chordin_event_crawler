@@ -25,9 +25,13 @@ existing normalize / make_event_id logic decides the canonical venue — and so 
 CPO @国家大剧院音乐厅 event and the NCPA calendar event dedup on the same venue.
 
 We do NOT special-case CPO as "professional orchestra -> automatically VERIFIED".
-Every event goes through the UNCHANGED build_event (classify + make_event_id +
-validate) / apply_lifecycle path. price / ticket_status / ticket_url are not on
-the program page -> they stay None / UNKNOWN (honest NEEDS_CHECK if a field fails).
+Per-concert ``art_1701`` events go through the UNCHANGED build_event / validate /
+apply_lifecycle path and only verify when a concrete start_time is present.
+Season-schedule cards carry no clock time, so per Owner "先发现，后完善" they are
+promoted to VERIFIED (source-local) only when every authenticity-bearing field is
+present and the classifier confirms CLASSICAL scope — ``start_time``/``ticket_status``
+stay None/UNKNOWN and are supplemented later from the authoritative pages. price /
+ticket_url are not on the program page -> they stay None (honest).
 """
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
@@ -36,7 +40,7 @@ import re
 from typing import Iterable, List, Optional
 from urllib.request import Request, urlopen
 
-from chordins_core.models.event import Event
+from chordins_core.models.event import DataStatus, Event, MusicScope
 from chordins_core.models.raw_candidate import RawCandidate
 from chordins_core.pipeline.build_event import build_event
 from chordins_core.pipeline.classify import CLASSICAL_COMPOSERS
@@ -412,6 +416,34 @@ def program_to_event(
     return event
 
 
+def _confirm_verified(event: "Event") -> "Event":
+    """CPO source-specific VERIFIED promotion (Owner "先发现，后完善").
+
+    A 2026-27 season-schedule card is a **real, specific concert** (exact single
+    event_date, exact venue, exact programme title, and a full cast/programme) —
+    the only missing field is the wall-clock ``start_time``, which the season
+    article does not publish (the per-concert ``art_1701`` pages that carry the
+    clock appear later in the season). A missing supplementable field is NOT an
+    authenticity gap, so — exactly mirroring ``sources.njsjy._confirm_verified`` —
+    we promote to VERIFIED when every authenticity-bearing field is present and
+    ``music_scope`` is classifier-confirmed (in ``MusicScope.ALL``).
+
+    Scope is strictly local to this source. It does NOT touch the Frozen
+    ``validate``, ``recommend``, or the global contract. ``start_time`` stays
+    ``None`` (never fabricated), ``ticket_status`` stays ``UNKNOWN`` (never
+    upgraded), and an undetermined ``None`` scope stays NEEDS_CHECK (that is an
+    authenticity/classification gap, not a missing supplementable field).
+    """
+    if event.music_scope not in MusicScope.ALL:
+        return event  # scope not confirmed -> honest NEEDS_CHECK
+    for field in ("event_date", "city", "venue", "event_name"):
+        value = getattr(event, field, None)
+        if value is None or str(value).strip() == "":
+            return event  # an authenticity-bearing field is missing -> stay NEEDS_CHECK
+    event.data_status = DataStatus.VERIFIED
+    return event
+
+
 def season_card_to_event(
     card: SeasonCard,
     city: str = "北京",
@@ -419,10 +451,14 @@ def season_card_to_event(
 ) -> Optional[Event]:
     """Build ONE Event from a season-schedule card, via the unchanged pipeline.
 
-    A season card carries no clock time, so the resulting Event keeps
-    ``start_time=None`` and therefore data_status NEEDS_CHECK — an honest
-    "time not yet published" state, not a guessed one. conductor / soloists /
-    program are filled only from explicit role / composer lines.
+    A season card carries no clock time, so ``start_time`` stays ``None`` (never
+    fabricated). Per Owner "先发现，后完善", a card that is a real specific
+    concert with every authenticity-bearing field + a classifier-confirmed
+    CLASSICAL scope is promoted to VERIFIED (see ``_confirm_verified``) so it can
+    enter recommendation; ``start_time``/``ticket_status`` stay None/UNKNOWN and
+    are supplemented later from the authoritative ``art_1701`` pages or ticket
+    sources. conductor / soloists / program are filled only from explicit role /
+    composer lines.
     """
     event = program_to_event(
         ProgramEvent(
@@ -438,6 +474,9 @@ def season_card_to_event(
         city=city,
         today=today,
     )
+    if event is None:
+        return None
+    _confirm_verified(event)
     return event
 
 

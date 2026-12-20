@@ -184,8 +184,9 @@ def test_season_card_title_not_stolen_from_previous_card():
     assert "指挥" not in by_date["2026-10-18"].title
 
 
-def test_season_card_to_event_needs_check_classical():
+def test_season_card_to_event_classical_verified_without_start_time():
     from chordins_core.sources.cpo import season_card_to_event
+    from chordins_core.pipeline.recommend import is_recommendable
     cards = parse_season_schedule(_season_html(), SEASON_URL)
     card = next(c for c in cards if c.event_date == "2027-01-17")
     ev = season_card_to_event(card, today=date(2026, 11, 29))
@@ -195,7 +196,11 @@ def test_season_card_to_event_needs_check_classical():
     assert ev.city == "北京"
     assert ev.music_scope == MusicScope.CLASSICAL
     assert ev.start_time is None        # season page has no clock time -> honest
-    assert ev.data_status == "NEEDS_CHECK"
+    # Owner "先发现，后完善": real specific concert (only start_time missing) is
+    # VERIFIED+recommendable; start_time stays None, ticket stays UNKNOWN.
+    assert ev.data_status == "VERIFIED"
+    assert ev.ticket_status == "UNKNOWN"
+    assert is_recommendable(ev)
     assert ev.event_status == EventStatus.NORMAL
     assert ev.source == SOURCE_NAME
     assert ev.source_url == SEASON_URL
@@ -220,6 +225,42 @@ def test_program_re_pattern():
     assert not PROGRAM_RE.search("/news/402.html")
 
 
+# --- "先发现，后完善": season cards VERIFIED without start_time, honestly --------
+
+def test_season_cards_never_fabricate_start_time_or_ticket():
+    from chordins_core.sources.cpo import season_schedule_to_events
+    evs = season_schedule_to_events(_season_html(), SEASON_URL, today=date(2026, 11, 29))
+    cls = [e for e in evs if e.music_scope == MusicScope.CLASSICAL]
+    assert cls
+    for e in cls:
+        assert e.data_status == "VERIFIED"      # real specific concert, only start_time missing
+        assert e.start_time is None             # NOT fabricated
+        assert e.ticket_status == "UNKNOWN"     # NOT upgraded
+        assert e.venue and e.event_date and e.event_name
+
+
+def test_season_card_unconfirmed_scope_stays_needs_check():
+    from chordins_core.sources.cpo import season_schedule_to_events
+    from chordins_core.pipeline.recommend import is_recommendable
+    evs = season_schedule_to_events(_season_html(), SEASON_URL, today=date(2026, 11, 29))
+    undecided = [e for e in evs if e.music_scope is None]
+    assert undecided                            # 成立27周年 / 古典正青春
+    for e in undecided:
+        assert e.data_status == "NEEDS_CHECK"   # classification gap, not start_time
+        assert not is_recommendable(e)
+
+
+def test_later_start_time_enrichment_enters_existing_flow():
+    """When the authoritative art_1701 program page later supplies a concrete
+    start_time, program_to_event builds the VERIFIED event with the real time —
+    the source-specific promotion never blocks enrichment, never fabricates."""
+    ev = program_to_event(parse_program_page(*_p407()), today=date(2026, 1, 1))
+    assert ev is not None
+    assert ev.data_status == "VERIFIED"
+    assert ev.start_time == "19:30"             # concrete time from the page
+    assert ev.music_scope == MusicScope.CLASSICAL
+
+
 # --------------------------------------------------------------------------- #
 # M4 formal delivery consumption: run_cpo output must be readable by the
 # production recommendation entry (input-driven, no source-registry code path).
@@ -240,14 +281,18 @@ def test_run_cpo_output_consumed_by_m4_recommendation_entry(tmp_path):
         "       e.is_recommendable, o.source "
         "  FROM events e JOIN observations o ON e.latest_obs_id = o.obs_id;").fetchall()
     conn.close()
-    # 14 future Beijing cards projected, all from CPO, all honestly NEEDS_CHECK
-    # because the season page has no clock time -> none recommendable yet.
+    # 14 future Beijing cards projected, all from CPO. 12 are CLASSICAL-scoped
+    # real specific concerts -> VERIFIED (start_time=None is supplementable, per
+    # Owner "先发现，后完善"); 2 have undetermined scope -> honestly NEEDS_CHECK.
     assert len(proj) == 14
     assert all(r[5] == "cpo" for r in proj)
     target = next(r for r in proj if r[1] == "2027-01-17")
     assert target[2] == "CLASSICAL"
-    assert target[3] == "NEEDS_CHECK"
-    assert target[4] == 0
+    assert target[3] == "VERIFIED"
+    assert target[4] == 1                     # recommendable now (VERIFIED+CLASSICAL)
+    # scope-undetermined cards stay NEEDS_CHECK / non-recommendable
+    undec = [r for r in proj if r[2] is None]
+    assert undec and all(r[3] == "NEEDS_CHECK" and r[4] == 0 for r in undec)
 
     # Feed the run's NDJSON through the production recommendation entry.
     output_dir = tmp_path / "rec_out"
@@ -255,7 +300,11 @@ def test_run_cpo_output_consumed_by_m4_recommendation_entry(tmp_path):
     assert manifest["rebuild"] == "PASS"
     assert manifest["run_id_conflicts"] == {}
     assert manifest["counts"]["events_projected"] == 14
-    # NEEDS_CHECK events are projected but not recommendable -> 0 rec rows.
-    assert manifest["counts"]["recommendable_rows"] == 0
+    # 12 CLASSICAL+VERIFIED cards are recommendable at projection level.
+    assert manifest["counts"]["recommendable_rows"] == 12
+    # The recommendation CSV annotates the 30-day window (not a drop-filter):
+    # 2 in-window (2026-12-12, 2026-12-20) are INCLUDED, the other 10 are
+    # OUTSIDE_WINDOW.
+    assert manifest["status_counts"] == {"INCLUDED": 2, "OUTSIDE_WINDOW": 10}
     csv_rows = list((output_dir / "m4_s3_recommendations.csv").read_text(encoding="utf-8-sig").splitlines())
-    assert len(csv_rows) == 1  # header only, no CPO recommendation rows
+    assert len(csv_rows) == 1 + 12             # header + 12 recommendable rows

@@ -53,6 +53,17 @@
 3. **正式数据与运行指针**：严禁擅自修改 `M4_S3_CURRENT/current_run.json`、`M4_S3_RUNS/`、`wu_national_project_leads.db` 及其他本地正式数据/运行目录。
 4. **架构边界**：五层架构（Discovery / Project Lead Lifecycle / Concrete Event Confirmation / Evidence Claim & Fact Assessment / Existing Event Pipeline & M4）为逻辑分层，不拆分为微服务；未实施阶段不得写成已完成；无正式确认场次的来源/城市不得写成已正式上线。
 
+5. **概念边界（「先发现，后完善」）**：以下概念彼此独立，不得混淆，亦不互相派生：
+   - **Discovery**：尚未形成足够具体的演出场次、或仍须确认真实性的线索（如审批区间、项目预告）。
+   - **Event**：已确认真实、具体的演出场次（具体日期 + 场馆 + 标题 + 官方证据，构成真实性；`start_time`/`program`/`performers` 为**可补充字段**，属字段充实度而非真实性）。
+   - **字段完整度**：描述 Event 当前信息是否齐全，**不等同于真实性**。缺少 `start_time` 一个可补充字段，不应单独成为「真实、具体、证据充分场次」失去推荐资格的理由。
+   - **字段补充**：后续从可靠来源（如 `art_1701` 逐场页、票务源）补充 `start_time`/`program`/`performers`。**不伪造、不填充默认值、不推测时间**；`start_time=None` 保留为真实缺失值。当一个可补充字段缺失时，来源可（且仅当真实性/分类均确认时）经**来源级** `_confirm_verified` 通道（参照 `sources/njsjy`、`sources/cpo`）提升为 VERIFIED 进入推荐。
+   - **分类**：由冻结 `classify` 判定 `CLASSICAL`/`MIXED`/`None`；未确认（None）是分类缺口，不是缺 start_time，不得自动提升。
+   - **推荐资格**：按既定 `is_recommendable = VERIFIED + CLASSICAL` 判定（`recommend.py`），不因字段充实度单独放宽，也不因缺 `start_time` 单独排除已 VERIFIED+CLASSICAL 的场次。
+   - **ProjectLead**：项目/巡演线索，**不直接作为推荐事件**；仅经 Concrete Event 确认且真实性成立后方可升华。
+   - **城市覆盖**：历史供给、当前发现、来源能力与推荐增量的综合评估（吴氏历史停靠 ≠ 当前逐场覆盖 ≠ 存在的 Adapter）。
+   任何来源级 `_confirm_verified` 提升必须：仅在 `music_scope ∈ MusicScope.ALL` 且 authenticity 字段齐备时触发；`start_time`/`ticket_status` 保持 None/UNKNOWN 不虚构；作用域严格限本来源，不改 Frozen `validate`/`recommend`/`classify`，不改全局契约。
+
 ---
 
 ## 四、多 Agent 协作与 Git 提交纪律
