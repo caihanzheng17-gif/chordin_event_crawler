@@ -48,6 +48,8 @@
 
 > 各城市均有独立目录；跨城市/多城市/全国性交付归 `delivery/national/`（早前 `delivery/cities/other/` 的南京/武汉/重庆/温州/宁波等已各自单列；跨城与 pipeline 级报告已并入 `national/`）。
 
+> **跨平台**：未来在 macOS 首次克隆本仓库时，请逐项核对 [`MAC_FIRST_CLONE_CHECKLIST.md`](MAC_FIRST_CLONE_CHECKLIST.md)（克隆/环境、代码路径、数据迁移、编码时区、首日动作）。GitHub 为跨设备唯一可靠基线；运行数据 / DB / 凭据 / 配置按该清单的迁移方案单独处理，不混入代码仓库。
+
 ---
 
 ## 三、近期验证与整理报告（2026-12-11）
