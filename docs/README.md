@@ -8,7 +8,7 @@
 
 ## 一、当前正式交付状态
 
-- **当前正式 delivery 指针**：`M4_S3_CURRENT/current_run.json`（当前 delivery：`M4_S3_RUNS/20261220-050042-884857/`；28 个来源输入含 whqt+njsjy+cqdjy+wzdjy；local_today=2026-12-20；969 observations / 959 projected / 214 recommendable / 76 INCLUDED / 128 OUTSIDE_WINDOW / 10 NEEDS_REVIEW / 25 on-sale；2026-12-20 重庆大剧院 cqdjy 与温州大剧院 wzdjy 正式发布）。
+- **当前正式 delivery 指针**：`M4_S3_CURRENT/current_run.json`（当前 delivery：`M4_S3_RUNS/20261220-083045-579264/`；**29** 个来源输入含 whqt+njsjy+cqdjy+wzdjy+**cpo**；local_today=2026-12-20；982 observations / 972 projected / 225 recommendable / **78 INCLUDED** / 137 OUTSIDE_WINDOW / 10 NEEDS_REVIEW / 25 on-sale；2026-12-20 重庆 cqdjy、温州 wzdjy 与 **CPO 正式发布**——见 `delivery/national/M7_CPO_FORMAL_PUBLISH_20261220.md`）。
 - **全国来源阶段关闭（最新汇总）**：`delivery/national/CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md`
 - **M7 Task F 正式持续运行与 M4-S3 交付**：`delivery/national/M7_TASKF_BMH_OFFICIAL_DELIVERY_20261214.md`（20 个 registry 配置项去重为 17 个实际输入；855 observations / 186 recommendable / 75 INCLUDED；正式指针已切换）。
 - **广州 + 全国来源最终关闭**：`delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md`
