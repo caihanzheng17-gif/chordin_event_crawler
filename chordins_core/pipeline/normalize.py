@@ -70,6 +70,7 @@ _CITY_CANONICAL = {
     "无锡市": "无锡",      # Wuxi (2026-12-18, owner 决策) — 无锡交响乐团 + 保利场馆矩阵
     "武汉市": "武汉",      # Wuhan 琴台大剧院/音乐厅 (M7-WH-R 2026-12-20) — 保利 platform-backend
     "重庆市": "重庆",      # Chongqing 重庆大剧院 (M7-CQD-R 2026-12-20) — 保利 platform-backend
+    "温州市": "温州",      # Wenzhou 温州大剧院 (M7-NCW-Z-R 2026-12-20) — 保利 platform-backend
 }
 
 

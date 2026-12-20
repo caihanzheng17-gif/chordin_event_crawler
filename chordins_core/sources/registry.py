@@ -488,6 +488,19 @@ def default_registry() -> Registry:
             basis="SOURCE_TRUST_MATRIX (cqdjy) + sources/cqdjy.py + "
                   "M7_CHONGQING_GRAND_THEATER_REASSESSMENT_20261220.md "
                   "(platform-backend: floor-bill-board + good/shows, Channel=theatre_pc, City-Code=500100)"),
+        # 大陆城市级：温州大剧院（保利 platform-backend）—— 逐场 concrete_stop（温州）
+        # M7-NCW-Z-R (2026-12-20) 复测证伪历史「温州暂缓」误判：wzdjy.polyt.cn 也是与无锡
+        # wxdjy/武汉 whqt/重庆 cqdjy 完全同构的保利 thpc-web 站点，带公开 Channel: theatre_pc
+        # 头 + City-Code:330300 即返回温州大剧院真实逐场榜单（含邻市夹带，严格按 cityName==温州
+        # 且 placeCname 含"温州大剧院"过滤）。复用 floor-bill-board 发现 + good/shows 逐场契约。
+        SourceCapability(
+            source="wzdjy", name="温州大剧院 (保利 platform-backend)", category="Discovery",
+            cities=("温州",), can_discover_hong_kong=False,
+            discovery_kinds=(KIND_CONCRETE_STOP,),
+            run_frequency="offline/real (run_wzdjy.py)",
+            basis="SOURCE_TRUST_MATRIX (wzdjy) + sources/wzdjy.py + "
+                  "M7_NEW_CITIES_NINGBO_GUIYANG_WENZHOU_20261220.md "
+                  "(platform-backend: floor-bill-board + good/shows, Channel=theatre_pc, City-Code=330300)"),
         # 大陆城市级：武汉琴台大剧院/音乐厅（保利 platform-backend）—— 逐场 concrete_stop（武汉）
         # 历史 R1-C 曾把 code1038 判为"渠道鉴权需逆向"导致 DEFER；M7-WH-R (2026-12-20) 复测证伪：
         # 1038 仅因缺公开 HTTP header `Channel: theatre_pc` 触发，带正确头即返回 200，与无锡

@@ -62,6 +62,7 @@ CITY_TZ: dict[str, str] = {
     "无锡": "Asia/Shanghai",  # Wuxi (2026-12-18, owner 决策) — 无锡交响乐团 + 保利场馆矩阵.
     "武汉": "Asia/Shanghai",  # Wuhan 琴台大剧院/音乐厅 (M7-WH-R 2026-12-20) — 保利 platform-backend.
     "重庆": "Asia/Shanghai",  # Chongqing 重庆大剧院 (M7-CQD-R 2026-12-20, owner 决策) — 保利 platform-backend.
+    "温州": "Asia/Shanghai",  # Wenzhou 温州大剧院 (M7-NCW-Z-R 2026-12-20, owner 决策) — 保利 platform-backend.
 }
 
 # First-batch crossover pop artists, explicitly scoped by the approved product
