@@ -135,5 +135,5 @@ Date: 2026-12-09
 - Owner 已授权正式发布；`delivery 20261219-232234-462537` 已生成，`current_run` 已切换。
 - 南京 9 条 recommendable（3 INCLUDED + 6 OUTSIDE_WINDOW），全 CLASSICAL+VERIFIED+UNKNOWN；
   其他城市零回归。
-- **详细发布报告**：`docs/delivery/cities/other/M7_NJSJY_FORMAL_PUBLISH_20261219.md`。
+- **详细发布报告**：`docs/delivery/cities/nanjing/M7_NJSJY_FORMAL_PUBLISH_20261219.md`。
 - 至此 R1-B「0 推荐行 / 未正式交付」的历史状态已转变为**已正式接入生产推荐链**。

@@ -78,5 +78,5 @@
 - 重庆/武汉官方审批来源调查、吴氏全国覆盖、宁波/贵阳/温州新城市调查按既定阶段继续推进。
 
 **相关文档**：`docs/reports/CHONGQING_SOURCE_SURVEY.md`（历史，本报告为修正）、
-`docs/delivery/cities/other/M7_CHONGQING_GRAND_THEATER_FORMAL_PUBLISH_20261220.md`（正式发布）、
-`docs/delivery/cities/other/M7_WUHAN_QINTAI_REASSESSMENT_20261220.md`（同构武汉修正）。
+`docs/delivery/cities/chongqing/M7_CHONGQING_GRAND_THEATER_FORMAL_PUBLISH_20261220.md`（正式发布）、
+`docs/delivery/cities/wuhan/M7_WUHAN_QINTAI_REASSESSMENT_20261220.md`（同构武汉修正）。

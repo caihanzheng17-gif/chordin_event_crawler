@@ -234,7 +234,7 @@ RUN_ID `3ecdb1f5cd4e4033b6bd0a50cc435442`，**17 场琴台真实逐场事件**�
 
 ## 11. 交付物与归档
 
-- **本报告**：`docs/delivery/cities/other/M7_WUHAN_QINTAI_REASSESSMENT_20261220.md`
+- **本报告**：`docs/delivery/cities/wuhan/M7_WUHAN_QINTAI_REASSESSMENT_20261220.md`
 - **历史报告修正**：`R1_C_WUHAN_SOURCE_PRECHECK.md`、`R1_C_WUHAN_DISCOVERY_LAYER_REVIEW.md` —— 均追加"后续进展"节，更正 1038 判定（详见各文件末节）；历史正文结论保留、不改写。
 - **代码**：`chordins_core/sources/whqt.py`、`scripts/run_whqt.py`、`chordins_core/pipeline/recommendation_filter.py`（CITY_TZ）、`chordins_core/pipeline/normalize.py`（归一）、`chordins_core/sources/registry.py`（登记）
 - **fixtures**：`chordins_core/fixtures/whqt/`（floor_billboard.json + 8×shows_*.json，真实采集）

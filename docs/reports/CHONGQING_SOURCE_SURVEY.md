@@ -17,7 +17,7 @@
 > **正常运行保利 thpc-web 站点**（裸 HTML 是空 `#app` Vue 壳，历史误判根因）；带公开 `Channel:
 > theatre_pc` 头 + `City-Code: 500100` 即返回重庆大剧院真实在售逐场排期（日期+开演钟点）。
 > 重庆大剧院已按官方逐场标准**正式接入并发布**（delivery `20261220-020758-110836`）。
-> 详见 `docs/delivery/cities/other/M7_CHONGQING_GRAND_THEATER_REASSESSMENT_20261220.md`。
+> 详见 `docs/delivery/cities/chongqing/M7_CHONGQING_GRAND_THEATER_REASSESSMENT_20261220.md`。
 > 误判根因：本调查（2026-12-16）早于武汉琴台 2026-12-20 确认公开 `Channel` 头，从未尝试该入口。
 >
 > 本报告对重庆其他来源（交响团/歌剧院/国泰/施光南/人民大礼堂）的判断仍可作为方向参考，未逐一复评。
