@@ -4,6 +4,8 @@ A classical-music event discovery and near-term attendable concert recommendatio
 
 Rather than attempting exhaustive scraping of every performance nationwide, Chordins focuses on curated, high-value official sources and strict data quality to surface trustworthy, near-term attendable classical concerts.
 
+> **文档入口（Documentation hub）**：仓库全部交付报告、来源研究、架构决策与发布记录集中在 [`docs/README.md`](docs/README.md)（含当前生产 M4 指针、各城市/全国来源状态、目录导览）。本根 README 仅作仓库入口与工程快速上手。
+
 ---
 
 ## Core Principles
@@ -24,9 +26,9 @@ Rather than attempting exhaustive scraping of every performance nationwide, Chor
 Chordins is organized as a **5-layer logical architecture** within a modular monolith (not microservices):
 
 1. **Discovery** — Discovers national tours, artists, festivals, and project leads across national and regional sources.
-2. **Project Lead Lifecycle** *(P1 — implemented in isolation, pending final verification & Owner acceptance)* — Tracks `ACTIVE` / `INACTIVE` / `CLOSED` project states alongside per-city observation status and maturity.
-3. **Concrete Event Confirmation** *(P2+ — planned, not yet implemented)* — Confirms real, concrete event sessions from project leads and other discovery sources.
-4. **Evidence Claim & Fact Assessment** *(P2+ — planned, not yet implemented)* — Manages field-level evidence, source independence, freshness, conflicts, retractions, and corrections.
+2. **Project Lead Lifecycle** *(P1 — implemented, integrated)* — Tracks `ACTIVE` / `INACTIVE` / `CLOSED` project states alongside per-city observation status and maturity.
+3. **Concrete Event Confirmation** *(P2+ — implemented, integrated)* — Confirms real, concrete event sessions from project leads and other discovery sources.
+4. **Evidence Claim & Fact Assessment** *(implemented, integrated)* — Manages field-level evidence, source independence, freshness, conflicts, retractions, and corrections.
 5. **Existing Event Pipeline & M4** — Processes confirmed events through normalization, session splitting, rule-based classification, deduplication, validation, lifecycle tracking, SQLite projection, and M4 recommendation filtering.
 
 ### Key Architectural Boundaries
@@ -36,23 +38,15 @@ Chordins is organized as a **5-layer logical architecture** within a modular mon
 - **Candidates Stay Candidates**: Uncertain project-to-session links remain in candidate layers and are never promoted to confirmed associations automatically.
 - **Conservative Cross-Source Relations**: Low-confidence cross-source relations never directly create an `Event`, generate a recommendation, or trigger an authoritative merge.
 - **Recommendation Gate**: `is_recommendable = VERIFIED + CLASSICAL` remains the core recommendation gate and is not modified by auxiliary layers.
-- **Roadmap Status**: P1 lifecycle is currently in final targeted verification and is **not** yet formally accepted; P2–P5 are **not yet implemented**.
 
 ---
 
-## Current Coverage & Status
+## Current Production Status
 
-Coverage is tracked strictly by delivery status (sources or cities present in code without confirmed formal sessions are **not** treated as live):
-
-| Status | Scope | Notes & References |
-|---|---|---|
-| **Formally Delivered (Mainland Cities)** | **Beijing, Shanghai, Shenzhen, Guangzhou, Tianjin** | See [FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md](docs/delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md) and [R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md](docs/delivery/cities/tianjin/R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md). Guangzhou additionally formally onboarded the 广州大剧院 `gzdjy` source (full-catalogue, PageSize=5 fix) in [M7I_GZDJY_FORMAL_DELIVERY_20261213.md](docs/verification/M7I_GZDJY_FORMAL_DELIVERY_20261213.md); current formal M4 delivery `20261213-223907-462849` (20 inputs / 987 observations / 230 recommendable / 69 INCLUDED). |
-| **Formally Published (Hong Kong)** | **HKAF R4 (`hkaf`), LCSD (`lcsd`)** | See [R4_HKAF_FORMAL_PUBLISH_REPORT.md](docs/delivery/cities/hongkong/R4_HKAF_FORMAL_PUBLISH_REPORT.md) and [HK_LCSD_FORMAL_PUBLISH_REPORT.md](docs/delivery/cities/hongkong/HK_LCSD_FORMAL_PUBLISH_REPORT.md). |
-| **Candidate Implemented, Pending Formal Publish Authorization** | **Hong Kong HK Phil candidate M4 (`hkphil`)** | See [R2_HONGKONG_HKPHIL_IMPLEMENTATION_REPORT.md](docs/delivery/cities/hongkong/R2_HONGKONG_HKPHIL_IMPLEMENTATION_REPORT.md). |
-| **Adapter Implemented, Owner Review Passed, Pending Formal Publish** | **Hangzhou — Zhejiang Symphony Orchestra (`zjso`)** | See [ZJSO_ADAPTER_IMPLEMENTATION_AND_LIVE_VALIDATION_20261215.md](docs/verification/ZJSO_ADAPTER_IMPLEMENTATION_AND_LIVE_VALIDATION_20261215.md). Tribe Events structured discovery (sitemap + iCal + JSON-LD); live isolated validation of the 2026-12-27 New Year concert → VERIFIED+CLASSICAL+INCLUDED. Not formally published: M4 pointer not switched, no ZJSO data in formal delivery. |
-| **Implemented, Pending Owner Acceptance** | **P1 Project Lead Lifecycle** | Isolated sidecar SQLite lifecycle tracking; currently under final targeted verification. |
-| **Ongoing Development** | **Nanjing, Wuhan**, national project discovery | Regional source prechecks/expansion and national promoter lead discovery. |
-| **Observation / Deferred** | Other unconfirmed regional or deferred sources (e.g., Macau, `hksl`, `hkco`) | No confirmed formal sessions in production delivery; not marked as launched. |
+- **生产 M4 指针**：`M4_S3_CURRENT/current_run.json` → `M4_S3_RUNS/20261220-083045-579264/`
+- **29 个生产来源输入**（含 whqt / njsjy / cqdjy / wzdjy / cpo 等），local_today=2026-12-20，窗口 30 天
+- **982 observations / 972 projected / 225 recommendable / 78 INCLUDED / 137 OUTSIDE_WINDOW / 10 NEEDS_REVIEW / 25 on-sale**
+- 完整、准确、逐城的最新状态（含每城来源接入、正式发布记录、DEFER 调查）见 **`docs/README.md`**；生产指针变更请以 `docs/README.md` 第 11 行为准。
 
 > Chordins does not claim exhaustive coverage of all classical music performances across China.
 
@@ -102,19 +96,17 @@ uv run python -c "import chordins_core; print(chordins_core.__file__)"
 uv run pytest
 ```
 
+> **Windows 编码提示**：部分消费脚本（M4 渲染 / 发布 driver）在主流程中写入文件时需 `PYTHONUTF8=1` 以保证 UTF-8 输出；macOS 默认即 UTF-8，无需额外设置。
+
 ---
 
 ## Documentation
 
-- **Documentation Hub**: [docs/README.md](docs/README.md)
-- **Architecture & Engineering Baselines**:
-  - [GLOBAL_ENGINEERING_STATUS_AUDIT.md](docs/architecture/GLOBAL_ENGINEERING_STATUS_AUDIT.md)
-  - [RUNTIME_DATA_LAYER_ARCHITECTURE_PROPOSAL.md](docs/architecture/RUNTIME_DATA_LAYER_ARCHITECTURE_PROPOSAL.md)
-  - [S2_CORE_PACKAGE_IMPLEMENTATION_PLAN.md](docs/architecture/S2_CORE_PACKAGE_IMPLEMENTATION_PLAN.md)
-- **Formal Delivery Reports**:
-  - [CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md](docs/delivery/national/CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md)
-  - [FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md](docs/delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md)
-  - [R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md](docs/delivery/cities/tianjin/R1_T1_TJYY8_FORMAL_PUBLISH_RECORD.md)
-- **Verification & Audits**:
-  - [V1_ARCHITECTURE_CONSISTENCY_VERIFICATION_20261211.md](docs/verification/V1_ARCHITECTURE_CONSISTENCY_VERIFICATION_20261211.md)
-  - [REPOSITORY_STRUCTURE_CLEANUP_REPORT_20261211.md](docs/verification/REPOSITORY_STRUCTURE_CLEANUP_REPORT_20261211.md)
+- **Documentation Hub & delivery index**: [docs/README.md](docs/README.md)
+- **Architecture & engineering baselines**: `docs/architecture/`（含 [CHORDINS_ENGINEERING_AND_REPO_CHARTER.md](docs/architecture/CHORDINS_ENGINEERING_AND_REPO_CHARTER.md) —— 仓库工程基线、Frozen Core 清单、多 Agent Git 纪律）
+- **Delivery reports (national & city)**: `docs/delivery/{national,cities/*}/`
+- **Source research & trust matrix**: `docs/sources/`
+- **Verification & audits**: `docs/verification/`
+- **Historical archives**: `docs/archive/`
+
+完整分类导览、逐城最新状态与近期验证报告见 **`docs/README.md`**。

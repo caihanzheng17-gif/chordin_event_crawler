@@ -1,6 +1,6 @@
 # Chordins 项目工程与仓库规范总则（Multi-Agent 通用）
 
-所有在 `C:\Users\98593\Documents\Chordins\chordin_event_crawler`（分支 `master`，远端 `caihanzheng17-gif/chordin_event_crawler`）上工作的开发者与 AI Agent（包括 GPT、DP、Antigravity 等），必须严格遵守以下目录结构、架构边界与协作纪律。
+所有在该仓库的工作副本（远端 `caihanzheng17-gif/chordin_event_crawler`，分支 `master`；`docs/` 作为文档归档；本规则与绝对路径无关、可在任意机器/系统上以仓库根为准执行）上工作的开发者与 AI Agent（包括 GPT、DP、Antigravity 等），必须严格遵守以下目录结构、架构边界与协作纪律。**仓库根 = 任意克隆位置；跨设备以 Git 为唯一基线，本机工作路径（如 Windows 下 `C:\Users\98593\Documents\Chordins\chordin_event_crawler`）不作为规范路径依赖。**
 
 ---
 
