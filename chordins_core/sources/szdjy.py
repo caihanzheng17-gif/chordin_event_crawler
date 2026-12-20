@@ -151,13 +151,44 @@ _LIST_DETAIL_RE = re.compile(
 )
 
 
+# Function-bearing anchors that prove the 乐团演出 list page format is intact.
+# A page with NONE of these (yet non-trivial in size) means the site was
+# re-templated and real upcoming shows are being silently hidden -> surface it
+# as an explicit failure instead of the old silent ``parse_list -> [] -> ok_zero``.
+_LIST_STRUCTURE_ANCHORS = (
+    _LIST_TITLE_RE,     # class="hd3">  concert-card header
+    _LIST_ID_RE,        # a=show&catid=10&id=NNNN  detail href
+    _LIST_DATE_RE,      # <span>2026年10月30日 ...</span>  session date
+)
+_LIST_MIN_STRUCTURE_SIZE = 1000   # below this the page is too thin to call a break
+
+
+def _list_format_intact(html: str) -> bool:
+    """True when the list page still carries any function-bearing anchor."""
+    return any(pat.search(html or "") for pat in _LIST_STRUCTURE_ANCHORS)
+
+
 def parse_list(html: str) -> List[DiscoveredShow]:
     """Extract every show from the 乐团演出 list page as one DiscoveredShow.
 
     Each <li> is one performance (one date+time slot). The list already carries
     title / date / time / venue / price; the detail page (fetched later) adds
     cast / program / the per-program buy URL. One <li> -> one slot (never a
-    range collapsed into a single Event)."""
+    range collapsed into a single Event).
+
+    Structural-break guard: if the page is non-trivial yet carries NONE of the
+    function-bearing anchors (``hd3`` / ``a=show&catid=10&id=`` / a session-date
+    ``<span>``), the site was re-templated and real upcoming shows would be
+    silently dropped as ``[]``. We raise :class:`SzdjyError` in that case so the
+    runner records an explicit failure instead of a misleading ``ok_zero``
+    (M7 收尾批次 E: 源页结构失效不得静默吞掉真实事件)."""
+    if (html or "") and len(html) >= _LIST_MIN_STRUCTURE_SIZE \
+            and not _list_format_intact(html):
+        raise SzdjyError(
+            "乐团演出 list page structure not matched (no hd3/a=show&catid=10&id/"
+            "session-date anchors) — site re-templated; real shows would be "
+            "silently dropped."
+        )
     out: List[DiscoveredShow] = []
     for li in re.findall(r"<li>(.*?)</li>", html, re.S):
         idm = _LIST_ID_RE.search(li)

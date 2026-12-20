@@ -13,6 +13,8 @@ UNCHANGED build_event/normalize/classify/validate/dedup path via the adapter.
 from datetime import date
 from pathlib import Path
 
+import pytest
+
 from chordins_core.models.event import DataStatus, EventStatus, MusicScope, TicketStatus
 from chordins_core.pipeline.dedup import is_probable_duplicate
 from chordins_core.sources import szdjy
@@ -85,6 +87,28 @@ def test_discovery_does_not_crawl_mixed_performance_info_list():
     # The mixed list (catid=10) DOES contain non-classical ids (633 粤剧, 636 舞)
     mixed = szdjy.parse_list(_fixture("list_yanyanxinxi_catid10.html"))
     assert {"633", "636", "647"} <= {s.id for s in mixed}
+
+
+def test_list_structure_break_raises_instead_of_silent_empty():
+    """M7 收尾批次 E：源页结构改版（live 2026-12-20 只剩静态导航、无任何
+    ``hd3``/``a=show&catid=10&id=``/会话日期锚点）时，``parse_list`` 必须显式抛
+    ``SzdjyError``，而不是静默返回 ``[]`` 让 runner 记成 ``ok_zero`` 吞掉真实事件。"""
+    static = _fixture("list_live_20261220_static.html")
+    assert len(static) >= 1000            # 非平凡页面
+    with pytest.raises(szdjy.SzdjyError):
+        szdjy.parse_list(static)
+
+
+def test_list_structure_intact_still_returns_shows():
+    """结构锚点仍在（真实 fixture）时不受影响，正常解析。"""
+    lst = szdjy.parse_list(_fixture("list_leyuantuan_catid236.html"))
+    assert len(lst) == 3
+
+
+def test_list_empty_or_thin_not_treated_as_break():
+    """空/极短文（< 最小大小阈值）不算结构失效：不起锚点即可，正常空返。"""
+    assert szdjy.parse_list("") == []
+    assert szdjy.parse_list("<html><head></head></html>") == []
 
 
 def test_discovery_filters_past_dates():

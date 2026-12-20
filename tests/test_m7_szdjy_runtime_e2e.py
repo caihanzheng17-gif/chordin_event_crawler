@@ -321,3 +321,34 @@ def test_E8_replay_and_rebuild_determinism(tmp_path):
         a = sqlite3.connect(str(out1)).execute(f"SELECT {q} FROM {table} ORDER BY 1").fetchall()
         b = sqlite3.connect(str(out2)).execute(f"SELECT {q} FROM {table} ORDER BY 1").fetchall()
         assert a == b, f"{table} not identical (excluding rebuilt_at)"
+
+
+# ---------------------------------------------------------------------------
+# E9 源页结构失效必须显式失败（M7 收尾批次 E）——而非静默 ok_zero 吞真实事件
+# ---------------------------------------------------------------------------
+
+def test_E9_list_structure_break_is_explicit_failure(tmp_path, capsys):
+    """live 2026-12-20 源页只剩静态导航（无 hd3/a=show&catid=10&id/日期锚点）时，
+    crawl 抛 SzdjyError -> State A full_failure（显式告警），绝不静默记 ok_zero。"""
+    fix = tmp_path / "fixtures"
+    fix.mkdir(exist_ok=True)
+    static = (_REAL_FIX / "list_live_20261220_static.html").read_text(encoding="utf-8")
+    # 记为 catid236 列表 fixture，让 offline 读它作 list
+    (fix / "list_catid236_static.html").write_text(static, encoding="utf-8")
+
+    audit = tmp_path / "audit"
+    out = tmp_path / "out.sqlite"
+    rc = run_szdjy.main(["--offline", "--audit-dir", str(audit), "--out", str(out),
+                         "--fixtures-dir", str(fix), "--today", _TODAY.isoformat()])
+    assert rc == 3                             # 显式失败，不是 0
+    captured = capsys.readouterr()
+    assert "full_failure" in captured.err or "abort" in captured.err
+    assert "EVENT_BUILD    : FAILED" in captured.err or "RUN_ERROR" in captured.err
+    assert "ok_zero" not in captured.out        # 绝不当成正常零输出
+
+    _, rows = _read_ndjson(audit)
+    assert not any(r["type"] == "event" for r in rows)
+    metas = [r for r in rows if r["type"] == "run_meta"]
+    assert len(metas) == 1
+    assert metas[0]["outcome"] in ("full_failure", "aborted")
+    assert metas[0]["events_emitted"] == 0
