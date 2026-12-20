@@ -474,6 +474,20 @@ def default_registry() -> Registry:
             run_frequency="offline/real (run_mndxy.py)",
             basis="SOURCE_TRUST_MATRIX (mndxy) + sources/mndxy.py + "
                   "XIAMEN_SOURCE_SURVEY.md (searchV5 urlencoded jsondata, OrgId=87/SiteId=53)"),
+        # 大陆城市级：重庆大剧院（保利 platform-backend）—— 逐场 concrete_stop（重庆）
+        # 历史调查 (CHONGQING_SOURCE_SURVEY, 2026-12-16) 曾判 cqdjy 为「疑似停放页/无结构化站」→
+        # 重庆暂缓。M7-CQD-R (2026-12-20) 复测证伪：cqdjy.polyt.cn 是与无锡 wxdjy/武汉 whqt 完全
+        # 同构的保利 thpc-web 站点，裸 HTML 是空 #app Vue 壳（历史误判根因），带公开 Channel:
+        # theatre_pc 头 + City-Code:500100 即返回重庆大剧院真实逐场榜单。复用 floor-bill-board
+        # 发现 + good/shows 逐场契约。见 M7_CHONGQING_GRAND_THEATER_*。
+        SourceCapability(
+            source="cqdjy", name="重庆大剧院 (保利 platform-backend)", category="Discovery",
+            cities=("重庆",), can_discover_hong_kong=False,
+            discovery_kinds=(KIND_CONCRETE_STOP,),
+            run_frequency="offline/real (run_cqdjy.py)",
+            basis="SOURCE_TRUST_MATRIX (cqdjy) + sources/cqdjy.py + "
+                  "M7_CHONGQING_GRAND_THEATER_REASSESSMENT_20261220.md "
+                  "(platform-backend: floor-bill-board + good/shows, Channel=theatre_pc, City-Code=500100)"),
         # 大陆城市级：武汉琴台大剧院/音乐厅（保利 platform-backend）—— 逐场 concrete_stop（武汉）
         # 历史 R1-C 曾把 code1038 判为"渠道鉴权需逆向"导致 DEFER；M7-WH-R (2026-12-20) 复测证伪：
         # 1038 仅因缺公开 HTTP header `Channel: theatre_pc` 触发，带正确头即返回 200，与无锡

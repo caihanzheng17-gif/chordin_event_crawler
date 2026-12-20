@@ -182,6 +182,32 @@ def test_local_today_wuhan_returns_date():
     assert rf.local_today("武汉") is not None
 
 
+# ---- Chongqing city gate (M7-CQD-R, 2026-12-20) ---------------------------------
+
+def test_chongqing_city_included_in_window():
+    """重庆 is now an owner-accepted CITY_TZ city: an in-window, classical,
+    VERIFIED row is INCLUDED (not NEEDS_REVIEW 未知城市)."""
+    r = rf.classify(_event(city="重庆", event_date=str(IN)), TODAY)
+    assert r["recommendation_status"] == "INCLUDED", r
+
+
+def test_chongqing_city_outside_window_outside():
+    """Window logic still applies for 重庆 (same Asia/Shanghai clock)."""
+    r = rf.classify(_event(city="重庆", event_date=str(OUT_31)), TODAY)
+    assert r["recommendation_status"] == "OUTSIDE_WINDOW", r
+
+
+def test_chongqing_city_canonical_registered_in_normalize():
+    """normalize._CITY_CANONICAL maps 重庆市 -> 重庆 (dedup/fingerprint identity)."""
+    from chordins_core.pipeline.normalize import normalize_city
+    assert normalize_city("重庆市") == "重庆"
+
+
+def test_local_today_chongqing_returns_date():
+    """local_today('重庆') no longer raises; resolves via Asia/Shanghai."""
+    assert rf.local_today("重庆") is not None
+
+
 # ---- 3. UNKNOWN ticket stays in main list -----------------------------------
 
 def test_unknown_ticket_stays_included_and_labeled():
