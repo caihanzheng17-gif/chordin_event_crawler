@@ -8,12 +8,12 @@
 
 ## 一、当前正式交付状态
 
-- **当前正式 delivery 指针**：`M4_S3_CURRENT/current_run.json`（本次实读：`M4_S3_RUNS/20261221-064830-618013/`；**30** 个来源输入；local_today=2026-12-21。指针路径与来源数已核实；本索引不重述未在本次重新计算的统计项）。
+- **当前正式 delivery 指针**：`M4_S3_CURRENT/current_run.json`（`M4_S3_RUNS/20261221-064830-618013/`；**30** 个来源输入；local_today=2026-12-21）。本条由当前指针实读确认。
 - **M7 五项区域场馆来源候选收口（2026-12-21）**：`delivery/source_audit/M7_REGIONAL_VENUE_CANDIDATES_20261221.md` —— BSO、天桥艺术中心、上海大歌剧院、广州保利大剧院、上海大剧院的定向补证与生产逐场去重。
 - **全国来源阶段关闭（最新汇总）**：`delivery/national/CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md`
 - **M7 Task F 正式持续运行与 M4-S3 交付**：`delivery/national/M7_TASKF_BMH_OFFICIAL_DELIVERY_20261214.md`（20 个 registry 配置项去重为 17 个实际输入；855 observations / 186 recommendable / 75 INCLUDED；正式指针已切换）。
 - **广州 + 全国来源最终关闭**：`delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md`
-- **M7 最终核验与字段完整度纠偏（2026-12-20，收口后专项）**：`delivery/national/M7_FINAL_VERIFICATION_AND_FIELD_COMPLETENESS_20261220.md` —— CPO 19 卡逐场核验：**12 张真实具体场次仅缺 `start_time`，经来源级 `_confirm_verified`（镜像 njsjy 既有先例）提升 VERIFIED+CLASSICAL 进入推荐**（隔离 M4：+13 obs / +11 recommendable / +2 INCLUDED 双峰的协奏+名剧笛中笛 / 零回归）；2 张 scope=None 正确保 NEEDS_CHECK；live homepage 0 个 `art_1701` 链接确认 start_time 为临时缺口。charter 新增「概念边界（先发现，后完善）」；吴氏矩阵修订口径（历史停靠≠本轮未检出≠当前逐场证据，重庆保留待核证历史候选不断言从未停靠）。全量 2243 passed/3 skipped。**后续：CPO 正式发布已完成（见第 11 行与 `delivery/national/M7_CPO_FORMAL_PUBLISH_20261220.md`），生产指针已切至 `20261220-083045-579264`（29 源）。**
+- **M7 最终核验与字段完整度纠偏（2026-12-20，历史专项）**：`delivery/national/M7_FINAL_VERIFICATION_AND_FIELD_COMPLETENESS_20261220.md` —— 记录当时 CPO 19 卡核验、来源级字段处理及分类边界。其历史 delivery 状态不代表当前生产指针；当前指针见本节首条。
 
 ### 各城市正式状态（代表正式交付 / 发布 / 收口文档）
 
