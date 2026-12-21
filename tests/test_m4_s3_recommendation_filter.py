@@ -234,6 +234,42 @@ def test_local_today_wenzhou_returns_date():
     assert rf.local_today("温州") is not None
 
 
+# ---- 2a. Chengdu 成都城市音乐厅 (M7-CDC-H 2026-12-21, owner 决策) -------------
+
+def test_chengdu_city_included_in_window():
+    """成都 is now an owner-accepted CITY_TZ city: an in-window, classical,
+    VERIFIED row is INCLUDED (not NEEDS_REVIEW 未知城市)."""
+    r = rf.classify(_event(city="成都", event_date=str(IN)), TODAY)
+    assert r["recommendation_status"] == "INCLUDED", r
+
+
+def test_chengdu_city_outside_window_outside():
+    """Window logic still applies for 成都 (same Asia/Shanghai clock)."""
+    r = rf.classify(_event(city="成都", event_date=str(OUT_31)), TODAY)
+    assert r["recommendation_status"] == "OUTSIDE_WINDOW", r
+
+
+def test_chengdu_city_canonical_registered_in_normalize():
+    """normalize._CITY_CANONICAL maps 成都市 -> 成都 (dedup/fingerprint identity)."""
+    from chordins_core.pipeline.normalize import normalize_city
+    assert normalize_city("成都市") == "成都"
+
+
+def test_local_today_chengdu_returns_date():
+    """local_today('成都') no longer raises; resolves via Asia/Shanghai."""
+    assert rf.local_today("成都") is not None
+
+
+def test_chengdu_venue_hall_split():
+    """split_venue resolves 成都城市音乐厅 {hall} into (base venue, hall) BEFORE
+    the generic NCPA split, so '音乐厅' alone is not wrongly chopped (M7-CDC-H)."""
+    from chordins_core.pipeline.normalize import split_venue
+    assert split_venue("成都城市音乐厅 室内音乐厅") == ("成都城市音乐厅", "室内音乐厅")
+    assert split_venue("成都城市音乐厅 音乐厅") == ("成都城市音乐厅", "音乐厅")
+    assert split_venue("成都城市音乐厅 歌剧厅") == ("成都城市音乐厅", "歌剧厅")
+    assert split_venue("成都城市音乐厅") == ("成都城市音乐厅", None)
+
+
 # ---- 3. UNKNOWN ticket stays in main list -----------------------------------
 
 def test_unknown_ticket_stays_included_and_labeled():

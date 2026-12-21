@@ -71,6 +71,7 @@ _CITY_CANONICAL = {
     "武汉市": "武汉",      # Wuhan 琴台大剧院/音乐厅 (M7-WH-R 2026-12-20) — 保利 platform-backend
     "重庆市": "重庆",      # Chongqing 重庆大剧院 (M7-CQD-R 2026-12-20) — 保利 platform-backend
     "温州市": "温州",      # Wenzhou 温州大剧院 (M7-NCW-Z-R 2026-12-20) — 保利 platform-backend
+    "成都市": "成都",      # Chengdu 成都城市音乐厅 (M7-CDC-H 2026-12-21) — cdcsyyt.com
 }
 
 
@@ -132,6 +133,30 @@ def normalize_time(raw_time: Optional[str]) -> Optional[str]:
     return raw_time
 
 
+# Chengdu 城市音乐厅 (cdcsyyt.com) known halls. The source venue text is
+# "成都城市音乐厅 室内音乐厅" (base + space + hall). Split BEFORE the generic NCPA
+# split so a bare "音乐厅" suffix (which is also an NCPA hall token) does not wrongly
+# chop the venue name into "成都城市音乐厅 室内" + "音乐厅". Mirrors the Shanghai
+# whitelist-first pattern; only venues with real data evidence are listed.
+_CHENGDU_VENUE_BASE = "成都城市音乐厅"
+_CHENGDU_HALLS = ("音乐厅", "歌剧厅", "戏剧厅", "室内音乐厅", "小音乐厅")
+
+
+def _split_chengdu_venue(text: str):
+    """Resolve a known Chengdu 成都城市音乐厅 venue (+ optional hall).
+    Returns (venue, hall) or None to fall through when text is not the Chengdu
+    venue. ``成都城市音乐厅`` bare (no hall) is a valid whole venue -> (venue, None)."""
+    if text == _CHENGDU_VENUE_BASE:
+        return _CHENGDU_VENUE_BASE, None
+    if text.startswith(_CHENGDU_VENUE_BASE) and len(text) > len(_CHENGDU_VENUE_BASE):
+        rest = text[len(_CHENGDU_VENUE_BASE):].strip().lstrip("-")
+        if rest in _CHENGDU_HALLS:
+            return _CHENGDU_VENUE_BASE, rest
+        # Recognized venue but unknown/not-known hall -> let caller decide (fall through)
+        return None
+    return None
+
+
 def split_venue(raw_venue_text: Optional[str]) -> Tuple[Optional[str], Optional[str]]:
     if not raw_venue_text:
         return None, None
@@ -139,6 +164,10 @@ def split_venue(raw_venue_text: Optional[str]) -> Tuple[Optional[str], Optional[
     shanghai = _split_shanghai_venue(text)
     if shanghai is not None:
         venue, hall = shanghai
+        return venue.rstrip("-"), hall
+    chengdu = _split_chengdu_venue(text)
+    if chengdu is not None:
+        venue, hall = chengdu
         return venue.rstrip("-"), hall
     if text in _KNOWN_WHOLE_VENUES:
         return text, None  # standalone canonical venue — never split (e.g. 北京音乐厅)

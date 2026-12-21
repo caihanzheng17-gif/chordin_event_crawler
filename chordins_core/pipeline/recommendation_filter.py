@@ -63,6 +63,7 @@ CITY_TZ: dict[str, str] = {
     "武汉": "Asia/Shanghai",  # Wuhan 琴台大剧院/音乐厅 (M7-WH-R 2026-12-20) — 保利 platform-backend.
     "重庆": "Asia/Shanghai",  # Chongqing 重庆大剧院 (M7-CQD-R 2026-12-20, owner 决策) — 保利 platform-backend.
     "温州": "Asia/Shanghai",  # Wenzhou 温州大剧院 (M7-NCW-Z-R 2026-12-20, owner 决策) — 保利 platform-backend.
+    "成都": "Asia/Shanghai",  # Chengdu 成都城市音乐厅 (M7-CDC-H 2026-12-21, owner 决策) — cdcsyyt.com (Nuxt SSR + fanzhi API).
 }
 
 # First-batch crossover pop artists, explicitly scoped by the approved product
