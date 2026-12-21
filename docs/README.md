@@ -9,7 +9,7 @@
 ## 一、当前正式交付状态
 
 - **当前正式 delivery 指针**：`M4_S3_CURRENT/current_run.json`（本次实读：`M4_S3_RUNS/20261221-064830-618013/`；**30** 个来源输入；local_today=2026-12-21。指针路径与来源数已核实；本索引不重述未在本次重新计算的统计项）。
-- **区域音乐厅来源历史问题复核（2026-12-21）**：`delivery/source_audit/REGIONAL_VENUE_SOURCE_REAUDIT_20261221.md` —— 接管恢复、广州保利/天桥/上海三场馆定向复核、杭州及既有 CPO/BSO/中山结论合并。
+- **M7 五项区域场馆来源候选收口（2026-12-21）**：`delivery/source_audit/M7_REGIONAL_VENUE_CANDIDATES_20261221.md` —— BSO、天桥艺术中心、上海大歌剧院、广州保利大剧院、上海大剧院的定向补证与生产逐场去重。
 - **全国来源阶段关闭（最新汇总）**：`delivery/national/CHORDINS_PHASE_CLOSEOUT_AND_SYNC_REPORT_20261210.md`
 - **M7 Task F 正式持续运行与 M4-S3 交付**：`delivery/national/M7_TASKF_BMH_OFFICIAL_DELIVERY_20261214.md`（20 个 registry 配置项去重为 17 个实际输入；855 observations / 186 recommendable / 75 INCLUDED；正式指针已切换）。
 - **广州 + 全国来源最终关闭**：`delivery/national/FINAL_GZ_NATIONAL_CLOSURE_REPORT_20261209.md`
