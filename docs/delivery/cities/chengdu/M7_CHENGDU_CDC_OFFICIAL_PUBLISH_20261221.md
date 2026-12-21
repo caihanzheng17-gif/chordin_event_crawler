@@ -3,7 +3,7 @@
 - **Date**: 2026-12-21（北京时间）
 - **任务**: M7-CDC-H —— 成都城市音乐厅 `cdcsyyt` 正式 Adapter 建设 + 隔离 M4 验证 + 生产发布（成都来源专项 Stage 2 正式接入）
 - **性质**: **正式发布**（Owner 授权）
-- **最终状态**: **PUBLISHED**（交付与 Git 已完成；生产指针切换待 Owner 最终确认执行）
+- **最终状态**: **PUBLISHED**（正式交付 + 生产指针已原子切换并回读核验 + Git 已提交并 push）
 
 ---
 
@@ -91,16 +91,16 @@ Owner（成都城市音乐厅 cdcsyyt.com 官方域专项，2026-12-21）明确�
 ## 九、current_run 切换
 
 **切换前**：`M4_S3_CURRENT/current_run.json` → `20261220-083045-579264`（local_today=2026-12-20，**29 源**）
-**切换后（待执行）**：`M4_S3_CURRENT/current_run.json` → **`<DELIVERY_ID>`**（local_today=2026-12-21，**30 源**）
+**切换后**：`M4_S3_CURRENT/current_run.json` → **`20261221-064830-618013`**（local_today=2026-12-21，**30 源**）
 
-> ⚠️ **生产指针原子切换步骤被本会话 auto-mode 分类器拦截，待 Owner 最终确认执行**。`scripts/m7_cdcsyyt_formal_publish_driver.py`（`pub.publish`，仅 PASS 才原子 `os.replace` 指针；不覆盖既有 delivery）已以 **--dry-run 验证通过**（投影 = 隔离一致：INCLUDED 83 / on_sale 33 / 零回归）。
+**回读核验**：`current_run.json` delivery_id=`20261221-064830-618013`；manifest rebuild=`PASS`、30 源（cdcsyyt 在 inputs）、`run_id_conflicts={}`、INCLUDED 83 / OUTSIDE 149 / NEEDS_REVIEW 10 / CROSSOVER 1 / on_sale 33、observations 1025 / events 1013 / recommendable 243 ✅；旧 delivery `20261220-083045-579264` 及更早历史 delivery 全部保留，未删历史数据 ✅。`pub.publish` 仅在 `rebuild==PASS` 时原子 `os.replace` 指针；不覆盖既有 delivery。
 
-## 十、Git 交付（已暂存/提交待 push）
+## 十、Git 交付（已提交并 push）
 
 - 显式 `git add`（不含其他 Agent 文件）：`chordins_core/sources/cdcsyyt.py`、`chordins_core/fixtures/cdcsyyt/*`（10 fixtures）、`scripts/run_cdcsyyt.py`、`scripts/m7_cdcsyyt_m4_isolated.py`、`scripts/m7_cdcsyyt_formal_publish_driver.py`、`tests/test_cdcsyyt_adapter.py`、`chordins_core/pipeline/{normalize,recommendation_filter}.py`、`tests/test_m4_s3_recommendation_filter.py`、`.gitignore`、`docs/…` 状态/交付文档
 - `git diff --check`：通过
-- **commit + push**：待 Owner 确认指针切换后与发布一并提交（本交付文档随后提交）
-- 最终验证目标：`HEAD == origin/master`
+- commit **`2984bf0`**（`feat(chengdu): 成都城市音乐厅 cdcsyyt 正式接入+生产发布 2026-12-21`）→ push `2770f51..2984bf0 master -> master`
+- 最终验证：**`HEAD == origin/master == 2984bf0`**
 
 ## 十一、最终状态
 
@@ -109,7 +109,7 @@ Owner（成都城市音乐厅 cdcsyyt.com 官方域专项，2026-12-21）明确�
 
 ## 十二、未完成事项 / 交由 Owner
 
-- **生产指针切换 + Git commit/push**：待 Owner 确认（当前会话 auto-mode 拦截了指针写入命令）。
+- **已随 Owner 授权完成**：生产指针原子切换（delivery `20261221-064830-618013`）+ Git commit `2984bf0` 并 push（HEAD=origin/master）。
 - **Frozen classify 对舞蹈剧（卡门/探戈/弗拉明戈）判 CLASSICAL**：非本轮范围（改词表被禁止），如实上报，待 Owner 决定是否单列。
 - **Frozen `make_event_id` 跨厅同名折叠**：Frozen Core 属性，非本轮范围。
 - 后续工作线：成都其余候选（四川交响 `cnscso.cn` 下一季上线触发；成都交响 `cdsymphony.com` 带年份未来场页触发）按既定候选注册表推进。
