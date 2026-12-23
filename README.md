@@ -43,12 +43,9 @@ Chordins is organized as a **5-layer logical architecture** within a modular mon
 
 ## Current Production Status
 
-- **生产 M4 指针**：`M4_S3_CURRENT/current_run.json` → `M4_S3_RUNS/20261220-083045-579264/`
-- **29 个生产来源输入**（含 whqt / njsjy / cqdjy / wzdjy / cpo 等），local_today=2026-12-20，窗口 30 天
-- **982 observations / 972 projected / 225 recommendable / 78 INCLUDED / 137 OUTSIDE_WINDOW / 10 NEEDS_REVIEW / 25 on-sale**
-- 完整、准确、逐城的最新状态（含每城来源接入、正式发布记录、DEFER 调查）见 **`docs/README.md`**；生产指针变更请以 `docs/README.md` 第 11 行为准。
+The current production pointer, delivery metrics, and source input count are maintained in [docs/README.md](docs/README.md). Historical delivery reports retain their own dated snapshots.
 
-> Chordins does not claim exhaustive coverage of all classical music performances across China.
+Chordins does not claim exhaustive coverage of all classical music performances across China.
 
 ---
 
