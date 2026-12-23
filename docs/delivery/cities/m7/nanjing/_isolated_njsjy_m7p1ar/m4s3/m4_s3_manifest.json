@@ -1,0 +1,25 @@
+{
+  "inputs": [
+    {
+      "path": "docs\\delivery\\cities\\other\\_isolated_njsjy_m7p1ar\\njsjy\\audit\\njsjy-79dbedf5ee024ffaa71aacdfca11a006.ndjson",
+      "source": "njsjy",
+      "evidence_level": "REAL_RUNTIME"
+    }
+  ],
+  "run_id_conflicts": {},
+  "cross_source_fid_groups": 0,
+  "local_today": "2026-12-19",
+  "rebuild": "PASS",
+  "counts": {
+    "runs_rebuilt": 1,
+    "observations": 16,
+    "events_projected": 16,
+    "recommendable_rows": 9
+  },
+  "status_counts": {
+    "INCLUDED": 3,
+    "OUTSIDE_WINDOW": 6
+  },
+  "on_sale_subset_count": 0,
+  "warnings": []
+}

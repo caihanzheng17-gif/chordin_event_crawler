@@ -1,4 +1,4 @@
-# SOURCE_IMPLEMENTATION_ROADMAP
+﻿# SOURCE_IMPLEMENTATION_ROADMAP
 
 **性质**：全国层来源接入实施任务书（正式开发授权）收盘路线图。
 **目标**：将全国层来源（KAJIMOTO、吴氏策划、Anticket）补齐并接入 Chordins 现有运行主链；已按授权实际实施并记录结果。本文件是**实施后的路线图 + 状态记录**，不再重复来源审计。
@@ -10,7 +10,7 @@
 
 ## 上海来源调查阶段状态
 
-上海来源调查阶段性完成，转入运行维护与增量观察；不代表上海数据完整或 M6 整体完成。阶段总结：[M7_SHANGHAI_SOURCE_PHASE_CLOSEOUT.md](../cities/shanghai/M7_SHANGHAI_SOURCE_PHASE_CLOSEOUT.md)。
+上海来源调查阶段性完成，转入运行维护与增量观察；不代表上海数据完整或 M6 整体完成。阶段总结：[M7_SHANGHAI_SOURCE_PHASE_CLOSEOUT.md](../cities/m6/shanghai/M7_SHANGHAI_SOURCE_PHASE_CLOSEOUT.md)。
 
 ## 0. 状态基准与授权结论（任务书 §一）
 
@@ -339,4 +339,5 @@ KAJIMOTO 全国化+主链接入、吴氏必要补齐+主链接入、Anticket 全
 - 历史两种失败模式：M5-S1-S1 曾因扩列 19→22 在 `:165` 列集断言失败（M5-S1-S3 扩 `CSV_COLS` 后转绿）；当前 `:170` 为**另一种**（日期漂移）。当前失败不属扩列问题。
 
 **处置**：不修改冻结发布模块、不删除失败测试；如实记录为既有失败、处于授权范围外。本批次无需为其做任何修复。
+
 
