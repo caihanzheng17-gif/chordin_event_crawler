@@ -100,13 +100,13 @@ OCR 专属元数据全部放 `object_json`，**未扩大 P2 公共数据模型**
 
 ```bash
 # 显式指定节目 + 输入 JSON + EvidenceStore 数据库路径
-python -m scripts.snpac_ocr_claim importer \
+python -m scripts.m7.xian.snpac_ocr_claim importer \
     --program 6235 --json ._snpac_ocr_pilot/out/6235.json \
     --db /path/to/evidence_claims.db \
     --img-dir ._snpac_ocr_pilot/img --now 2026-12-17T09:00:00
 
 # 只校验/统计，不写库
-python -m scripts.snpac_ocr_claim importer --program 6235 \
+python -m scripts.m7.xian.snpac_ocr_claim importer --program 6235 \
     --json ._snpac_ocr_pilot/out/6235.json --db /tmp/ev.db --dry-run
 ```
 
