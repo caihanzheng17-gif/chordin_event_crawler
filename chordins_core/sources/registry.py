@@ -397,6 +397,15 @@ def map_tjyy8_session(detail, session, detail_url_fmt: str) -> DiscoveryRecord:
 # ---------------------------------------------------------------------------
 def default_registry() -> Registry:
     return Registry([
+        # M8: curated public publications (official account/web, promoter, media,
+        # or social leads) enter only as project Discovery. City support is not
+        # asserted here: each submitted publication names its own observed stops.
+        SourceCapability(
+            source="m8_publication", name="M8 curated public publication intake",
+            category="Discovery", cities=(), can_discover_hong_kong=False,
+            discovery_kinds=(KIND_PROJECT,),
+            run_frequency="curated/manual per observation window",
+            basis="M8 publication-project intake; public links only; no account login or crawler"),
         # 全国级：Wu Promotion —— 全国多城（沪/京/穗/深/西/宁），能发现 project + concrete_stop
         SourceCapability(
             source="wu", name="Wu Promotion", category="Discovery",
