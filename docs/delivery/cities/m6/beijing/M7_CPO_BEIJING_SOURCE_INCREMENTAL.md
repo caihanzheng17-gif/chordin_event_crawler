@@ -63,10 +63,10 @@
 - 新增 `season_schedule_to_events(html, url, city, today)`：批量映射未来北京场次。
 - 未改动任何既有 `program_page`/`discover_program_links` 逻辑。
 
-**改（测试）：** `chordin_event_crawler/tests/test_cpo.py`
+**改（测试）：** `chordin_event_crawler/tests/m6/beijing/test_cpo.py`
 - 新增 5 条针对性测试：① 解析出全部 19 卡；② 01-17 卡身份正确；③ 标题不会从上一张卡串入；④ `season_card_to_event` → NEEDS_CHECK/CLASSICAL；⑤ `season_schedule_to_events` 过滤过去+北京。
 
-**新增（运行）：** `scripts/run_cpo.py`
+**新增（运行）：** `scripts/m6/beijing/run_cpo.py`
 - 最小 Runtime runner（沿用 `run_cnso.py` 的 audit_log + sqlite_store 接缝）：抓季节页 → 解析卡 → 未来北京场次 → audit NDJSON + SQLite 投影；`--real/--today/--audit-dir/--out/--season-url` 参数；不发布。
 
 **新增（fixture）：** `chordin_event_crawler/fixtures/cpo/season_schedule_2026_27.html`
@@ -75,7 +75,7 @@
 ## 5. 针对性测试与回归测试结果
 
 ```
-PYTHONUTF8=1 python -m pytest chordin_event_crawler/tests/test_cpo.py -q
+PYTHONUTF8=1 python -m pytest chordin_event_crawler/tests/m6/beijing/test_cpo.py -q
 20 passed                                   # 15 原有 + 5 新增
 
 PYTHONUTF8=1 python -m pytest chordin_event_crawler/tests/ -q
@@ -194,7 +194,7 @@ run_cpo.py ──> audit NDJSON（run_header + event 行 + run_meta）
 
 | 文件 | 改动 | 目的 |
 |---|---|---|
-| `chordin_event_crawler/tests/test_cpo.py` | 新增 `test_run_cpo_output_consumed_by_m4_recommendation_entry`（含 import 增加） | 锁入"run_cpo 输出可被正式 M4 推荐入口消费"：离线跑 run_cpo → `rec_entry.run([(nd,cpo,OFLINE_FIXTURE)])` → 断言 rebuild PASS / 投影 14 场 / 01-17 在场 / recommendable_rows=0 |
+| `chordin_event_crawler/tests/m6/beijing/test_cpo.py` | 新增 `test_run_cpo_output_consumed_by_m4_recommendation_entry`（含 import 增加） | 锁入"run_cpo 输出可被正式 M4 推荐入口消费"：离线跑 run_cpo → `rec_entry.run([(nd,cpo,OFLINE_FIXTURE)])` → 断言 rebuild PASS / 投影 14 场 / 01-17 在场 / recommendable_rows=0 |
 
 - **未改动**任何正式链路文件（`run_m4_s3_recommendations.py`/`publish_m4_s3_current.py`/`sqlite_store.py`/`recommendation_filter.py`/`run_m4_s2_read_path.py`）与 Frozen Core —— 它们本已能消费 CPO 数据，无需改。
 - 测试：`test_cpo.py` 21 passed（含新增）；全量 **1542 passed / 2 既有范围外失败 / 3 skip**（无新增失败）。

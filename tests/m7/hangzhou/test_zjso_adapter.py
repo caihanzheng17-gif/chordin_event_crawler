@@ -25,8 +25,8 @@ from chordins_core.pipeline.recommend import is_recommendable
 from chordins_core.pipeline.recommendation_filter import classify as rf_classify
 from chordins_core.sources import zjso
 
-FIXTURE_DIR = os.path.join(os.path.dirname(__file__), "..", "chordins_core", "fixtures", "zjso")
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+FIXTURE_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "..", "chordins_core", "fixtures", "zjso")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 TODAY = date(2026, 12, 15)
 EVENT_URL = "https://www.zjso.org/event/2027newyearsconcert/"
@@ -232,7 +232,7 @@ def _run_offline(today):
     import subprocess, sys, tempfile
     audit = tempfile.mkdtemp(prefix="zj_aud_")
     out = os.path.join(audit, "out.db")
-    script = os.path.join(ROOT, "scripts", "run_zjso.py")
+    script = os.path.join(ROOT, "scripts", "m7", "hangzhou", "run_zjso.py")
     env = dict(os.environ)
     subprocess.run([sys.executable, script, "--audit-dir", audit, "--out", out,
                     "--today", today], check=True, env=env, capture_output=True)

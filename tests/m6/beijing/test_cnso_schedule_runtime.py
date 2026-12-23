@@ -3,10 +3,10 @@ from dataclasses import replace
 from pathlib import Path
 
 from chordins_core.sources import cnso
-from scripts import run_cnso
+from scripts.m6.beijing import run_cnso
 
 
-FIXTURES = Path(__file__).parent.parent / "chordins_core" / "fixtures" / "cnso"
+FIXTURES = Path(__file__).parents[3] / "chordins_core" / "fixtures" / "cnso"
 
 
 def _fixture(name: str) -> str:

@@ -9,7 +9,7 @@
   * D) M4 窗口判定：today=2026-12-19 -> 金笛之夜(01-15) INCLUDED；宁峰 I/II(01-23/24)
     VERIFIED+recommendable 但在 30 天窗外 -> OUTSIDE_WINDOW；92/95 不公设。
 
-边界：只改 `scripts/hpo_poster_claim.py` 的输入 JSON 与隔离临时 DB；不改 Frozen
+边界：只改 `scripts/m7/hangzhou/hpo_poster_claim.py` 的输入 JSON 与隔离临时 DB；不改 Frozen
 Core / 正式 evidence_claims.db / M4 current_run。未触发真实网络。
 """
 import json
@@ -28,7 +28,7 @@ from chordins_core.pipeline.recommendation_filter import classify
 from chordins_core.sources import hpo_discovery as HPO
 from chordins_core.models.event import DataStatus
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 FIXTURE_DIR = os.path.join(ROOT, "chordins_core", "fixtures", "hpo")
 
 NOW = "2026-12-19T12:00:00"
@@ -99,7 +99,7 @@ def _load_season_events():
 # A) P2/P3 接入：六字段已确认 -> 6 Claim + Assessment；UNKNOWN 不产
 # ---------------------------------------------------------------------------
 def test_claim_importer_writes_six_and_skips_unknown(tmp_path):
-    import scripts.hpo_poster_claim as P
+    import scripts.m7.hangzhou.hpo_poster_claim as P
     ver = json.load(open(_ver_json(tmp_path), encoding="utf-8"))
     db = os.path.join(str(tmp_path), "ev.db")
     # dry-run：确认只 6 个已确认字段
@@ -151,7 +151,7 @@ def test_claim_importer_writes_six_and_skips_unknown(tmp_path):
 # B) 幂等：重复写入 -> P2 Claim 零新增，不误关/不重复
 # ---------------------------------------------------------------------------
 def test_claim_importer_idempotent(tmp_path):
-    import scripts.hpo_poster_claim as P
+    import scripts.m7.hangzhou.hpo_poster_claim as P
     ver = json.load(open(_ver_json(tmp_path), encoding="utf-8"))
     db = os.path.join(str(tmp_path), "ev.db")
     for _ in range(2):
@@ -174,7 +174,7 @@ def test_claim_importer_idempotent(tmp_path):
 # C) Event 构建注入：93/96/97 VERIFIED+CLASSICAL+recommendable，92/95 NEEDS_CHECK
 # ---------------------------------------------------------------------------
 def test_event_injection_confirmed_vs_unknown(tmp_path):
-    from scripts.run_hpo import _apply_verified_fields, _confirmed_fields_by_date
+    from scripts.m7.hangzhou.run_hpo import _apply_verified_fields, _confirmed_fields_by_date
     ver = json.load(open(_ver_json(tmp_path), encoding="utf-8"))
     by_date = _confirmed_fields_by_date(ver)
     # 只认 CONFIRMED 且非空；92/95 日期不在映射内
@@ -215,7 +215,7 @@ def test_event_injection_confirmed_vs_unknown(tmp_path):
 # D) M4 窗口判定：金笛之夜 INCLUDED；宁峰 I/II 窗外；92/95 不公设
 # ---------------------------------------------------------------------------
 def test_m4_window_classification(tmp_path):
-    from scripts.run_hpo import _apply_verified_fields
+    from scripts.m7.hangzhou.run_hpo import _apply_verified_fields
     TODAY = date(2026, 12, 19)
     ver = json.load(open(_ver_json(tmp_path), encoding="utf-8"))
     evs = [HPO.build_event_for(e) for e in _apply_verified_fields(_load_season_events(), ver)]

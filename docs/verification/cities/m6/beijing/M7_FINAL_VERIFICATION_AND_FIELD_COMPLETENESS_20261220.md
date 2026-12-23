@@ -99,7 +99,7 @@
 
 | 项 | 结果 |
 |---|---|
-| 修改范围 | `chordins_core/sources/cpo.py`（来源级）+ `tests/test_cpo.py` + 吴氏矩阵 + charter |
+| 修改范围 | `chordins_core/sources/cpo.py`（来源级）+ `tests/m6/beijing/test_cpo.py` + 吴氏矩阵 + charter |
 | 相关测试 | CPO：先发现后完善（VERIFIED 无 start_time / ticket 不升级 / scope-None 保 NEEDS_CHECK / 后续 enrichment）+ M4 消费端到端 |
 | 全量测试 | **2243 passed / 3 skipped**（3 skip 环境 symlink 权限，无关；前基线 2240，净 +3） |
 | 生产基线 | `20261220-050042-884857`（28 源）214 rec / INCLUDED 76 / OUTSIDE 128 / NEEDS_REVIEW 10 / ON_SALE 25 |

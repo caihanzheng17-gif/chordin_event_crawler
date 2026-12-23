@@ -27,9 +27,9 @@ from chordins_core.sources import hpo_discovery as HPO
 from chordins_core.pipeline import recommend
 from chordins_core.models.event import DataStatus, TicketStatus
 
-FIXTURE_DIR = os.path.join(os.path.dirname(__file__), "..", "chordins_core",
+FIXTURE_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "..", "chordins_core",
                            "fixtures", "hpo")
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 
 def _fixture_events():
@@ -106,7 +106,7 @@ def test_ticket_status_unknown():
 # 5) M4 窗口：金笛之夜 2027-01-15 是未来，可过历史门（但只到 NEEDS_CHECK）
 # ---------------------------------------------------------------------------
 def test_past_date_gate_keeps_future_drops_history():
-    from scripts.run_hpo import _apply_past_date_gate, _collect_events_offline
+    from scripts.m7.hangzhou.run_hpo import _apply_past_date_gate, _collect_events_offline
     events = _build_all()
     # today=2026-12-18 -> 保留 today..未来；丢弃 2026-09/11/12 场次
     kept = _apply_past_date_gate(events, date(2026, 12, 18))
@@ -135,7 +135,7 @@ def test_hpo_source_identity_and_zjso_non_merge(tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# 7) run_hpo.py runner 端到端（offline，隔离 audit-dir + out-db）
+# 7) scripts/m7/hangzhou/run_hpo.py runner 端到端（offline，隔离 audit-dir + out-db）
 # ---------------------------------------------------------------------------
 def test_runner_offline_end_to_end_isolated(tmp_path):
     audit = os.path.join(str(tmp_path), "audit")
@@ -143,7 +143,7 @@ def test_runner_offline_end_to_end_isolated(tmp_path):
     out = os.path.join(str(tmp_path), "out_hpo.db")
     env = dict(os.environ, PYTHONUTF8="1")
     r = subprocess.run(
-        [sys.executable, "-I", os.path.join(ROOT, "scripts", "run_hpo.py"),
+        [sys.executable, "-I", os.path.join(ROOT, "scripts", "m7", "hangzhou", "run_hpo.py"),
          "--audit-dir", audit, "--out", out, "--today", "2026-12-18"],
         capture_output=True, text=True, encoding="utf-8", env=env, timeout=120)
     assert r.returncode == 0, r.stderr
@@ -168,7 +168,7 @@ def test_runner_requires_audit_and_out(tmp_path):
     env = dict(os.environ, PYTHONUTF8="1")
     # 不给 --out -> 参数错误（拒写无目标）
     r = subprocess.run(
-        [sys.executable, "-I", os.path.join(ROOT, "scripts", "run_hpo.py"),
+        [sys.executable, "-I", os.path.join(ROOT, "scripts", "m7", "hangzhou", "run_hpo.py"),
          "--audit-dir", str(tmp_path), "--today", "2026-12-18"],
         capture_output=True, text=True, encoding="utf-8", env=env, timeout=60)
     assert r.returncode != 0

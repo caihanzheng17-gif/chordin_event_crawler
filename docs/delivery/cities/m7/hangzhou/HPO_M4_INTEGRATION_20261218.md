@@ -20,7 +20,7 @@
 | ON_SALE / UNKNOWN | ON_SALE=0；**UNKNOWN=5**（官网无在售声明） |
 | 实际新增推荐 Event 数 | **0** |
 | 与 ZJSO 重合 | 无（见第六节） |
-| 测试 | 全量 **2120 passed / 3 skipped**（新增 `tests/test_hpo_m4.py` 8 项，零回归） |
+| 测试 | 全量 **2120 passed / 3 skipped**（新增 `tests/m7/hangzhou/test_hpo_m4.py` 8 项，零回归） |
 
 **一句话**：本轮把 HPO Discovery 承接为一条**诚实、冻结边界内的 M4 通道**——官网乐季页只有标题+日期，缺 `start_time`+`venue`，故全部具体场次停在 `NEEDS_CHECK`、`is_recommendable=0`、**0 进 M4 推荐/INCLUDED**。这与 HZPH-2「HPO 定位为官方排期确认 / Discovery 核验通道，非推荐 Event 主干」的结论一致；把 HPO 推向 VERIFIED/推荐需**新的权威来源**补 `start_time`+`venue`（详情页正文为海报图需 OCR/逆向，属 M8 范围，本任务不做）。
 
@@ -29,8 +29,8 @@
 ## 二、做了什么（遵守严格边界，未重调查已完成的杭州来源）
 
 1. **`chordins_core/sources/hpo_discovery.py`**（扩，非改既有逻辑）：新增 `build_event_for(SeasonEvent) -> Event` 与 `build_all(...)`。复用冻结 `build_event` / `validate` / `classify` / `make_event_id`；`SeasonEvent` 的 `start_time=None`、`venue=None` 原样传入，**绝不发明**。
-2. **`scripts/run_hpo.py`**（新）：与 `run_zjso.py` 同构的 M4 单源 Runtime——`fixtures/hpo/plan*.html`（或 `--real` 官网）→ SeasonEvent → `build_event_for` → 历史门（丢弃 before-today）→ `audit_log.start/append_event/finish` → `sqlite_store.rebuild → --out`。仅写 `--audit-dir` 与 `--out` 隔离路径。
-3. **`tests/test_hpo_m4.py`**（新，8 项）：冻结 Event 链字段诚实、NEEDS_CHECK 非 VERIFIED、即使 CLASSICAL 也 `is_recommendable=0`、票态 UNKNOWN、历史门、`source=hpo` 独立身份、Runner 端到端隔离、无 `--out` 拒绝。
+2. **`scripts/m7/hangzhou/run_hpo.py`**（新）：与 `run_zjso.py` 同构的 M4 单源 Runtime——`fixtures/hpo/plan*.html`（或 `--real` 官网）→ SeasonEvent → `build_event_for` → 历史门（丢弃 before-today）→ `audit_log.start/append_event/finish` → `sqlite_store.rebuild → --out`。仅写 `--audit-dir` 与 `--out` 隔离路径。
+3. **`tests/m7/hangzhou/test_hpo_m4.py`**（新，8 项）：冻结 Event 链字段诚实、NEEDS_CHECK 非 VERIFIED、即使 CLASSICAL 也 `is_recommendable=0`、票态 UNKNOWN、历史门、`source=hpo` 独立身份、Runner 端到端隔离、无 `--out` 拒绝。
 4. **未**：改 Core/Event V1.1/classify/validate/sqlite_store/registry；未新增 P7；未开发公众号爬虫或吴氏 Adapter（留待 M8）；未重调查杭州场馆/批文；未碰 11 项其他会话遗留未跟踪文件；未改 ZJSO 正式交付；未切 `current_run`。
 
 ---
@@ -92,8 +92,8 @@
 
 ## 七、测试
 
-- 新增 `tests/test_hpo_m4.py`（8 项）：字段诚实、NEEDS_CHECK 非 VERIFIED、CLASSICAL 但不可推荐、票态 UNKNOWN、历史门、`source=hpo` 独立、Runner 端到端隔离、无 `--out` 拒写。
-- 既有 `tests/test_hpo_discovery.py` + `tests/test_zjso_adapter.py` 无回归。
+- 新增 `tests/m7/hangzhou/test_hpo_m4.py`（8 项）：字段诚实、NEEDS_CHECK 非 VERIFIED、CLASSICAL 但不可推荐、票态 UNKNOWN、历史门、`source=hpo` 独立、Runner 端到端隔离、无 `--out` 拒写。
+- 既有 `tests/m7/hangzhou/test_hpo_discovery.py` + `tests/m7/hangzhou/test_zjso_adapter.py` 无回归。
 - **全量 2120 passed / 3 skipped**（previous 2112 + 8 新增；3 skip 为环境 symlink 限制）。
 
 ---
@@ -103,8 +103,8 @@
 - **HEAD 前**：`45f937a`；分支 `master`。
 - **变更文件**：
   - `chordins_core/sources/hpo_discovery.py`（新增 `build_event_for`/`build_all`）
-  - `scripts/run_hpo.py`（新增 Runner）
-  - `tests/test_hpo_m4.py`（新增 8 项测试）
+  - `scripts/m7/hangzhou/run_hpo.py`（新增 Runner）
+  - `tests/m7/hangzhou/test_hpo_m4.py`（新增 8 项测试）
   - `docs/reports/HPO_M4_INTEGRATION_20261218.md`（本报告）
   - `docs/README.md`（登记）
 - **未触碰**：11 项其他会话遗留未跟踪文件（`ARCHITECTURE_IMPLEMENTATION_PLAN_20261211.md`、`_hz_plan_entry.html`、`_hzph2/`、`_m7f_*`、`_wxtmp/`、`docs/verification/*`）；未改 Frozen Core / ZJSO / 正式数据 / `M4_S3_CURRENT/current_run.json`。隔离运行目录不带入 Git。

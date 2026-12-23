@@ -31,7 +31,7 @@ from pathlib import Path
 
 import pytest
 
-_ROOT = Path(__file__).resolve().parent.parent  # repo root (holds scripts/)
+_ROOT = Path(__file__).resolve().parents[3]  # repo root (holds scripts/)
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 

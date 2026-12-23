@@ -9,7 +9,7 @@ recovered Event lands NEEDS_CHECK — that is the expected, honest outcome. This
 smoke shows the recovered venue / date / conductor / soloists / program.
 
 Usage (from the repo root, parent of chordin_event_crawler/):
-    python scripts/cnso_smoke.py [--today 2026-09-18] [--max-articles 8]
+    python scripts/m6/beijing/cnso_smoke.py [--today 2026-09-18] [--max-articles 8]
 """
 import argparse
 import os
@@ -18,7 +18,7 @@ import json
 import re
 from datetime import date
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 from chordins_core.sources.cnso import (  # noqa: E402
     CNSOError,

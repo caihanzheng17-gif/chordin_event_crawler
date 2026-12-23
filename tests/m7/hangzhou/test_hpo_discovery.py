@@ -25,9 +25,9 @@ from chordins_core.sources import registry as R
 from chordins_core.pipeline import discovery_integration as D
 from chordins_core.pipeline.recommendation_filter import WINDOW_DAYS
 
-FIXTURE_DIR = os.path.join(os.path.dirname(__file__), "..", "chordins_core",
+FIXTURE_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "..", "chordins_core",
                            "fixtures", "hpo")
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 TODAY = date(2026, 12, 16)
 
@@ -192,7 +192,7 @@ def test_runner_offline_end_to_end(tmp_path):
     ddb = os.path.join(str(tmp_path), "d.db")
     env = dict(os.environ, PYTHONUTF8="1")
     r = subprocess.run(
-        [sys.executable, "-I", os.path.join(ROOT, "scripts", "run_hpo_discovery.py"),
+        [sys.executable, "-I", os.path.join(ROOT, "scripts", "m7", "hangzhou", "run_hpo_discovery.py"),
          "--mode", "offline", "--out", out, "--discovery-db", ddb],
         capture_output=True, text=True, encoding="utf-8", env=env, timeout=120)
     assert r.returncode == 0, r.stderr

@@ -90,7 +90,7 @@ HPO 正式 staging audit：`_hpo_m4_formal_20261219/audit/hpo-a9940266cd0d4fe484
 
 ## 八、正式发布执行（✅ 已完成）
 
-命令 `python -I scripts/m7_hpo_formal_publish_driver.py --today 2026-12-19` 已获批并执行成功：
+命令 `python -I scripts/m7/hangzhou/m7_hpo_formal_publish_driver.py --today 2026-12-19` 已获批并执行成功：
 carry-forward 23 源 + `hpo` → 24 源，经既有 frozen `publish_m4_s3_current.publish()` 生成
 `M4_S3_RUNS/20261219-123041-396730/` 并原子切换 `current_run.json`。
 此前一次尝试曾被环境分类器拦截（未写入任何正式数据）；Owner 批准后重试成功，无部分写入残留。

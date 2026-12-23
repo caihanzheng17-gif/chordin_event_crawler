@@ -3,7 +3,7 @@
 Parses SSR programme pages (fixture) and routes each through the unchanged
 pipeline (build_event -> classify -> validate -> apply_lifecycle). Pure offline:
 never touches the network in pytest. The final test drives the real
-``scripts/run_cpo.py`` and feeds its NDJSON through the production M4
+``scripts/m6/beijing/run_cpo.py`` and feeds its NDJSON through the production M4
 recommendation entry (``run_m4_s3_recommendations.run``) to lock in that CPO
 data is consumable by the formal delivery read-path.
 """
@@ -22,11 +22,11 @@ from chordins_core.sources.cpo import (
     program_pages_to_events,
     program_to_event,
 )
-from scripts import run_cpo  # noqa: E402
+from scripts.m6.beijing import run_cpo  # noqa: E402
 from scripts import run_m4_s3_recommendations as rec_entry  # noqa: E402
 from chordins_core.models.event import MusicScope, EventStatus
 
-FIXTURE_DIR = os.path.join(os.path.dirname(__file__), "..", "chordins_core", "fixtures", "cpo")
+FIXTURE_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "..", "chordins_core", "fixtures", "cpo")
 
 
 def _page(name: str, url: str):

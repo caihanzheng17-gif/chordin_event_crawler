@@ -17,8 +17,8 @@
 | 项 | 结果 |
 |---|---|
 | CNSO Adapter | `chordin_event_crawler/sources/cnso.py`（394 行，mtime 2026-11-29 21:07:10） |
-| Runtime 脚本 | `scripts/run_cnso.py`（189 行） |
-| 针对性测试 | `chordin_event_crawler/tests/test_cnso_schedule_runtime.py` + `test_cnso_adapter.py` |
+| Runtime 脚本 | `scripts/m6/beijing/run_cnso.py`（189 行） |
+| 针对性测试 | `chordin_event_crawler/tests/m6/beijing/test_cnso_schedule_runtime.py` + `test_cnso_adapter.py` |
 | fixtures | `chordin_event_crawler/fixtures/cnso/`（含 schedule_page_1 / _8 + 4 个 detail 页） |
 | `M7_CNSO_SCHEDULE_RUNTIME_INTEGRATION.md` | **不存在**（Codex 未产出；由本轮编写） |
 | Codex 真实 Runtime 输出目录 | `._m7_cnso_schedule_runtime_check/`、`._m7_cnso_schedule_runtime_final/`（每目录含 offline-audit / real-audit / *.sqlite） |
@@ -27,7 +27,7 @@
 ### Codex 原有成果（保留，未 reset/checkout/clean/覆盖）
 
 1. CNSO 官方演出日程（`/zgjxyt/ycrc/ycrc.shtml` + 分页 1–8）分页解析。
-2. Runtime 接入：`scripts/run_cnso.py` 扫描分页 → 抓详情 → `schedule_item_to_event` → audit_log + sqlite_store.rebuild。
+2. Runtime 接入：`scripts/m6/beijing/run_cnso.py` 扫描分页 → 抓详情 → `schedule_item_to_event` → audit_log + sqlite_store.rebuild。
 3. 逐场权限已按其日历身份（date/title/venue/detail URL）构建 Event，详情页仅追加显式字段（time/program/cast）。
 4. 官方 8 分页扫描、真实投影 17 条北京未来场次、零页面错误。
 5. 2026-12-10 / 2027-01-23 / 2027-02-21 三条目标场次均已进入 Runtime。
@@ -67,7 +67,7 @@ Lecturer: Wang Jiyan
 - **不改变 Event identity**：`schedule_item_to_event` 只用 performers 填充 `raw_performer_text`，而事件 `event_id` 由 `make_event_id(city,date,start_time,venue,event_name)` 生成（见 `pipeline/build_event.py`）——performers 不参与身份，故 17 条事件 event_id 全保留（下文对照证实）。
 
 ### 本轮新增（回归守卫，最小补丁）
-在 `chordin_event_crawler/tests/test_cnso_schedule_runtime.py` 新增：
+在 `chordin_event_crawler/tests/m6/beijing/test_cnso_schedule_runtime.py` 新增：
 
 ```python
 def test_detail_performers_exclude_bilingual_and_lecturer_text():
@@ -92,13 +92,13 @@ def test_detail_performers_exclude_bilingual_and_lecturer_text():
 `test_cnso_schedule_runtime.py`（含新增回归测试）单独通过：
 
 ```
-PYTHONUTF8=1 python -m pytest chordin_event_crawler/tests/test_cnso_schedule_runtime.py -q
+PYTHONUTF8=1 python -m pytest chordin_event_crawler/tests/m6/beijing/test_cnso_schedule_runtime.py -q
 17 passed in 0.24s   # 4 ← 5（+1 回归）
 ```
 
 ### 2.2 CNSO 相关测试（adapter + schedule runtime）
 ```
-PYTHONUTF8=1 python -m pytest chordin_event_crawler/tests/test_cnso_adapter.py chordin_event_crawler/tests/test_cnso_schedule_runtime.py -q
+PYTHONUTF8=1 python -m pytest chordin_event_crawler/tests/m6/beijing/test_cnso_adapter.py chordin_event_crawler/tests/m6/beijing/test_cnso_schedule_runtime.py -q
 17 passed in 0.24s   # 12 + 5
 ```
 
@@ -200,7 +200,7 @@ RUN_ID: 7a21c6edb5c94f369fcdc28a058e3eee
 ## 5. 修改文件清单（最终 diff，无 git 以文件系统为准）
 
 **本轮 AI 改动（仅测试文件）：**
-- `chordin_event_crawler/tests/test_cnso_schedule_runtime.py`
+- `chordin_event_crawler/tests/m6/beijing/test_cnso_schedule_runtime.py`
   - 新增 1 条测试 `test_detail_performers_exclude_bilingual_and_lecturer_text`（断言中英双语尾与 `导赏` 讲师行被剥离、五名演出者保留）。
 
 **本轮新增验证产物（独立目录，不影响正式交付）：**
@@ -209,8 +209,8 @@ RUN_ID: 7a21c6edb5c94f369fcdc28a058e3eee
 
 **Codex 原已存在（本轮未改）的 CNSO 接入代码：**
 - `chordin_event_crawler/sources/cnso.py`（含 21:07 的 performers 值域收窄修复）
-- `scripts/run_cnso.py`、`scripts/cnso_smoke.py`
-- `chordin_event_crawler/tests/test_cnso_adapter.py`、其余 4 条 schedule runtime 测试
+- `scripts/m6/beijing/run_cnso.py`、`scripts/m6/beijing/cnso_smoke.py`
+- `chordin_event_crawler/tests/m6/beijing/test_cnso_adapter.py`、其余 4 条 schedule runtime 测试
 - `chordin_event_crawler/fixtures/cnso/`（schedule_page_1/_8 + detail_20261210/20261218/20270123/20270221）
 - Codex 输出目录 `._m7_cnso_schedule_runtime_check/`、`._m7_cnso_schedule_runtime_final/`（保留不回退）
 

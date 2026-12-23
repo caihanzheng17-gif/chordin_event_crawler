@@ -7,7 +7,7 @@ Background (2026-12-19, owner-authorized formal publish):
     确认三场（93 金笛之夜 01-15 / 96 宁峰莫扎特小协 I 01-23 / 97 宁峰莫扎特小协
     II 01-24）的 start_time=19:30 + venue=杭州大剧院·音乐厅，经既有 P1-P6
     Evidence Claim/Fact Assessment 形式接入。
-  * 本 input 是其首条真实进入 M4 的 HPO 运行（``scripts/run_hpo.py --verify-json``，
+  * 本 input 是其首条真实进入 M4 的 HPO 运行（``scripts/m7/hangzhou/run_hpo.py --verify-json``，
     today=2026-12-19），三场 VERIFIED；92（余隆 03-27）/95（帕格尼尼 04-11）保持
     UNKNOWN -> NEEDS_CHECK（不推断）。
 
@@ -34,7 +34,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 import publish_m4_s3_current as pub  # noqa: E402
 

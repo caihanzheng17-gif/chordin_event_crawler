@@ -126,7 +126,7 @@ DP 新基线由隔离 rebuild（本任务 `verify_status_projection.py`）1:1 �
 - **新增专项** `test_m7_bj_status_transition_driver.py`：4 用例全过（恰 3 目标提升、仅两字段变、非目标流不动、缺目标中止）。
 - **相关链** `test_m4_s4_s1_publish` / `test_m4_s3_recommendation_filter` / `test_m4_s2_read_path` / `test_recommend` / `test_m7_bj_status_transition_driver` / `test_m4_s4_s2_read_current`：68 passed / 1 failed / 1 skipped。
 - **既知失败（范围外、非本次引入）**：`test_m4_s4_s2_read_current::test_success_via_frozen_publisher` 失败于 `assert 0 == 1`。根因=该测试以 `today=None`（=机器当前真实日期 2026-12-04）对固定 past fixture（事件日期 2026-11-17）跑冻结发布，事件滑出窗口 → `pipeline_on_sale` 变 0。这是**时间驱动既有失败**（与历史多期基线"1 既有 frozen_publisher 失败"一致），与本次新增的纯派生/驱动文件无关；本任务不修改 Frozen/推荐闸门（§九红线），故不修。
-- **零既有文件改动**：本任务仅新增 `m7_bj_status_transition_driver.py`、`verify_status_diff.py`、`verify_status_projection.py`、`tests/test_m7_bj_status_transition_driver.py`（全部为派生/验证/测试 artifact），未改任何生产源码。
+- **零既有文件改动**：本任务仅新增 `m7_bj_status_transition_driver.py`、`verify_status_diff.py`、`verify_status_projection.py`、`tests/m6/beijing/test_m7_bj_status_transition_driver.py`（全部为派生/验证/测试 artifact），未改任何生产源码。
 
 ---
 

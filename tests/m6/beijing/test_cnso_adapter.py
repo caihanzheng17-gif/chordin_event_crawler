@@ -13,7 +13,7 @@ from chordins_core.sources.cnso import (
     parse_article,
 )
 
-FIXTURE_DIR = os.path.join(os.path.dirname(__file__), "..", "chordins_core", "fixtures", "cnso")
+FIXTURE_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "..", "chordins_core", "fixtures", "cnso")
 
 SEASON_URL = "http://www.cnso.com.cn/zgjxyt/ychd/202609/2a3c5324745747e1ade2dbdab327b877.shtml"
 

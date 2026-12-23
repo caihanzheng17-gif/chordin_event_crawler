@@ -2,7 +2,7 @@
 
 - **Date**: 2026-12-20（北京时间，发布时点 08:30+00:00）
 - **Owner 授权**: 正式发布 CPO + 切换生产指针（仅限已隔离验证的 CPO 来源级修复）
-- **发布脚本**: `scripts/m7_cpo_formal_publish_driver.py`（非 dry-run，走冻结 `publish_m4_s3_current.publish`）
+- **发布脚本**: `scripts/m6/beijing/m7_cpo_formal_publish_driver.py`（非 dry-run，走冻结 `publish_m4_s3_current.publish`）
 - **性质**: **正式生产发布**（delivery + current_run 原子切换）
 
 ---

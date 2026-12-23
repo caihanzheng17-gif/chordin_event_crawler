@@ -25,7 +25,7 @@
 ## 二、三场六字段 Evidence Claims / Fact Assessment 接入
 
 复用既有 P1–P6 机制（P2 `EvidenceStore` + P3 `FactAssessmentStore`，同一 SQLite，
-**未新建独立证据库、未旁路 P1–P6**）。新脚本 `scripts/hpo_poster_claim.py`（显式
+**未新建独立证据库、未旁路 P1–P6**）。新脚本 `scripts/m7/hangzhou/hpo_poster_claim.py`（显式
 `--json --db --now`，隔离运行）：
 
 - 谓词：`poster_start_time` / `poster_venue`（海报层字段谓词，显式隔离于 Event 层）。
@@ -56,7 +56,7 @@
 
 改动：`chordins_core/sources/hpo_discovery.py::build_event_for` 读取
 `SeasonEvent.start_time/.venue`（经既有 `RawCandidate` 进冻结链；Frozen Core / Event
-V1.1 / classify / validate 未改）；`scripts/run_hpo.py` 增加 `--verify-json`，按官方
+V1.1 / classify / validate 未改）；`scripts/m7/hangzhou/run_hpo.py` 增加 `--verify-json`，按官方
 日期写入 CONFIRMED 字段。隔离运行 today=2026-12-19：
 
 | 场次 | 日期 | start_time | venue | music_scope | data_status | is_recommendable |
@@ -91,7 +91,7 @@ V1.1 / classify / validate 未改）；`scripts/run_hpo.py` 增加 `--verify-jso
 
 ## 五、测试结果
 
-新增 `tests/test_hpo_poster_claim.py`（4 项）覆盖：六字段写入+UNKNOWN 跳过、幂等
+新增 `tests/m7/hangzhou/test_hpo_poster_claim.py`（4 项）覆盖：六字段写入+UNKNOWN 跳过、幂等
 零新增零误关、Event 注入 VERIFIED vs NEEDS_CHECK、M4 窗口 INCLUDED/OUTSIDE_WINDOW。
 
 全量：**2167 passed / 3 skipped / 3 failed**（3 failed 为 v18 `test_v18_*` **GBK

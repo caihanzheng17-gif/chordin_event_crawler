@@ -32,7 +32,7 @@ RawCandidate → build_event → normalize → session_split → dedup → class
 | `sources/cnso.py`（225 行） | 全新，SSR 新闻节目发现层 |
 | `tests/test_ncpa_calendar.py`（19 测） | 含 7 个 wticket 场次/票价测试 |
 | `tests/test_beijing_music_hall_adapter.py`（11 测） | |
-| `tests/test_cnso_adapter.py`（11 测） | |
+| `tests/m6/beijing/test_cnso_adapter.py`（11 测） | |
 | Fixtures | NCPA 3 个月 JSON、北京音乐厅 3 个 list JSON、CNSO 4 个 HTML — **全部真实 live 抓取** |
 | Smoke 脚本 ×3 | `scripts/*_smoke.py`，非默认 pytest |
 

@@ -37,7 +37,7 @@ import os
 import sys
 from datetime import datetime
 
-_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+_CODE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 if _CODE_ROOT not in sys.path:
     sys.path.insert(0, _CODE_ROOT)
 

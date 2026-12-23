@@ -56,7 +56,7 @@
 ## 2. 新增独立测试及覆盖范围
 
 新增（独立文件,不触碰 DP 同名测试）：
-- 文件：`tests/test_m7_gz_display_dedup_independent_acceptance.py`（16 用例）
+- 文件：`tests/m6/guangzhou/test_m7_gz_display_dedup_independent_acceptance.py`（16 用例）
 - fixture（真实证据固化,自包含）：`fixtures/cross_source_gz/`
   - `m4_s3_recommendations.csv`（49 行：23 GSO + 26 星海,22 列,取自真实 run 交付）
   - `cross_source_matches.json`（真实 16-match sidecar,rule_version 1.1.0-provisional）
@@ -111,4 +111,4 @@
 - 无会破坏现有消费者或推荐/票务语义的缺陷。
 - 附 2 个**非阻塞商品性说明**（§3 开放项）：展示产物消费端定位、sidecar 归档路径约定（及 rule_version 定格）。
 
-**完成,等待总控验收。** 未做任何生产修改,仅为增量交付：`tests/test_m7_gz_display_dedup_independent_acceptance.py`（16 例）+ `fixtures/cross_source_gz/`（真实证据 fixture）。
+**完成,等待总控验收。** 未做任何生产修改,仅为增量交付：`tests/m6/guangzhou/test_m7_gz_display_dedup_independent_acceptance.py`（16 例）+ `fixtures/cross_source_gz/`（真实证据 fixture）。

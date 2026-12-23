@@ -16,7 +16,7 @@
 
 - **官方入口/页面证据**：官方演出日程 `https://www.cnso.com.cn/zgjxyt/ycrc/ycrc.shtml`，分页示例 `/ycrc/ycrc_6.shtml`、`/ycrc/ycrc_8.shtml`；官方 2026/27 音乐季发布页 `https://cnso.com.cn/zgjxyt/ychd/202607/772669b6e5ec4d918e650a2cd2804bb2.shtml`。
 - **未来场次证据**：日程检索结果列出 2027-01-16 国家大剧院音乐厅“蝶恋”（吕思清、景焕与 CNSO）；2027-01-23 北京音乐厅“弦续红楼 乐聆马勒”；2027-02-21 北京音乐厅“蝶恋”；2027-05-15、05-29 北京音乐厅（约瑟·庞斯/音乐会歌剧《托斯卡》）；2027-06-13 NCPA 音乐厅；2027-07-10 北京音乐厅；2027-07-18 NCPA 音乐厅。可见交响、独奏协奏、合唱和歌剧音乐会类型。部分日程项目未在摘要结果完整暴露艺术家、曲目，需以详情核实；音乐季公告称 20 场交响、6 场特别、8 场合唱、5 场室内乐。
-- **字段/技术可获取性**：官网存在列表分页和独立公告详情；仓库 `sources/cnso.py`、`tests/test_cnso_adapter.py`、`scripts/cnso_smoke.py` 及 `fixtures/cnso/` 已实现演出活动发现/详情读取。仓库已有真实 smoke 工具，但本次未运行 live smoke；不能据静态代码认定本日网络抓取成功。场次时间、场馆、艺术家、曲目、票价/售票链接以各详情页提供为准，列表不保证齐全。
+- **字段/技术可获取性**：官网存在列表分页和独立公告详情；仓库 `sources/cnso.py`、`tests/m6/beijing/test_cnso_adapter.py`、`scripts/m6/beijing/cnso_smoke.py` 及 `fixtures/cnso/` 已实现演出活动发现/详情读取。仓库已有真实 smoke 工具，但本次未运行 live smoke；不能据静态代码认定本日网络抓取成功。场次时间、场馆、艺术家、曲目、票价/售票链接以各详情页提供为准，列表不保证齐全。
 - **Runtime/交付贡献**：可确认有 Adapter、测试、fixture 和 smoke；本次定向静态搜索没有确认对应北京正式发布批次或已发布推荐记录，故不声称已贡献正式交付。
 - **独立价值**：乐团自营乐季为第一方来源，室内乐、歌剧音乐会等不是只看售票场馆即可稳定归因；继续维护。
 
@@ -24,7 +24,7 @@
 
 - **官方入口/页面证据**：`https://www.cpolive.com/`，官方 2026/27 乐季公告 `https://www.cpolive.com/art/2026/9/18/art_1694_49322.html`；国家广电总局同步转载乐季说明。
 - **未来场次证据**：官方已发布 2026-09-19 至 2027-06-26 共 19 场音乐季演出。2026-11-29 的检索页面未提供足够可复核的未来单场日期/场馆/节目明细（主页日历显示旧月份），因此这里只确认乐季与未来供给存在，不虚构单场样本。需进入日程日历/详情逐场复核。
-- **字段/技术可获取性**：官网是服务端页面，仓库 `sources/cpo.py` 有日程/节目解析，`tests/test_cpo.py` 覆盖 fixture 页面解析，`fixtures/cpo/` 有样本；存在 `scripts/cpo_smoke.py`。代码注释记录官网为 HTTP Joomla 风格 SSR，但本次未验证当前生产请求是否成功、分页是否稳定。
+- **字段/技术可获取性**：官网是服务端页面，仓库 `sources/cpo.py` 有日程/节目解析，`tests/m6/beijing/test_cpo.py` 覆盖 fixture 页面解析，`fixtures/cpo/` 有样本；存在 `scripts/m6/beijing/cpo_smoke.py`。代码注释记录官网为 HTTP Joomla 风格 SSR，但本次未验证当前生产请求是否成功、分页是否稳定。
 - **Runtime/交付贡献**：有 discovery smoke 与 Adapter 测试证据；本次未找到足以证明进入正式发布/推荐的具名记录，暂不计正式贡献。
 - **独立价值**：国家级乐团本团乐季和国内外指挥/独奏合作具稳定第一方价值，KEEP；下一轮优先从官网乐季日历核对未来单场字段完整性。
 
@@ -85,8 +85,8 @@
 
 | 来源/馆 | Adapter/测试/Routine 证据 | 正式交付/推荐贡献证据 |
 |---|---|---|
-| CNSO | `sources/cnso.py`、`tests/test_cnso_adapter.py`、`scripts/cnso_smoke.py`、`fixtures/cnso/` | 本次未确认具名正式发布批次/推荐记录 |
-| CPO | `sources/cpo.py`、`tests/test_cpo.py`、`scripts/cpo_smoke.py`、`fixtures/cpo/` | 本次未确认具名正式发布批次/推荐记录 |
+| CNSO | `sources/cnso.py`、`tests/m6/beijing/test_cnso_adapter.py`、`scripts/m6/beijing/cnso_smoke.py`、`fixtures/cnso/` | 本次未确认具名正式发布批次/推荐记录 |
+| CPO | `sources/cpo.py`、`tests/m6/beijing/test_cpo.py`、`scripts/m6/beijing/cpo_smoke.py`、`fixtures/cpo/` | 本次未确认具名正式发布批次/推荐记录 |
 | BSO | 未发现 BSO 专属 Adapter/测试/Runtime；仅有来源分析及跨源/馆校区处理相关材料 | 未确认 |
 | Wu | `sources/wu_promotion.py`、专测、`fixtures/wu_promotion/`、`scripts/run_wu_promotion.py`、smoke；B1 精确主机派发 39 项定向测试为既有记录 | 本次未核对正式发布/推荐产物，不声称贡献 |
 | KAJIMOTO | `sources/kajimoto.py`、专测、`fixtures/kajimoto/`、`scripts/run_kajimoto.py`、smoke | 有 M7 能力评估报告；未确认具名正式推荐发布贡献 |

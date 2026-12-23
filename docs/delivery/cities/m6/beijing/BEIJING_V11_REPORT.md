@@ -17,7 +17,7 @@
 
 新增测试：
 - `chordin_event_crawler/tests/test_beijing_tourism.py`（19 用例）
-- `chordin_event_crawler/tests/test_cpo.py`（13 用例）
+- `chordin_event_crawler/tests/m6/beijing/test_cpo.py`（13 用例）
 
 新增 smoke 脚本（`scripts/`）：
 - `beijing_tourism_smoke.py`

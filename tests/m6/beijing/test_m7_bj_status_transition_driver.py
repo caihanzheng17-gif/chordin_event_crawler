@@ -12,11 +12,11 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "chordin_event_crawler"))
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
 
 spec = importlib.util.spec_from_file_location(
-    "m7_bj_status_transition_driver", ROOT / "scripts" / "m7_bj_status_transition_driver.py")
+    "m7_bj_status_transition_driver", ROOT / "scripts" / "m6" / "beijing" / "m7_bj_status_transition_driver.py")
 drv = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(drv)
 

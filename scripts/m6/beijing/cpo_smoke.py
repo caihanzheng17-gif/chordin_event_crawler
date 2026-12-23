@@ -5,14 +5,14 @@ of the default pytest run. Reports the real VERIFIED / NEEDS_CHECK distribution
 and limitations rather than claiming completeness.
 
 Usage (from the repo root, parent of chordin_event_crawler/):
-    python scripts/cpo_smoke.py [--today YYYY-MM-DD] [--max-pages N]
+    python scripts/m6/beijing/cpo_smoke.py [--today YYYY-MM-DD] [--max-pages N]
 """
 import argparse
 import os
 import sys
 import json
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 
 try:  # tolerate CJK on a GBK Windows console
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")

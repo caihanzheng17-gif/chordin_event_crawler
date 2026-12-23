@@ -31,8 +31,8 @@
 
 ### 新增（4 类）
 - `chordins_core/sources/zjso.py` — zjso Adapter
-- `scripts/run_zjso.py` — 正式 runner（离线 fixture / `--real` 真实模式）
-- `tests/test_zjso_adapter.py` — 16 项测试
+- `scripts/m7/hangzhou/run_zjso.py` — 正式 runner（离线 fixture / `--real` 真实模式）
+- `tests/m7/hangzhou/test_zjso_adapter.py` — 16 项测试
 - `chordins_core/fixtures/zjso/` — 真实抓取 fixture（sitemap XML、yugao.ics、2027 新年音乐会详情页 HTML）
 
 **未改动**：Event V1.1、冻结核心（build_event/validate/classify/dedup/recommend/sqlite_store）、其它来源 Adapter、`M4_S3_CURRENT/current_run.json`、正式数据库/正式运行数据。
@@ -68,7 +68,7 @@
 
 ## 三、测试结果
 
-`tests/test_zjso_adapter.py` 16 项，覆盖任务要求：
+`tests/m7/hangzhou/test_zjso_adapter.py` 16 项，覆盖任务要求：
 
 | # | 要求 | 测试 |
 |---|---|---|
@@ -89,7 +89,7 @@
 
 ## 四、真实隔离采集结果（--real，2026-12-15 CST）
 
-使用 `scripts/run_zjso.py --real` 连真实官网，独立 audit-dir / out.db（**不写正式数据**）：
+使用 `scripts/m7/hangzhou/run_zjso.py --real` 连真实官网，独立 audit-dir / out.db（**不写正式数据**）：
 
 | 指标 | 值 |
 |---|---|

@@ -167,7 +167,7 @@ GBK 子进程解码环境问题，与本次改动无关；新增 `test_hpo_disco
 ## 8. 提交与代码清单
 
 - 新增：`chordins_core/sources/hpo_discovery.py`、`scripts/run_hpo_discovery.py`、
-  `tests/test_hpo_discovery.py`、`chordins_core/fixtures/hpo/plan.html`+`plan_p2.html`、
+  `tests/m7/hangzhou/test_hpo_discovery.py`、`chordins_core/fixtures/hpo/plan.html`+`plan_p2.html`、
   `docs/reports/HANGZHOU_SOURCE_SYSTEM_FINALIZATION_20261216.md`、`docs/reports/*`（既有调查报告）。
 - 修改：`chordins_core/sources/registry.py`（加 `hpo` 能力登记）。
 - 代码提交：`c537d15`（已推送 origin/master）。正式发布数据（`M4_S3_RUNS/`、`M4_S3_CURRENT/`）
