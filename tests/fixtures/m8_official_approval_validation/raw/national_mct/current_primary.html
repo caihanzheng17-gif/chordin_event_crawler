@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        全国涉外营业性演出活动
+    </title>
+    <script src="/images/layui/layui.all.js"></script>
+    <link rel="stylesheet" href="/images/layui/css/layui.css">
+
+    <link rel="stylesheet" href="../../../images/zwfwV202410_style.css">
+    <script type="text/javascript" src="../../../images/zwfw-mobile_v2020.js"></script>
+    <style>
+        .layui-form-item .layui-inline {
+            margin-right: 0px !important;
+        }
+
+        .web_right th:nth-child(1) {
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .web_right td:nth-child(1) {
+            width: 70%;
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .wycx-jy-title {
+            text-align: center;
+            margin: 30px 0;
+            color: #ad2e33;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .layui-icon-search:before {
+            color: white;
+        }
+
+        .post_show {
+            width: 670px;
+            margin: 36px auto;
+            position: relative;
+        }
+
+        #formSubmit div {
+            margin-bottom: 22px;
+            height: 50px;
+        }
+
+        #formSubmit div span {
+            display: block;
+            width: 140px;
+            float: left;
+            text-align: right;
+            padding-top: 13px;
+        }
+
+        #formSubmit div .layui-input-inline {
+            width: 520px;
+            height: 50px;
+            margin-left: 10px;
+        }
+
+        .layui-input {
+            height: 50px;
+            line-height: 50px;
+        }
+
+        .layui-btn {
+            width: 300px;
+            height: 50px;
+            background: #ba171c;
+            color: #fff;
+            border-radius: 3px;
+
+            position: absolute;
+            left: 50%;
+            margin-left: -150px;
+        }
+
+        .layui-btn-primary:hover {
+            color: #fff;
+            background: #ba171c;
+        }
+
+        @media only screen and (max-width: 768px) {
+            .web_right {
+                height: 10rem;
+            }
+
+            .wycx-jy-title {
+                margin: 0.44rem 0;
+                font-size: 0.36rem;
+            }
+
+            .post_show {
+                width: 6rem;
+                margin: 0.52rem auto;
+            }
+
+            #formSubmit div {
+                margin-bottom: 0.3rem;
+                height: 0.7rem;
+            }
+
+            #formSubmit div span {
+                font-size: 0.3rem;
+                width: 2.1rem;
+                padding-top: 0.12rem;
+            }
+
+            #formSubmit div .layui-input-inline {
+                width: 3.7rem;
+                height: 0.7rem;
+            }
+
+            .layui-input {
+                height: 0.7rem;
+                line-height: 0.7rem;
+            }
+
+            .layui-btn {
+                width: 4.2rem;
+                height: 0.7rem;
+                border-radius: 0.04rem;
+
+                margin-left: -2.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script src="../../../images/zwfw-jquery3.7.1.min.js"></script>
+<script src="../../../images/zwfw-zwfwV202410_common.js"></script>
+<!-- 导航右侧上下翻滚文字 -->
+
+<link class="stylefile" rel="stylesheet" href="../../../images/zwfw-zwfwmh_base.css">
+<link class="stylefile" rel="stylesheet" type="text/css" href="../../../images/zwfw-zwfwmh_pc.css">
+<link class="mobileStyle" rel="stylesheet" type="text/css" href="../../../images/zwfw-zwfwmh_mobile.css">
+<link class="mobileStyle" rel="stylesheet" type="text/css" href="../../../images/zwfw-zwfwmh_mobile_base.css">
+<link rel="stylesheet" type="text/css" href="../../../images/zwfw-swiper-3.4.2.min.css">
+
+<script type="text/javascript" src="../../../images/zwfw-swiper-3.4.2.min.js"></script>
+<script src="../../../images/zwfw-zwfwmh_tab.js" type="text/javascript" charset="utf-8"></script>
+<script src="../../../images/sm4.js"></script>
+<script src="../../../images/chinese.js"></script>
+
+<meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+<script id="initwzaTools" src="https://zwfw.mct.gov.cn/resource/site/bm23000001zwfw/wza/wza.js"></script>
+<script type="text/javascript" src="../../../images/zwfw-bsdt.js"></script>
+<!-- <script type="text/javascript" src="../../../images/zwfw-mobile_v2020.js"></script> -->
+<!-- <script id="initwzaTools" src="../../../images/wza.js"></script> -->
+<style>
+    .zwsj_text01 {
+        writing-mode: vertical-lr;
+    }
+
+    .logout {
+        background: none;
+        border: 1px solid #999;
+        border-radius: 4px;
+        padding: 3px 3px 3px 5px !important;
+        margin-top: -4px;
+    }
+
+    .need_login {
+        display: none;
+    }
+
+    .zw_head_rt {
+        position: relative;
+    }
+
+    .pc_login_hover {
+        display: none;
+        position: absolute;
+        right: 240px;
+        top: 20px;
+        border-radius: 3px;
+        border: 1px solid #bbb;
+        text-align: center;
+        width: 80px;
+        box-sizing: border-box;
+        padding: 4px;
+    }
+
+    .pc_login_hover p {
+        padding: 6px;
+    }
+
+    .pc_login_hover p:hover {
+        background-color: #ba171c;
+        color: #fff;
+    }
+
+    .pc_reg_hover {
+        display: none;
+        position: absolute;
+        right: 194px;
+        top: 20px;
+        border-radius: 3px;
+        border: 1px solid #bbb;
+        text-align: center;
+        width: 80px;
+        box-sizing: border-box;
+        padding: 4px;
+    }
+
+    .pc_reg_hover p {
+        padding: 6px;
+    }
+
+    .m_login_hover {
+        display: none;
+        position: absolute;
+        right: 30px;
+        top: 40px;
+        border-radius: 3px;
+        border: 1px solid #bbb;
+        text-align: center;
+        width: 210px;
+        box-sizing: border-box;
+        padding: 4px;
+        z-index: 1;
+        background: #fff;
+    }
+
+    .m_login_hover p {
+        padding: 6px;
+    }
+
+    .m_reg_hover {
+        display: none;
+        position: absolute;
+        right: 10px;
+        top: 40px;
+        border-radius: 3px;
+        border: 1px solid #bbb;
+        text-align: center;
+        width: 210px;
+        box-sizing: border-box;
+        padding: 4px;
+        z-index: 1;
+        background: #fff;
+    }
+
+    .m_reg_hover p {
+        padding: 6px;
+    }
+
+    .pc_reg_hover p:hover {
+        background-color: #ba171c;
+        color: #fff;
+    }
+
+    /* .zw_head_check1:hover + .login_hover {
+		display: block;
+	} */
+
+    .mobile_search .mobile_search_box input {
+        height: auto;
+    }
+</style>
+
+<script type="text/javascript">
+    var isPC = IsPC(); //获取是否为PC端
+    if (isPC) {
+        //如果是PC端加载PC的js和css
+        $(".mobileStyle").remove();
+        //            dynamicLoadJs('images/wlb_base_pc.js')
+        //            dynamicLoadJs("./images/zwfw-wlb_pc_v2020.js");
+        $('.zw_wrapper').css('width', '1100px');
+    } else {
+        //如果是移动端加载移动端的js和css
+        $(".stylefile").remove();
+        //            dynamicLoadJs('images/wlb_base_mobile.js')
+        //            dynamicLoadJs("./images/zwfw-wlb_mobile_v2020.js");
+        $('.zw_wrapper').css('width', 'auto');
+    }
+
+
+    function logout(e) {
+        var userType = e
+        if (userType == "naturalman") {
+            window.top.location.href = "https://user.mct.gov.cn/idm/sso/logout?servicecode=wlzwfwmh&backurl=http%3A%2F%2Fzwfw.mct.gov.cn%3A80%2Flogout";
+        } else {
+            window.top.location.href = "https://user.mct.gov.cn/idm/sso/logout?servicecode=zwfw&backurl=http%3A%2F%2Fzwfw.mct.gov.cn%3A80%2Flogout";
+        }
+    }
+
+    $().ready(function () {
+        // 登录hover
+        $('.zw_head_check1').on('click', function (e) {
+            $('.login_hover').css('display', 'block')
+            e.stopPropagation();
+        });
+        $('.login_hover').mouseleave(function (e) {
+            $('.login_hover').css('display', 'none')
+            e.stopPropagation();
+        })
+        $('.zw_head_check2').on('click', function (e) {
+            $('.login_hover').css('display', 'none')
+            e.stopPropagation();
+        })
+
+        $('.zw_head_check2').on('click', function (e) {
+            $('.reg_hover').css('display', 'block')
+            e.stopPropagation();
+        });
+        $('.reg_hover').mouseleave(function (e) {
+            $('.reg_hover').css('display', 'none')
+            e.stopPropagation();
+        })
+        $('.zw_head_check1').on('click', function (e) {
+            $('.reg_hover').css('display', 'none')
+            e.stopPropagation();
+        })
+
+        $('body').on('click', function () {
+            $('.reg_hover').css('display', 'none')
+            $('.login_hover').css('display', 'none')
+        })
+    })
+</script>
+
+<!--头部开始-->
+<!-- <div style="margin:0px auto; width:1000px; text-align:right; padding:15px 0px;">
+
+</div> -->
+
+<meta name="renderer" content="webkit">
+<!-- <link type="text/css" href="../../../images/hanweb.css" rel="stylesheet"> -->
+<style>
+    /*****页头+主要部分+页脚通用样式*****/
+    .bt-head,
+    .bt-main,
+    .bt-footer {
+        width: 100%;
+        /*	height:auto;*/
+        margin: 0 auto;
+    }
+
+    .bt-main {
+        min-height: 400px;
+    }
+
+    a {
+        text-decoration: none;
+    }
+
+    /*顶部导航*/
+    .bt-top-nav {
+        height: 30px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .bt-top-nav-cen {
+        height: 30px;
+        width: 1000px;
+        margin: 0 auto;
+    }
+
+    /*head区域*/
+    .bt-head-cen {
+        width: 1100px;
+        height: 117px;
+        position: relative;
+        overflow: hidden;
+        margin: 0 auto;
+    }
+
+    .bt-logo {
+        float: left
+    }
+
+    /*页脚区域*/
+    .bt-footer {
+        width: 100%
+    }
+
+    .bt-footer-nav {
+        width: 100%;
+        height: 30px;
+    }
+
+    .bt-footer-nav-cen {
+        width: 1000px;
+        height: 30px;
+        line-height: 30px;
+        margin: 0 auto;
+    }
+
+    .bt-copyright {
+        width: 1000px;
+        min-height: 110px;
+        margin: 0 auto;
+        padding: 20px 0;
+        *+min-height: 90px;
+        /*兼容IE7*/
+        font-size: 13px;
+        text-align: center;
+        display: table;
+        /*模拟table 实现N行居中*/
+    }
+
+
+    /**导航通用**/
+    .bt-nav-y {
+        width: 100%;
+        min-width: 1100px;
+        height: 45px;
+        line-height: 45px;
+    }
+
+    .bt-nav-s {
+        width: 100%;
+        height: 35px;
+        line-height: 35px;
+    }
+
+    /*****模块化标准尺寸*****/
+    .bt-box {
+        width: 100%;
+        height: auto;
+    }
+
+    .bt-box-1000 {
+        width: 1000px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .bt-box-980 {
+        width: 1000px;
+        *+width: 980px;
+        padding: 0 10px;
+        height: auto;
+        margin: 0 auto;
+    }
+
+    .bt-box-970 {
+        width: 1000px;
+        *+width: 970px;
+        padding: 0 15px;
+        height: auto;
+        margin: 0 auto;
+    }
+</style>
+<style>
+    /*通用js*/
+    /* body {
+        background-color: #efefef;
+    } */
+
+    * {
+        font-family: 微软雅黑;
+    }
+
+    a {
+        color: #333333;
+    }
+
+    a:hover {
+        color: #f05757;
+        transition: all 0.2s;
+        -webkit-transition: all 0.2s;
+        -o-transition: all 0.2s;
+        -moz-transition: all 0.2s;
+    }
+
+    ul,
+    li {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .fLeft {
+        float: left;
+    }
+
+    .fRight {
+        float: right;
+    }
+
+    .bt-head {
+        background: #fff;
+    }
+
+    .tit_bj {
+        width: 100%;
+        height: 5px;
+        background: url(tit_bj.png) repeat-x;
+    }
+
+    .more_box {
+        float: right;
+        height: 34px;
+        line-height: 34px;
+        padding-right: 20px;
+    }
+
+    .more_box a {
+        font-size: 13px;
+        color: #999999;
+    }
+
+    .more_qhOn {
+        display: block;
+    }
+
+    .more_qh {
+        display: none;
+    }
+
+    .list_qhOn {
+        display: block;
+    }
+
+    .list_qh {
+        display: none;
+    }
+
+    /*PC版 CSS Document */
+    /*banner*/
+    .top_left {
+        width: auto;
+        height: 117px;
+        float: left;
+        width: 445px;
+    }
+
+    .top_left img {
+        width: 445px;
+        height: 117px;
+    }
+
+    .top_right {
+        width: 240px;
+        height: 55px;
+        position: absolute;
+        right: 10px;
+        top: 29px;
+        text-align: right;
+    }
+
+    .top_right .top_link_box {
+        height: 18px;
+        float: right;
+    }
+
+    .top_right .top_link_box img {
+        width: 18px;
+        height: 18px;
+        margin-right: 11px;
+        border: 0;
+        float: left;
+    }
+
+    .top_right .top_link_box a {
+        font-size: 13px;
+        float: left;
+        height: auto;
+        overflow: hidden;
+    }
+
+    .top_right .top_link_box span {
+        padding: 0 5px;
+        line-height: 16px;
+        font-size: 13px;
+        display: block;
+        float: left;
+    }
+
+    .top_right .sosu_box {
+        width: 245px;
+        height: 30px;
+        float: left;
+        margin-top: 8px;
+        padding-right: 5px;
+        /*background:url(sosuo_box.png) no-repeat;*/
+    }
+
+    /*nav主导航*/
+    .nav {
+        width: 1000px;
+        margin: 0 auto;
+    }
+
+    .nav li {
+        float: left;
+        height: 45px;
+        line-height: 45px;
+        position: relative;
+        z-index: 999;
+    }
+
+    .nav .nav_sub a {
+        width: 140px;
+        text-align: center;
+        display: block;
+        font-size: 17px;
+        color: #fff;
+    }
+
+    .nav .nav_sub:hover {
+        background-color: #b92121;
+    }
+
+    /*主导航下拉样式*/
+    .nav .nav_sub ul {
+        display: none;
+        position: absolute;
+        left: 0;
+        top: 45px;
+        height: 45px;
+    }
+
+    .nav .nav_sub .xl_long a {
+        width: 160px;
+    }
+
+    .nav li:hover ul,
+    a:hover ul {
+        display: block;
+    }
+
+    .nav .nav_sub ul li {
+        float: left;
+        height: 35px;
+        width: 154px;
+    }
+
+    .nav .sub_nav1 a {
+        display: block;
+        text-align: center;
+        line-height: 35px;
+        background: #b92121;
+        font-size: 15px;
+        text-decoration: none;
+        color: #fff;
+        font-weight: inherit;
+        border: #c63030 solid 1px;
+        border-left: none;
+        border-right: none;
+    }
+
+    .nav .sub_nav1 a:hover {
+        background: #9d1515;
+        color: #fff;
+    }
+</style>
+
+<style>
+    .t_chglf {
+        float: left;
+        font-size: 13px;
+        color: #333333;
+    }
+
+    .top_change {
+        width: 1100px;
+        margin: 0 auto;
+        height: 35px;
+        overflow: hidden;
+        line-height: 35px;
+        position: relative;
+    }
+
+    .top_right .top_link_box a {
+        line-height: 16px;
+    }
+</style>
+
+<!-- 登录检测 -->
+<iframe id="myIframe" src="https://zwfw.mct.gov.cn/getLoginState" width="0" height="0"
+    style="position: absolute; top: -1px; left: -1px;"></iframe>
+<script>
+
+function onLoginStateChange(res) {
+        console.log('登录结果检测---->：', res);
+        //localStorage.setItem("loginInform",JSON.stringify(res));
+localStorage.setItem("loginInform",res);
+        onLoginStateChangeIndex(JSON.parse(res))
+    }
+    window.addEventListener('message', function (e) {
+        console.log('登录！！！！！', e, e.data, 'login-----', JSON.stringify(e.data))
+
+        // localStorage.setItem("loginInform", e.data);
+        userType = e.type
+        if (e.origin == 'https://zwfw.mct.gov.cn') {
+            try {
+                onLoginStateChange(e.data);
+            } catch (e) {
+                console.log(e)
+            }
+        }
+
+
+    })
+</script>
+<!-- 登录检测结束 -->
+
+
+<!--<div class="pcNone">
+    <div class="wza_phone_bg" accesskey="g" target="_self" style="width: 25px;overflow:hidden;position:fixed;right: 0;bottom: 20px;z-index:10;background: #c81624;text-align: center;border-radius: 5px 0 0 5px;">
+        <a href="javascript:void(0);" id="toolbarSwitch" style="color: #ffffff!important;font-size: 12px;writing-mode: vertical-rl;letter-spacing: 3px;text-decoration:none!important;padding-top: 5px;">无障碍浏览</a>
+    </div>
+</div>-->
+
+<!--头部开始-->
+<div class="top_chgwrp mobileNone" style="background: #ebebeb;">
+    <div class="top_change">
+        <div class="t_chglf" id="weather"></div>
+        <div class="top_right" style="width: auto;top:8px;">
+            <div class="top_link_box">
+                <a href="https://mail.mct.gov.cn/portal/#!/login" target="_blank"><span>文旅办公</span></a>
+                <span>|</span>
+                <a href="javascript:zh_tran('n');"><span>简</span></a>
+                <span>|</span>
+                <a href="javascript:zh_tran('t');"><span>繁</span></a>
+                <span>|</span>
+                <a href="javascript:void(0);" class="showwza" id="toolbarSwitch"><span>无障碍浏览</span></a>
+                <!-- <span class="logout-line" style="display: none;">|</span>
+				<a href="javascript:void(0);" class="top-logout" style="display: none;"><span>退出登录</span></a> -->
+            </div>
+        </div>
+    </div>
+</div>
+<div class="bt-head mobileNone" style="width:1100px;">
+    <div class="bt-head-cen">
+        <div class="top_left" style="z-index:999; width:735px;"><a href="https://www.mct.gov.cn/"><img src="../../../images/logo-20210128.jpg" width="735" style="width:735px;" height="117" alt="" /></a></div>
+        <div class="top_right pcNone mobileNone" style="width:260px;">
+            <div class="sosu_box" style="float:right;width:210px;margin-top:20px;">
+                <form method="get" onsubmit="return false" target="_blank" name="searchForm">
+                    <div style="width:39px;height:30px;float:right;background:url(../../../images/sosuo_s.jpg);">
+                        <input name="searchButton" type="button" id="searchButton" value="搜索" onclick="checkForm();" style="width: 44px; height:32px; position: relative; left: -2px; outline:none; font-size: 14px;" />
+                    </div>
+                    <div
+                        style="width:168px; height:30px; float:right;background-image:url(../../../images/sosuo_box.jpg);background-repeat: no-repeat;">
+                        <input maxlength="55" onkeypress="searchIndex();" id="searchinput" size="30" style="width: 168px; height: 30px; line-height:30px; font-size: 13px; border: none; padding-left:10px;color:#8c8b8b; outline:none;background-image: url(../../../images/sosuo_box.jpg);background-repeat: no-repeat;border: 1px solid #96121a;" name="temp" type="text" />
+
+                    </div>
+                    <div class="clear"></div>
+
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--头部结束-->
+<!--导航开始-->
+<div class="bt-nav-y mobileNone" style=" background:#9d1515; margin:0px auto;">
+    <ul class="nav">
+        <li class="nav_sub"><a href="https://www.mct.gov.cn/">首　　页</a></li>
+        <li class="nav_sub"><a href="https://www.mct.gov.cn/gywhb/" title="机构简介">机构简介</a>
+            <ul>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/gywhb/bld/" target="_blank" title="部领导">部领导</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/gywhb/zyzz/" target="_blank" title="主要职责">主要职责</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/gywhb/lxwm/" target="_blank" title="联系我们">联系我们</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/gywhb/jgsz/" target="_blank" title="机构设置">机构设置</a>
+                    </li>
+                
+             
+            </ul>
+        </li>
+        <li class="nav_sub"><a href="https://www.mct.gov.cn/whzx/" title="信息发布">信息发布</a>
+            <ul>
+                <!-- 
+					<li class="sub_nav1">
+						<a href="https://www.mct.gov.cn/whzx/szyw/" target="_blank" title="时政要闻">时政要闻</a>
+					</li>
+				
+					<li class="sub_nav1">
+						<a href="https://www.mct.gov.cn/whzx/whyw/" target="_blank" title="焦点新闻">焦点新闻</a>
+					</li>
+				
+					<li class="sub_nav1">
+						<a href="https://www.mct.gov.cn/whzx/ldhd/" target="_blank" title="领导活动">领导活动</a>
+					</li>
+				
+					<li class="sub_nav1">
+						<a href="https://www.mct.gov.cn/whzx/ggtz/" target="_blank" title="公告通知">公告通知</a>
+					</li>
+				
+					<li class="sub_nav1">
+						<a href="https://www.mct.gov.cn/whzx/zcfg2020/" target="_blank" title="政策法规">政策法规</a>
+					</li>
+				
+					<li class="sub_nav1">
+						<a href="https://www.mct.gov.cn/whzx/zcjd/" target="_blank" title="政策解读">政策解读</a>
+					</li>
+				
+					<li class="sub_nav1">
+						<a href="https://www.mct.gov.cn/whzx/bnsj/" target="_blank" title="工作信息">工作信息</a>
+					</li>
+				
+					<li class="sub_nav1">
+						<a href="https://www.mct.gov.cn/whzx/djgz/" target="_blank" title="党建工作">党建工作</a>
+					</li>
+				
+					<li class="sub_nav1">
+						<a href="https://www.mct.gov.cn/whzx/zsdw/" target="_blank" title="直属单位">直属单位</a>
+					</li>
+				
+					<li class="sub_nav1">
+						<a href="https://www.mct.gov.cn/whzx/qgwhxxlb/" target="_blank" title="全国联播">全国联播</a>
+					</li>
+				
+					<li class="sub_nav1">
+						<a href="https://www.mct.gov.cn/whzx/rdzt/" target="_blank" title="热点专题">热点专题</a>
+					</li>
+				
+					<li class="sub_nav1">
+						<a href="https://www.mct.gov.cn/whzx/tpxw/" target="_blank" title="图片新闻">图片新闻</a>
+					</li>
+				
+					<li class="sub_nav1">
+						<a href="https://www.mct.gov.cn/whzx/zxgz/" target="_blank" title="专项工作">专项工作</a>
+					</li>
+				 -->
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/whzx/szyw/" target="_blank" title="时政要闻">时政要闻</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/whzx/whyw/" target="_blank" title="焦点新闻">焦点新闻</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/whzx/ldhd/" target="_blank" title="领导活动">领导活动</a>
+                    </li>
+                
+                <li class="sub_nav1"><a href="https://zwgk.mct.gov.cn/zfxxgkml/" target="_blank" title="公告通知">公告通知</a>
+                </li>
+                <li class="sub_nav1"><a href="https://zwgk.mct.gov.cn/zfxxgkml/zcfg/" target="_blank"
+                        title="政策法规">政策法规</a></li>
+                <li class="sub_nav1"><a href="https://zwgk.mct.gov.cn/zfxxgkml/447/463/index_3081.html" target="_blank"
+                        title="政策解读">政策解读</a></li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/whzx/bnsj/" target="_blank" title="工作信息">工作信息</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/whzx/djgz/" target="_blank" title="党建工作">党建工作</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/whzx/zsdw/" target="_blank" title="直属单位">直属单位</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/whzx/qgwhxxlb/" target="_blank" title="全国联播">全国联播</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/whzx/rdzt/" target="_blank" title="热点专题">热点专题</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/whzx/tpxw/" target="_blank" title="图片新闻">图片新闻</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/whzx/zxgz/" target="_blank" title="专项工作">专项工作</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/zwhcjz/" target="_blank" title="派驻机构">派驻机构</a>
+                    </li>
+                
+            </ul>
+        </li>
+        <li class="nav_sub"><a href="https://www.mct.gov.cn/zwgk/" title="政务公开">政务公开</a>
+            <!-- <ul>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/zwgk/zwgk/" target="_blank" title="政务概况">政务概况</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/zwgk/zcfg/" target="_blank" title="政策法规">政策法规</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/zwgk/rsgz/" target="_blank" title="人事工作">人事工作</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/zwgk/cwgz/" target="_blank" title="财务工作">财务工作</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/zwgk/tjsj/" target="_blank" title="统计数据">统计数据</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/zwgk/whyw/" target="_blank" title="文化业务">文化业务</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/zwgk/lyyw/" target="_blank" title="旅游业务">旅游业务</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/zwgk/rdjy_zxta/" target="_blank" title="全国人大建议、政协提案答复">全国人大建议、...</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/zwgk/xzxk/" target="_blank" title="行政许可">行政许可</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/zwgk/sjccsx/" target="_blank" title="随机抽查事项">随机抽查事项</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/zwgk/qt/" target="_blank" title="其他">其他</a>
+                    </li>
+                
+            </ul> -->
+        </li>
+        <li class="nav_sub"><a href="../../" title="政务服务">政务服务</a>
+            <ul>
+                <li class="sub_nav1"><a href="../../#wycx"
+                        title="热门查询">我要查询</a></li>
+                <li class="sub_nav1"><a href="../../#bssx"
+                        title="办事事项">办事事项</a></li>
+                <li class="sub_nav1"><a href="../../#bsdt"
+                        title="办事大厅">办事大厅</a></li>
+                <!-- <li class="sub_nav1"><a href="https://www.mct.gov.cn/zxbs/cxts/" target="_blank" title="出行提示">出行提示</a>
+                </li> -->
+                <li class="sub_nav1"><a href="../../#zwsj"
+                        title="政务数据">政务数据</a></li>
+                <li class="sub_nav1"><a href="../../#ywlj"
+                        title="业务链接">业务链接</a></li>
+                <li class="sub_nav1"><a href="../../#zxwhysfw"
+                        title="在线文化艺术服务">在线文化艺术服务</a></li>
+            </ul>
+
+        </li>
+        <li class="nav_sub"><a title="公共服务" href="javascript:;">公共服务</a>
+            <!-- <ul>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/ggfw/cxts/" target="_blank" title="出行提示">出行提示</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/ggfw/zyjzzt/" target="_blank" title="展演讲座信息平台">展演讲座信息平台</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/ggfw/wstsg/" target="_blank" title="网上图书馆">网上图书馆</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/ggfw/wsbwg/" target="_blank" title="网上博物馆">网上博物馆</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/ggfw/wsmsg/" target="_blank" title="网上美术馆">网上美术馆</a>
+                    </li>
+                
+            </ul> -->
+            <ul>
+                <li class="sub_nav1"><a href="https://whzg.mct.gov.cn/epl" title="展演讲座" target="_blank">展演讲座</a></li>
+                <li class="sub_nav1"><a href="https://whzg.mct.gov.cn/#home7" title="数字资源" target="_blank">数字资源</a></li>
+                <li class="sub_nav1"><a href="https://www.mct.gov.cn/zxbs/cxts/" target="_blank" title="出行提示">出行提示</a></li>
+                <li class="sub_nav1"><a href="https://lyfw.mct.gov.cn/site/special/scenic" title="5A级旅游景区天气" target="_blank">5A级旅游景区天气</a></li>
+            </ul>
+        </li>
+        <li class="nav_sub"><a href="https://www.mct.gov.cn/hdjl/" title="互动交流"
+                target="_blank">互动交流</a>
+            <ul>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/hdjl/xwfbh/" target="_blank" title="新闻发布会">新闻发布会</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/hdjl/zxft/" target="_blank" title="在线访谈">在线访谈</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/hdjl/gzly/" target="_blank" title="公众留言">公众留言</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/hdjl/yjzj/" target="_blank" title="意见征集">意见征集</a>
+                    </li>
+                
+                    <li class="sub_nav1">
+                        <a href="https://www.mct.gov.cn/hdjl/12318whscjb/" target="_blank" title="全国文化和旅游市场网上举报投诉处理系统">全国文化和旅游...</a>
+                    </li>
+                
+            </ul>
+        </li>
+    </ul>
+</div>
+<!--导航结束-->
+
+<style>
+    body {
+        padding: 0;
+        margin: 0;
+    }
+
+    .header {
+        position: relative;
+        z-index: 3
+    }
+
+    .ls_head .logo1 {
+        background: #9f1d03;
+        -webkit-box-shadow: 0px 6px 10px 0px rgba(0, 0, 0, 0.1);
+        box-shadow: 0px 6px 10px 0px rgba(0, 0, 0, 0.1);
+        position: relative;
+        z-index: 1
+    }
+
+    .ls_head .logo1 img {
+        width: 100%
+    }
+
+    .ls_head .nav_wp {
+        background: #951a03
+    }
+
+    .ls_head .nav_wp .list {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        padding: 10px 0
+    }
+
+    .ls_head .nav_wp .list .item {
+        -webkit-box-flex: 1;
+        -ms-flex: 1;
+        flex: 1;
+        text-align: center
+    }
+
+    .ls_head .nav_wp .list .item a {
+        display: block
+    }
+
+    .ls_head .nav_wp .list .item .ico {
+        width: 23px;
+        height: 26px;
+        overflow: hidden;
+        margin: auto
+    }
+
+    .ls_head .nav_wp .list .item .ico img {
+        width: 100%;
+        height: auto
+    }
+
+    .ls_head .nav_wp .list .item .t1 {
+        padding-top: 5px;
+        color: #fff;
+        font-size: 14px
+    }
+</style>
+
+<div class="x-layout pcNone">
+    <div class="header">
+        <div class="ls_head">
+            <div class="logo1"><img src="../../../images/img1.jpg" title="" alt="" />
+            </div>
+            <div class="nav_wp">
+                <div class="x-wrap">
+                    <div class="list">
+                        <div class="item">
+                            <a href="https://www.mct.gov.cn/wlbphone/wlbydd/zzjg/bld/">
+                                <div class="ico"><img src="../../../images/icon1.png" title="" alt="" /></div>
+                                <div class="t1">组织机构</div>
+                            </a>
+                        </div>
+                        <div class="item">
+                            <a href="https://zwgk.mct.gov.cn/zfxxgkml/">
+                                <div class="ico"><img src="../../../images/icon2.png" title="" alt="" /></div>
+                                <div class="t1">政务公开</div>
+                            </a>
+                        </div>
+
+                        <div class="item">
+                            <a href="https://www.mct.gov.cn/wlbphone/#gzly">
+                                <div class="ico"><img src="../../../images/icon3.png" title="" alt="" /></div>
+                                <div class="t1">互动交流</div>
+                            </a>
+                        </div>
+                        <div class="item">
+                            <a href="../../#bssx">
+                                <div class="ico"><img src="../../../images/icon4.png" title="" alt="" /></div>
+                                <div class="t1">办事服务</div>
+                            </a>
+                        </div>
+                        <div class="item">
+                            <a href="https://www.mct.gov.cn/wlbphone/#ggfw">
+                                <div class="ico"><img src="../../../images/icon5.png" title="" alt="" /></div>
+                                <div class="t1">公共服务</div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 手机版头部 End -->
+
+
+<script>
+    // 首页检索
+    function searchIndex() {
+        if ($('#searchinput').val() == '') {
+            alert('请输入检索条件')
+        } else {
+            location.href = 'https://www.mct.gov.cn/mctso/s?qt=' + $('#searchinput').val()
+        }
+    }
+
+    $().ready(function () {
+     // 获取当前页面的URL
+const currentUrl = window.location.href;
+
+// 定义要替换的旧域名和新域名
+const oldDomain = 'https://www.mct.gov.cn/zwfw';
+const newDomain = 'https://zwfw.mct.gov.cn';
+
+// 检查当前URL是否包含旧域名
+if (currentUrl.includes(oldDomain)) {
+    // 替换旧域名为新域名
+    const newUrl = currentUrl.replace(oldDomain, newDomain);
+    
+    // 跳转到新URL
+    window.location.href = newUrl;
+} else {
+    console.log('当前URL不包含需要替换的域名');
+}
+    })
+</script>
+
+
+
+    <!-- 位置 -->
+<div class="breadcrumb">
+    <div class="container">
+        <div class="breadcrumb_con">
+            <ul class="clearfix">
+                <li>当前位置：<a href="../../../" title="首页" class="CurrChnlCls">首页</a><span>&nbsp;>&nbsp;</span><a href="../../" title="政务服务" class="CurrChnlCls">政务服务</a><span>&nbsp;>&nbsp;</span><a href="../" title="我要查询" class="CurrChnlCls">我要查询</a><span>&nbsp;>&nbsp;</span><a href="./" title="全国涉外营业性演出活动" class="CurrChnlCls">全国涉外营业性演出活动</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 我要查询详情页，去掉当前位置
+    $('.breadcrumb_con ul li a').each(function(){
+        if($(this).text().indexOf('_详情')>=0){
+            $(this).remove();
+            $('.breadcrumb_con ul li span').last().remove();
+        }
+    })
+    // 去掉不可点栏目
+    $('.breadcrumb_con ul li a').each(function(){
+        if($(this).text()=='行政许可' || $(this).text()=='办事服务'){
+            $(this).next().remove()
+            $(this).remove();
+        }
+    })
+</script>
+
+    <div class="main_inside">
+        <div class="container pcd_ad">
+            <img src="../../../images/zwfwV202410_jycj.png" height="90" alt="" />
+        </div>
+        <div class="container clearfix">
+            <div class="web_left  l">
+    <div class="left-title">
+        <span>我要查询</span>
+    </div>
+    <ul class="left-ul">
+        
+        <li data-id="11022">
+            <a  href="../whscjydw/" rel="noopener noreferrer" target="_blank" class="left-tab1">
+                <i>文化市场经营单位</i>
+            </a>
+        </li>
+        
+        <li data-id="11024">
+            <a  href="../jycjyywlxsmd/" rel="noopener noreferrer" target="_blank" class="left-tab1">
+                <i>经营出境游业务旅行社名单</i>
+            </a>
+        </li>
+        
+        <li data-id="11027">
+            <a  href="./" rel="noopener noreferrer" target="_blank" class="left-tab1">
+                <i>全国涉外营业性演出活动</i>
+            </a>
+        </li>
+        
+        <li data-id="11030">
+            <a  href="../shysspkjjg/" rel="noopener noreferrer" target="_blank" class="left-tab1">
+                <i>社会艺术水平考级机构</i>
+            </a>
+        </li>
+        
+        <li data-id="11032">
+            <a  href="../wxjlyfd/" rel="noopener noreferrer" target="_blank" class="left-tab1">
+                <i>五星级旅游饭店</i>
+            </a>
+        </li>
+        
+        <li data-id="11034">
+            <a  href="../5ajlyjq/" rel="noopener noreferrer" target="_blank" class="left-tab1">
+                <i>5A级旅游景区</i>
+            </a>
+        </li>
+        
+        <li data-id="11036">
+            <a  href="../dljmftlyztsmd/" rel="noopener noreferrer" target="_blank" class="left-tab1">
+                <i>大陆居民赴台旅游组团社名单</i>
+            </a>
+        </li>
+        
+        <li data-id="11038">
+            <a  href="../qgshysspkscj/" rel="noopener noreferrer" target="_blank" class="left-tab1">
+                <i>全国社会艺术水平考级成绩</i>
+            </a>
+        </li>
+        
+        <li data-id="11097">
+            <a  href="../gjjwhstbh/" rel="noopener noreferrer" target="_blank" class="left-tab1">
+                <i>国家级文化生态保护（实验）区</i>
+            </a>
+        </li>
+        
+        <li class="li_son on">
+            <a href="javascript:void(0);" rel="noopener noreferrer" class="left-tab1">
+                <i>全国乡村旅游重点村镇</i>
+                <em class="icosa"></em>
+            </a>
+            <div class="li_son_d">
+                <a class="as" data-id="36" href="/wycx/zdcz/?cid=36">第一批重点村</a>
+                <a class="as" data-id="37" href="/wycx/zdcz/?cid=37">第二批重点村</a>
+                <a class="as" data-id="38" href="/wycx/zdcz/?cid=38">第三批重点村</a>
+                <a class="as" data-id="43" href="/wycx/zdcz/?cid=43">第四批重点村</a>
+                <a class="as" data-id="39" href="/wycx/zdcz/?cid=39">第一批重点镇</a>
+                <a class="as" data-id="44" href="/wycx/zdcz/?cid=44">第二批重点镇</a>
+            </div>
+        </li>
+        <li class="li_son on">
+            <a href="javascript:void(0);" rel="noopener noreferrer" class="left-tab1">
+                <i>旅游民宿</i>
+                <em class="icosa"></em>
+            </a>
+            <div class="li_son_d">
+                <a class="as" data-id="41" href="/wycx/zdcz/?cid=41">甲级民宿</a>
+                <a class="as" data-id="42" href="/wycx/zdcz/?cid=42">乙级民宿 </a>
+            </div>
+        </li>
+        <li>
+            <a href="/zwfw/wycx/dycx/" rel="noopener noreferrer" target="_blank" class="left-tab1">
+                <i>导游信息查询</i>
+            </a>
+        </li>
+    </ul>
+</div>
+<div class="this_tid" id="11027"></div>
+<script type="text/javascript">
+	$('.left-ul li').each(function(index,e){
+		// console.log($(this).attr('data-id'));
+		// console.log($('.this_tid').attr('id'));
+		if($(this).attr('data-id') == $('.this_tid').attr('id')){
+			$(e).addClass('active').siblings().removeClass('active');
+		}
+	});
+
+    $('li[data-id="1026"] a').removeAttr('href').on('click', function(e) {
+        e.preventDefault();  // Prevent the default link behavior
+        toykcx();  // Call the toykcx function
+    });
+    // key加密
+    function getKey(e, callback) {
+
+        // 加密key获取
+        $.ajax({
+            type: "post",
+            url: "/portal/getsm4key",
+            success: function (res) {
+                smKey = res.data[0].smKey
+
+                callback(e);
+            }
+        });
+    }
+    function toykcx() {
+		var loginInform = localStorage.getItem('loginInform')?JSON.parse(localStorage.getItem('loginInform')):{}
+		if(!loginInform.logonState || loginInform.logonState=='false'){
+			showgrlogin()
+			 return
+		}
+		if(loginInform.type !='naturalman'){
+			layer.alert("当前事项仅支持：自然人办理，您当前账号暂不满足，请切换后再申请！", {icon: 2});
+			 return
+		}
+        getKey('', function () {
+            $.ajax({
+                type: "post",
+                url: "/portal/kscjcx",
+                // dataType: "json",
+                success: function (result) {
+                    let res = '';
+                    if (result.data) {
+                        res = JSON.parse(decrypt_ecb(result.data, smKey))
+                    }
+                    else {
+                        res = JSON.parse(decrypt_ecb(result, smKey))
+                    }
+                    console.log('res111', res);
+                    if (res.needHeYan) {
+                        window.location.href = '/zwfw/ecjy/?backUrl=/zwfw/wycx/qgshysspkscj/'
+                    } else {
+                        window.location.href = '/zwfw/wycx/qgshysspkscj/'
+                    }
+                },
+                error: function (result) {
+                    console.log('error', result);
+                    let res = JSON.parse(decrypt_ecb(result, smKey))
+                    console.log('error', res);
+                }
+            });
+        })
+    }
+    function showgrlogin() {
+        window.top.location.href = "https://user.mct.gov.cn/idm/sso/login?servicecode=wlzwfwmh&gourl=http%3A%2F%2Fzwfw.mct.gov.cn%3A80%2F";
+    }
+
+    $(function () { 
+        $('.left-ul .li_son .left-tab1').click(function () {
+            if($(this).parent().hasClass('on')){
+                $(this).parent().removeClass('on');
+                $(this).parent().find('.li_son_d').slideUp();
+            }else{
+                $(this).parent().addClass('on');
+                $(this).parent().find('.li_son_d').slideDown();
+            }
+        });
+    });
+</script>
+            <div class="web_right  r">
+                <div class="post_show">
+                    <p class="wycx-jy-title">全国涉外营业性演出活动</p>
+                    <form class="layui-form" id="formSubmit">
+                        <div>
+                            <span>演出名称：</span>
+                            <div class="layui-input-inline">
+                                <input type="text" name="performanceName" id="performanceName" value="" class="layui-input" placeholder="演出名称" />
+                            </div>
+                        </div>
+                        <div>
+                            <span>地区：</span>
+                            <div class="layui-inline">
+                                <div class="layui-input-inline" id="performancePlace">
+                                    <select name="performancePlace1" id="performancePlace1" lay-filter="testFilter">
+                                        <option value="">地区</option>
+                                        <option value="北京">北京</option>
+                                        <option value="天津">天津</option>
+                                        <option value="河北">河北</option>
+                                        <option value="山西">山西</option>
+                                        <option value="内蒙古">内蒙古</option>
+                                        <option value="辽宁">辽宁</option>
+                                        <option value="吉林">吉林</option>
+                                        <option value="黑龙江">黑龙江</option>
+                                        <option value="上海">上海</option>
+                                        <option value="江苏">江苏</option>
+                                        <option value="浙江">浙江</option>
+                                        <option value="安徽">安徽</option>
+                                        <option value="福建">福建</option>
+                                        <option value="江西">江西</option>
+                                        <option value="山东">山东</option>
+                                        <option value="河南">河南</option>
+                                        <option value="湖北">湖北</option>
+                                        <option value="湖南">湖南</option>
+                                        <option value="广东">广东</option>
+                                        <option value="广西">广西</option>
+                                        <option value="海南">海南</option>
+                                        <option value="重庆">重庆</option>
+                                        <option value="四川">四川</option>
+                                        <option value="贵州">贵州</option>
+                                        <option value="云南">云南</option>
+                                        <option value="西藏">西藏</option>
+                                        <option value="陕西">陕西</option>
+                                        <option value="甘肃">甘肃</option>
+                                        <option value="青海">青海</option>
+                                        <option value="宁夏">宁夏</option>
+                                        <option value="新疆">新疆</option>
+                                        <option value="新疆生产建设兵团">新疆生产建设兵团</option>
+                                        <option value="香港">香港</option>
+                                        <option value="澳门">澳门</option>
+                                        <option value="台湾">台湾</option>
+                                    </select>
+                                    <div class="layui-unselect layui-form-select">
+                                        <div class="layui-select-title"><input type="text" placeholder="地区" value="" readonly="" class="layui-input layui-unselect" /><i
+                                                class="layui-edge"></i></div>
+                                        <dl class="layui-anim layui-anim-upbit">
+                                            <dd lay-value="" class="layui-select-tips">地区</dd>
+                                            <dd lay-value="北京" class="">北京</dd>
+                                            <dd lay-value="天津" class="">天津</dd>
+                                            <dd lay-value="河北" class="">河北</dd>
+                                            <dd lay-value="山西" class="">山西</dd>
+                                            <dd lay-value="内蒙古" class="">内蒙古</dd>
+                                            <dd lay-value="辽宁" class="">辽宁</dd>
+                                            <dd lay-value="吉林" class="">吉林</dd>
+                                            <dd lay-value="黑龙江" class="">黑龙江</dd>
+                                            <dd lay-value="上海" class="">上海</dd>
+                                            <dd lay-value="江苏" class="">江苏</dd>
+                                            <dd lay-value="浙江" class="">浙江</dd>
+                                            <dd lay-value="安徽" class="">安徽</dd>
+                                            <dd lay-value="福建" class="">福建</dd>
+                                            <dd lay-value="江西" class="">江西</dd>
+                                            <dd lay-value="山东" class="">山东</dd>
+                                            <dd lay-value="河南" class="">河南</dd>
+                                            <dd lay-value="湖北" class="">湖北</dd>
+                                            <dd lay-value="湖南" class="">湖南</dd>
+                                            <dd lay-value="广东" class="">广东</dd>
+                                            <dd lay-value="广西" class="">广西</dd>
+                                            <dd lay-value="海南" class="">海南</dd>
+                                            <dd lay-value="重庆" class="">重庆</dd>
+                                            <dd lay-value="四川" class="">四川</dd>
+                                            <dd lay-value="贵州" class="">贵州</dd>
+                                            <dd lay-value="云南" class="">云南</dd>
+                                            <dd lay-value="西藏" class="">西藏</dd>
+                                            <dd lay-value="陕西" class="">陕西</dd>
+                                            <dd lay-value="甘肃" class="">甘肃</dd>
+                                            <dd lay-value="青海" class="">青海</dd>
+                                            <dd lay-value="宁夏" class="">宁夏</dd>
+                                            <dd lay-value="新疆" class="">新疆</dd>
+                                            <dd lay-value="新疆生产建设兵团" class="">新疆生产建设兵团</dd>
+                                            <dd lay-value="香港" class="">香港</dd>
+                                            <dd lay-value="澳门" class="">澳门</dd>
+                                            <dd lay-value="台湾" class="">台湾</dd>
+                                        </dl>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <span>演出开始时间：</span>
+                            <div class="layui-input-inline">
+                                <input type="text" name="performingBeginTime" id="performingBeginTime" placeholder="请输入演出开始时间" lay-verify="date" class="layui-input" value="" lay-key="1" />
+                            </div>
+                        </div>
+                        <div>
+                            <span>演出结束时间：</span>
+                            <div class="layui-inline layui-col-md3">
+                                <div class="layui-input-inline">
+                                    <input type="text" name="performingEndTime" id="performingEndTime" placeholder="请输入演出结束时间" lay-verify="date" class="layui-input" value="" lay-key="2" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wycx-btn">
+                            <button type="submit" class="layui-btn layui-btn-primary">
+                                <i class="layui-icon layui-icon-search layui-font-12"
+                                    style="font-size: 25px; color: #9f101a;"></i>
+                                查询
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer">
+    <div class="mobileNone" style="margin-top: 30px;">
+        <iframe src="https://www.mct.gov.cn/footqrzwfw/index.html" width="100%" height="134" scrolling="no" frameborder="0"
+            style="min-width:1000px !important;"></iframe>
+    </div>
+    <!--	手机版foot-->
+    <!--<div class="pcNone foot_mobile" style="text-align: center;">
+        <p>版权所有：中华人民共和国文化和旅游部</p>
+    </div> -->
+    <div class="x-footer pcNone">
+        <div class="x-wrap">
+            <div class="navs">
+                <a href="https://www.mct.gov.cn/wlbphone/wlbydd/dbdh/gywm/202310/t20231001_947663.html">关于我们</a>
+                <a href="https://www.mct.gov.cn/wlbphone/wlbydd/dbdh/wzdt/">网站地图</a>
+                <a href="https://www.mct.gov.cn/wlbphone/wlbydd/dbdh/bqbh/201902/t20190202_837201.html">版权保护</a>
+                <a href="https://www.mct.gov.cn/wlbphone/wlbydd/dbdh/mzsm/201902/t20190202_837199.html">免责声明</a>
+                <a href="https://www.mct.gov.cn/?pc=1">电脑端</a>
+            </div>
+            <div class="btm">
+                <div class="l_img">
+                    <div class="img1"><a
+                            href="http://bszs.conac.cn/sitename?method=show&amp;id=0895F7C11FF86C12E053012819AC7E96"
+                            target="_blank"><img src="../../../images/fot_ico1.png" title="" alt="" /></a></div>
+                    <div class="img2"><a target="_blank"
+                            href="https://zfwzgl.www.gov.cn/exposure/jiucuo.html?site_code=bm23000001&amp;url=https%3A%2F%2Fwww.mct.gov.cn%2F"><img src="../../../images/fot_ico2.png" title="" alt="" /></a></div>
+                    <div class="img3"><img src="../../../images/fot_ico3.png" title="" alt="" /></div>
+                </div>
+                <div class="r_txt">
+                    <div class="p1">
+                        <div class="s1">版权所有：中华人民共和国文化和旅游部</div>
+                    </div>
+
+                    <div class="p1">地址：东城区朝阳门北大街10号</div>
+                    <div class="p1"><a href="https://beian.miit.gov.cn/#/Integrated/index">ICP备案：京ICP备18030242号-1</a>
+                    </div>
+                    <div class="p1">
+                        <div class="s1">电话：010-59881114</div>
+                        <div class="s1">邮编：100020</div>
+                    </div>
+                    <div class="p1">
+                        <div class="s1">网站标识码bm23000001</div>
+                    </div>
+                    <div class="p1"><a
+                            href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11040202440050"><img src="../../../images/fot_ico4.png" title="" alt="" class="i1" />京公网安备
+                            11040202440050号</a></div>
+                </div>
+            </div>
+            <div class="ftbj" style="height: 0;overflow: hidden;"><a href="http://www.fractal-technology.com/"
+                    target="_blank">网站建设</a>：<a href="http://www.fractal-technology.com/" target="_blank">北京分形科技</a>
+            </div>
+        </div>
+
+    </div>
+
+    <style>
+        .x-footer {
+            padding: 0.6rem 0 0.46rem;
+            background-image: linear-gradient(#ee473e, #c03f39);
+            z-index: 0;
+            position: relative;
+            width: 100%;
+            box-sizing: border-box;
+            margin: 0;
+        }
+
+        .x-wrap {
+            padding: 0 0.3rem;
+            width: 100%;
+            position: relative;
+            margin: auto;
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        .x-footer .navs {
+            font-size: 0.28rem;
+            color: #fff;
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            justify-content: center;
+            line-height: 1.6;
+            box-sizing: border-box;
+        }
+
+        .x-footer .btm {
+            overflow: hidden;
+            padding-top: 0.26rem;
+            box-sizing: border-box;
+        }
+
+        .x-footer .btm .l_img {
+            float: left;
+            margin: 0 0.3rem 0 0.1rem;
+        }
+
+        .x-footer .btm .l_img .img1 {
+            width: 0.74rem;
+        }
+
+        .x-footer .btm .l_img .img2 {
+            width: 1.14rem;
+            margin-top: 0.1rem;
+        }
+
+        .x-footer .btm .l_img .img3 {
+            width: 1.14rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .x-footer .btm .l_img .img1 img {
+            width: 100%;
+        }
+
+        .x-footer .btm .l_img .img2 img {
+            width: 100%;
+        }
+
+
+        .x-footer .btm .l_img .img3 img {
+            width: 100%;
+        }
+
+
+        .x-footer .btm .r_txt {
+            overflow: hidden;
+            color: #fff;
+            font-size: 0.24rem;
+            line-height: 1.6;
+        }
+
+        .x-footer .navs a::before {
+            content: "";
+            display: inline-block;
+            height: 0.26rem;
+            width: 0.02rem;
+            margin: 0 0.1rem;
+            background: #fff;
+            position: relative;
+            top: 0.04rem;
+        }
+
+        .x-footer .navs a:first-child::before {
+            content: "";
+            display: none;
+        }
+
+        .x-footer .btm .r_txt .p1 .s1 {
+            display: inline-block;
+            margin-right: 5px;
+        }
+
+        .x-footer a {
+            color: #fff;
+        }
+
+        .r_txt .i1 {
+            width: 0.26rem;
+            margin-right: 0.1rem;
+            position: relative;
+            top: -0.04rem;
+        }
+    </style>
+    <!--	手机版foot End-->
+</div>
+
+    <script>
+        $(function () {
+            smKeyFun();
+        })
+        var smKey = '';
+        function smKeyFun() {
+            $.ajax({
+                type: "POST", //GET
+                url: urlIp + "/getsm4key",
+                success: function (res) {
+                    if (res.code = 200) {
+                        smKey = res.data[0].smKey;
+                        // console.log(smKey);
+                        shysFun();
+                    }
+                },
+                error: function (err) {
+                    console.log(err);
+                },
+                complete: function () {
+                }
+            });
+        }
+        // 全国涉外营业性演出活动查询
+        var qgswPageNum = 1;
+        var qgswperformanceName = '';
+        var qgswperformancePlace1 = '';
+        var qgswperformingBeginTime = '';
+        var qgswperformingEndTime = '';
+        var qgsw_data = {
+            "pageSize": "15",
+        };
+        function shysFun() {
+            // mw
+            qgsw_data.pageNum = qgswPageNum.toString();
+            qgsw_data.performanceName = qgswperformanceName;
+            qgsw_data.performancePlace1 = qgswperformancePlace1;
+            qgsw_data.performingBeginTime = qgswperformingBeginTime;
+            qgsw_data.performingEndTime = qgswperformingEndTime;
+            var plaintext = JSON.stringify(qgsw_data);
+            // jm
+            var ciphertext = encrypt_ecb(plaintext, smKey);
+            // console.log('jm:', ciphertext);
+            const ciphertext1 = decrypt_ecb(ciphertext, smKey);
+            // console.log('jjm:', ciphertext1);
+
+            $.ajax({
+                type: "POST", //GET
+                url: urlIp + "/swychd",
+                data: { data: ciphertext },
+                success: function (res) {
+                    // console.log(res.data);
+                    // console.log(res);
+                    var data = decrypt_ecb(res.data, smKey);
+                    // console.log(JSON.parse(data));
+                    var datas = JSON.parse(data);
+                    var list = datas.list;
+                    var html = '<tr> <th width="70%">演出名称</th> <th>演出时间</th> </tr>';
+                    for (var i = 0; i < list.length; i++) {
+                        html += '<tr> <td> <a href="./xq/?id=' + list[i].id + '" title="' + list[i].performanceName + '" class="list-title flex-1 ellipsis-1" style="margin-right: 5%;" rel="noopener noreferrer" target="_blank">' + list[i].performanceName + '</a> </td> <td>' + list[i].performingBeginTime + '</td> </tr>';
+                    }
+                    // console.log(html);
+                    $('.table_cons').html(html);
+                    //分页
+                    shysFunPage(datas.pagination);
+                },
+                error: function (err) {
+                    console.log(err);
+                },
+                complete: function () {
+                }
+            });
+        }
+        var qgswtotalPage = 1;
+        function shysFunPage(pagination) {
+            //当前
+            $('.currentPage').html(pagination.current);
+            // 共
+            qgswtotalPage = pagination.totalPage;
+            $('.totalPage').html(pagination.totalPage);
+            //上一页
+            var prevPage = pagination.current - 1;
+            if (prevPage < 1) {
+                prevPage = 1;
+            }
+            $('.prevPage').attr('href', 'javascript:goPage(' + prevPage + ');');
+            //下一页
+            var nextPage = pagination.current + 1;
+            if (nextPage > pagination.totalPage) {
+                nextPage = pagination.totalPage;
+            }
+            $('.nextPage').attr('href', 'javascript:goPage(' + nextPage + ');');
+            //尾页
+            $('.endPage').attr('href', 'javascript:goPage(' + pagination.totalPage + ');');
+        }
+        function goPage(num, go = false) {
+            if (go) {
+                num = Number($('#pageNum').val());
+            }
+            if (num > qgswtotalPage) {
+                num = qgswtotalPage;
+            }
+            if (num < 1) {
+                num = 1;
+            }
+            qgswPageNum = num;
+            smKeyFun();
+        }
+        //查询
+        $('#formSubmit').on('submit', function (event) {
+            event.preventDefault(); // 阻止表单提交
+            // 在这里可以添加其他逻辑，例如验证表单数据
+            qgswperformanceName = $('#performanceName').val();
+            qgswperformancePlace1 = $('#performancePlace1').val();
+            qgswperformingBeginTime = $('#performingBeginTime').val();
+            qgswperformingEndTime = $('#performingEndTime').val();
+            qgswPageNum = 1;
+
+            location.href = './qgswyyxychdjg?qgswperformanceName=' + qgswperformanceName + '&qgswperformancePlace1=' + qgswperformancePlace1 + '&qgswperformingBeginTime=' + qgswperformingBeginTime + '&qgswperformingEndTime=' + qgswperformingEndTime
+        });
+    </script>
+    <script>
+        layui.use(['laydate', 'form'], function () {
+
+            var laydate = layui.laydate;
+            var form = layui.form;
+            form.render();
+            function getDaysDiffBetweenDates(dateInitial, dateFinal) {
+                return (dateFinal - dateInitial) / (1000 * 3600 * 24)
+            }
+            function getEndDay(dateTemp, days) {
+
+                var dateTemp = dateTemp.split("-");
+                var nDate = new Date(dateTemp[1] + '-' + dateTemp[2] + '-' + dateTemp[0]); //转换为MM-DD-YYYY格式
+                var millSeconds = Math.abs(nDate) - (days * 24 * 60 * 60 * 1000);
+                var rDate = new Date(millSeconds);
+                var year = rDate.getFullYear();
+                var month = rDate.getMonth() + 1;
+                if (month < 10) month = "0" + month;
+                var date = rDate.getDate();
+                if (date < 10) date = "0" + date;
+
+                return (year + "-" + month + "-" + date);
+            }
+            function getNewDay(dateTemp, days) {
+                var dateTemp = dateTemp.split("-");
+                var nDate = new Date(dateTemp[1] + '-' + dateTemp[2] + '-' + dateTemp[0]); //转换为MM-DD-YYYY格式
+                var millSeconds = Math.abs(nDate) + (days * 24 * 60 * 60 * 1000);
+                var rDate = new Date(millSeconds);
+                var year = rDate.getFullYear();
+                var month = rDate.getMonth() + 1;
+                if (month < 10) month = "0" + month;
+                var date = rDate.getDate();
+                if (date < 10) date = "0" + date;
+                return (year + "-" + month + "-" + date);
+            }
+            //执行一个laydate实例
+            laydate.render({
+                elem: '#performingBeginTime'
+                , position: 'fixed'
+                , done: function (value, date) {
+                    // alert('你选择的日期是：' + value + '\n获得的对象是' + JSON.stringify(date));
+                    if (value) {
+                        $('#performingEndTime').val(getNewDay(value, 7));
+                    } else {
+                        $('#performingEndTime').val('');
+                    }
+
+                }
+
+            });
+
+            laydate.render({
+                elem: '#performingEndTime'
+                , position: 'fixed'
+                , done: function (value, date) {
+                    // alert('你选择的日期是：' + value + '\n获得的对象是' + JSON.stringify(date));
+                    var time = getDaysDiffBetweenDates(new Date($("#performingBeginTime").val()), new Date($("#performingEndTime").val()));
+                    if (time > 7) {
+                        $('#performingBeginTime').val(getEndDay(value, 7));
+                    }
+                    if (time < 0) {
+                        $('#performingBeginTime').val(getEndDay(value, 7));
+                    }
+                }
+            });
+        })
+    </script>
+</body>
+
+</html>

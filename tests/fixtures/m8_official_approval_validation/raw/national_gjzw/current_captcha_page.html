@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=8"/>
+    <meta name="format-detection" content="telephone=no"/>
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>[文化和旅游部]全国涉外营业性演出活动查询</title>
+    <script type="text/javascript" src="images/md5.min.js"></script>
+    <script src="images/jquery-1.8.3.min.js"></script>
+    <script src='images/main.js'></script>
+
+    <script language="javascript">
+        var Pjs = '<script src="' + localUrl + '/jmopen/jmopenpublic/js/public.js"><\/script>';
+        document.write(Pjs);  //公共js加载
+        $(document).ready(function () {
+            $('head').append(public);  //公共css加载
+            //banner图设置,上传服务器后调用,无上传记得上传
+            $('#banner').attr('src', bannerImg + 'banner.png');
+            $('#syLink').attr('href', webIndex);   //首页链接
+            $('#fwLink').attr('href', webBw);    //部门服务(webBw)或地方服务(webDf)链接
+            $('#dzLink').attr('href', webWenhlyb);   //部门或地方链接
+        })
+    </script>
+    <link rel="stylesheet" href="images/main.css">
+    <script src="images/laydate/laydate.js"></script>
+    <style>
+        body{padding: 20px;}
+        .demo-input{padding-left: 10px; height: 38px; min-width: 262px; line-height: 38px; border: 1px solid #e6e6e6;  background-color: #fff;  border-radius: 2px;}
+        .demo-input1{padding-left: 10px; height: 38px; min-width: 262px; line-height: 38px; border: 1px solid #e6e6e6;  background-color: #fff;  border-radius: 2px;}
+    </style>
+</head>
+<body>
+<script language="javascript">
+    // 头部地址加载
+    document.write("<script src='" + heardJs + "'><\/script>");
+</script>
+
+
+<div class="serchBanner">
+    <img class="searchSer_banner" id="banner" src="">
+    <div class="center">
+        <!--banner图文字-->
+        <h1 class="clearFix">文化和旅游部政务服务窗口</h1>
+    </div>
+</div>
+<div class="center">
+    <div class="seat">
+        <table cellspacing="0" cellpadding="0" border="0">
+            <tr>
+                <td><a id="syLink">首页</a></td>
+                <td>&nbsp;><a id="fwLink"> 国务院部门服务窗口</a> > <a id="dzLink">文化和旅游部</a> >全国涉外营业性演出活动查询</td>
+            </tr>
+        </table>
+    </div>
+</div>
+<div class="center">
+    <div class="centerL  cenBg">
+        <h1 class="applicationNav">
+            <span>全国涉外营业性演出活动查询</span>
+        </h1>
+        <!--此处为查询条件输入或业务添加-->
+        <div class="formBox clearFix" id="form">
+            <div class="snrn">
+                <span>演出地必选，演出名称与演出时间至少输入一项</span>
+            </div>
+            <div class="formName formSlect">
+                <i class="name_icon">
+                    <img src="images/png_33.png">
+                </i>
+                <input type="text" name="performanceName" id="performanceName" placeholder="请输入名称" value="">
+            </div>
+            <div class="formName formSlect">
+                <i class="name_icon">
+                    <img src="images/png_04.png">
+                </i>
+                <div class="pilldownlistdiv">
+                    <select name="performancePlace1" id="performancePlace1">
+                        <option value="">请选择演出地</option>
+                        <option value="北京">北京</option>
+                        <option value="天津">天津</option>
+                        <option value="河北">河北</option>
+                        <option value="山西">山西</option>
+                        <option value="内蒙古">内蒙古</option>
+                        <option value="辽宁">辽宁</option>
+                        <option value="吉林">吉林</option>
+                        <option value="黑龙江">黑龙江</option>
+                        <option value="上海">上海</option>
+                        <option value="江苏">江苏</option>
+                        <option value="浙江">浙江</option>
+                        <option value="安徽">安徽</option>
+                        <option value="福建">福建</option>
+                        <option value="江西">江西</option>
+                        <option value="山东">山东</option>
+                        <option value="河南">河南</option>
+                        <option value="湖北">湖北</option>
+                        <option value="湖南">湖南</option>
+                        <option value="广东">广东</option>
+                        <option value="广西">广西</option>
+                        <option value="海南">海南</option>
+                        <option value="重庆">重庆</option>
+                        <option value="四川">四川</option>
+                        <option value="贵州">贵州</option>
+                        <option value="云南">云南</option>
+                        <option value="西藏">西藏</option>
+                        <option value="陕西">陕西</option>
+                        <option value="甘肃">甘肃</option>
+                        <option value="青海">青海</option>
+                        <option value="宁夏">宁夏</option>
+                        <option value="新疆">新疆</option>
+                        <option value="新疆生产建设兵团">新疆生产建设兵团</option>
+                        <option value="香港">香港</option>
+                        <option value="澳门">澳门</option>
+                        <option value="台湾">台湾</option>
+                    </select>
+                </div>
+            </div>
+            <div class="formName formSlect">
+                <i class="name_icon">
+                    <img src="images/png_09.png">
+                </i>
+                <input type="text" class="demo-input"  placeholder="请输入演出开始时间" id="performingBeginTime">
+            </div>
+            <div class="formName formSlect">
+                <i class="name_icon">
+                    <img src="images/png_09.png">
+                </i>
+                <input type="text" class="demo-input1" placeholder="请输入演出结束时间" id="performingEndTime">
+            </div>
+            <div class="formCode">
+                <i class="code_icon">
+                    <img src="images/png_00.png">
+                </i>
+                <input type="text" maxlength="4" name="" id="code" placeholder="请输入验证码" value="">
+                <img id="verifyImg" class="formCodeImg"
+                     src=""
+                     alt="验证码" title="点击更换图片" style="cursor: pointer;"
+                     onclick="this.src=jmopenUrl+'/jmopen/verifyCode.do?width=100&height=55&random='+ Math.random();">
+            </div>
+            <ul class="formButton clearFix">
+                <li class="subMit" onclick="subMit();">立刻查询</li>
+                <li class="subRes" onclick="resrt();">重置信息</li>
+            </ul>
+        </div>
+        <div class="result">
+            <!--查询结果显示-->
+            <h1 class="applicationNav">
+                <span>查询结果</span>
+            </h1>
+            <div class="formResult clearFix">
+                <div id="noResult">
+                    <ul>
+                        <li>无结果</li>
+                    </ul>
+                </div>
+                <div id="yesResult">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th width="400">机构名称</th>
+                            <th width="150">所属省</th>
+                            <th>查看详情</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>中央音乐学院</td>
+                            <td>北京</td>
+                            <td><span class="Rdetail" onclick="detail(0)">查看</span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!--分页html开始-->
+            <div class="fy_bg">
+                <div id="page" class="page_div"></div>
+            </div>
+            <!--分页html结束-->
+        </div>
+    </div>
+    <!--右侧列表显示-->
+    <div class="centerR" id="centerR">
+        <h1 class="applicationNav">
+            <span>其他相关服务</span>
+        </h1>
+        <div class="snrbg">
+            <dl class="srnbq1" id="rmfw01">
+            </dl>
+        </div>
+
+    </div>
+</div>
+<div class="resTable" style="display:none;">
+    <div class="resClose Rclose">
+        <script language="javascript">
+            document.write("<img src=" + jmopenUrl + "/jmopen/jmopenpublic/images/X.png >");
+        </script>
+    </div>
+    <table>
+        <tbody>
+        <tr>
+            <td class="bg" width=20%>报批单位</td>
+            <td colspan="3" id="M_approvalUnit"></td>
+        </tr>
+        <tr>
+            <td class="bg" width=20%>演出地</td>
+            <td colspan="3" id="M_ssx"></td>
+        </tr>
+        <tr>
+            <td class="bg" width="20%">演出名称</td>
+            <td colspan="3" id="M_performanceName"></td>
+        </tr>
+        <tr>
+            <td class="bg" width=20%>演出时间</td>
+            <td colspan="3" id="M_time"></td>
+        </tr>
+        <tr>
+            <td class="bg" width=20%>演出场所</td>
+            <td colspan="3" id="M_performingVenues"></td>
+        </tr>
+        <tr>
+            <td class="bg" width=20%>批复时间</td>
+            <td colspan="3" id="M_approvalTime"></td>
+        </tr>
+        <tr>
+            <td class="bg" width=20%>文号</td>
+            <td colspan="3" id="M_symbol"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="noClose Rclose">确&nbsp;&nbsp;定</div>
+</div>
+
+<div class="center copyText">
+    <p>本服务由文化和旅游部提供</p>
+</div>
+<div id="footset" style="width: 100%;clear: both"></div>
+
+<script language="javascript">
+    // 底部js链接
+    document.write("<script src='" + footJs + "'><\/script>");
+</script>
+<script>
+        function getDaysDiffBetweenDates(dateInitial, dateFinal) {
+            return (dateFinal - dateInitial) / (1000 * 3600 * 24)
+        }
+        function getEndDay(dateTemp, days) {
+
+            // var dateTemp = dateTemp.split("-");
+            var nDate = new Date(dateTemp); //转换为MM-DD-YYYY格式
+            var millSeconds = Math.abs(nDate) - (days * 24 * 60 * 60 * 1000);
+            var rDate = new Date(millSeconds);
+            var year = rDate.getFullYear();
+            var month = rDate.getMonth() + 1;
+            if (month < 10) month = "0" + month;
+            var date = rDate.getDate();
+            if (date < 10) date = "0" + date;
+            return (year + "-" + month + "-" + date);
+        }
+        function getNewDay(dateTemp, days) {
+            var nDate = new Date(dateTemp); //转换为MM-DD-YYYY格式
+            var millSeconds = Math.abs(nDate) + (days * 24 * 60 * 60 * 1000);
+            var rDate = new Date(millSeconds);
+            var year = rDate.getFullYear();
+            var month = rDate.getMonth() + 1;
+            if (month < 10) month = "0" + month;
+            var date = rDate.getDate();
+            if (date < 10) date = "0" + date;
+            return (year + "-" + month + "-" + date);
+        }
+        //执行一个laydate实例
+        laydate.render({
+            elem: '#performingBeginTime'
+            ,position: 'fixed'
+            ,format: 'yyyy-MM-dd' //可任意组合
+            ,done: function(value, date){
+                $('#performingEndTime').val(getNewDay(value,7));
+            }
+
+        });
+
+        laydate.render({
+            elem: '#performingEndTime'
+            ,position: 'fixed'
+            ,format: 'yyyy-MM-dd' //可任意组合
+            ,done: function(value, date){
+                var time=getDaysDiffBetweenDates(new Date($("#performingBeginTime").val()), new Date($("#performingEndTime").val()));
+                if (time>7){
+                    $('#performingBeginTime').val(getEndDay(value,7));
+                }
+                if (time<0){
+                    $('#performingBeginTime').val(getEndDay(value,7));
+                }
+            }
+        });
+</script>
+<script type="text/javascript">
+
+    $(function () {
+        $('.Rclose').on('click', function () {
+            $('#huise').hide();
+            $('.resTable').hide();
+        })
+        resrt();
+    });
+</script>
+</body>
+</html>

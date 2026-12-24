@@ -1,0 +1,14 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Thu, 24 Dec 2026 12:58:13 GMT
+Content-Type: application/pdf
+Content-Length: 83787
+Last-Modified: Mon, 26 Oct 2026 05:17:16 GMT
+Keep-Alive: timeout=20
+ETag: "6adee25c-1474b"
+X-Frame-Options: SAMEORIGIN
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 1; mode=block
+Content-Security-Policy:          default-src 'self';          script-src 'self' 'unsafe-inline' 'unsafe-eval' https:;          style-src 'self' 'unsafe-inline' https:;          img-src 'self' data: https:;          font-src 'self' data: https:;          connect-src 'self' https:;          frame-src 'self' https://voice.shanghai.gov.cn https:;     
+Accept-Ranges: bytes
+
