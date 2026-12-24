@@ -1,0 +1,38 @@
+
+  Stream the recommendation homefeed for a category                                                                     
+         
+  USAGE  
+         
+    xhs feed [--flags]        
+            
+  EXAMPLES  
+            
+    xhs feed -n 40            
+    xhs feed --category food  
+    xhs feed --list           
+         
+  FLAGS  
+         
+    --cache        Use the on-disk response cache (true)
+    --cache-ttl    Cache freshness window (1h0m0s)
+    --category     Homefeed channel name (recommend)
+    --cookie       Cookie header (web_session=...; a1=...)
+    --cookie-file  Path to a cookie file
+    --dry-run      Print the requests that would be made
+    --fields       Comma-Separated columns to keep and order
+    -h --help      Help for feed
+    -n --limit     Max records emitted (0 = unlimited)
+    --list         List the available category names
+    --no-cache     Bypass the on-disk cache
+    --no-header    Omit the header row
+    -o --output    Table|Json|Jsonl|Csv|Tsv|Yaml|Url|Raw (auto)
+    --proxy        Http or SOCKS proxy URL
+    -q --quiet     Suppress progress on stderr
+    --rate         Min delay between requests (600ms)
+    --raw          Print each record as pretty-printed JSON
+    --retries      Retry attempts on 429/5xx/anti-bot (3)
+    --template     Go text/template applied per record
+    --timeout      Per-Request timeout (30s)
+    --user-agent   Override the default desktop UA
+    -v --verbose   Increase verbosity (repeatable)
+

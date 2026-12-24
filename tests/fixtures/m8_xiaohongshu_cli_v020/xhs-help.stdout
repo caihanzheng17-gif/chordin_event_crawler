@@ -1,0 +1,54 @@
+
+  xhs reads public data from xiaohongshu.com and prints clean, pipeable                                                 
+  records: notes, users, comments, search results, the homefeed, and topics.                                            
+  It signs its own requests and bootstraps an anonymous web session. The                                                
+  deeper surfaces need a logged-in cookie and a residential IP; see the README.                                         
+         
+  USAGE  
+         
+    xhs [command] [--flags]  
+            
+  COMMANDS  
+            
+    cache [command]                   Inspect or clear the on-disk response cache
+    comments <note-id|url> [--flags]  Stream a note's comments, with --deep to include replies
+    completion [command]              Generate the autocompletion script for the specified shell
+    config [command]                  Show resolved configuration and important paths
+    crawl ... [id|url] [--flags]      Crawl connected records into JSONL files, seeding from explore or note ids
+    feed [--flags]                    Stream the recommendation homefeed for a category
+    help [command]                    Help about any command
+    id <input>...                     Parse ids, urls, and tokens out of any xiaohongshu link
+    me                                Show the login state of the configured cookie
+    note <id|url>... [--flags]        Resolve one or more notes to full metadata
+    related <note-id|url> [--flags]   List notes recommended alongside a given note
+    search <keyword> [--flags]        Search notes (or users with --users) for a keyword
+    session [command]                 Inspect or reset the persisted anonymous web session
+    suggest <keyword>                 Print search autocomplete suggestions for a partial keyword
+    tag <keyword>                     Resolve a topic page to its canonical name, id, and view count
+    user <id|url>... [--flags]        Resolve a creator profile, or list a creator's notes with --notes
+    version [--flags]                 Print version, commit, and build date
+         
+  FLAGS  
+         
+    --cache                           Use the on-disk response cache (true)
+    --cache-ttl                       Cache freshness window (1h0m0s)
+    --cookie                          Cookie header (web_session=...; a1=...)
+    --cookie-file                     Path to a cookie file
+    --dry-run                         Print the requests that would be made
+    --fields                          Comma-Separated columns to keep and order
+    -h --help                         Help for xhs
+    -n --limit                        Max records emitted (0 = unlimited)
+    --no-cache                        Bypass the on-disk cache
+    --no-header                       Omit the header row
+    -o --output                       Table|Json|Jsonl|Csv|Tsv|Yaml|Url|Raw (auto)
+    --proxy                           Http or SOCKS proxy URL
+    -q --quiet                        Suppress progress on stderr
+    --rate                            Min delay between requests (600ms)
+    --raw                             Print each record as pretty-printed JSON
+    --retries                         Retry attempts on 429/5xx/anti-bot (3)
+    --template                        Go text/template applied per record
+    --timeout                         Per-Request timeout (30s)
+    --user-agent                      Override the default desktop UA
+    -v --verbose                      Increase verbosity (repeatable)
+    --version                         Version for xhs
+
